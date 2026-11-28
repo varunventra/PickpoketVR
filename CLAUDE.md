@@ -8,28 +8,48 @@
 
 ## Continue Task (when user says "continue")
 
-Read the dev log at `C:\Users\varun\OneDrive\Desktop\PickpoketVR_DevLog.md` for full context, then do the following:
+1. Read `STORYBOARD.md` in this directory — it has the full checklist, current phase, and what to do next
+2. Find the first unchecked `- [ ]` task and start working on it
+3. After completing a task, update the checkbox to `- [x]` in STORYBOARD.md
+4. Update `Current Status` section at the top (phase, last updated, last action, blocker)
+5. If a phase is fully complete, move to the next phase
+6. Reference the project document when needed: https://claude.ai/artifact/DtsJ9vqWteEWnAJ6NyAZTM
 
-### 1. Enable NPC spawning
-- NPCSpawner.SpawnNPCs() may be commented out — uncomment it
-- Verify pedestrians (Pedestrian_0-7.prefab) and cops (Cop.prefab) spawn on NavMesh
-- 25 pedestrians + 4 cops target density
-- NPCs need NavMesh to walk on — StreetBuilder.BuildNavMesh() bakes it during Build()
+### Important
+- Use Unity MCP tools (rql-query, rql-mutate, csharp-exec, screenshot-isolated) to test in play mode
+- Don't skip ahead — complete tasks in order within each phase
+- If blocked, note the blocker in STORYBOARD.md and move to the next unblocked task
+- Commit after each phase completes
 
-### 2. Test pickpocket mechanic in play mode
-- Walk behind NPC with WASD + mouse (SimpleVRSimulator)
-- Verify proximity detection (3m range, behind NPC >80° from forward)
-- Test full flow: Prompted → Reaching → InPocket → Withdrawing
-- G key to confirm/grab, slow withdrawal = success
+## Auto-Update Deliverables (DO THIS AFTER EVERY TASK)
 
-### 3. Test detection + game over
-- Detection bar: white → yellow → red
-- Cops detect player near pedestrians (3x suspicion)
-- Red = game over screen, R to retry
+After completing any task from the storyboard, ALWAYS update these files automatically — do NOT wait to be asked:
 
-### 4. Test player body
-- PlayerBody.cs should show visible body when looking down
-- Camera near clip 0.2 to prevent torso clipping
+### 1. REPORT.md (Project Report — 20% grade)
+- Update the phase status table in Section 1
+- After completing a phase, add a detailed step-by-step walkthrough under `<!-- PHASE_STEPS_START -->` explaining exactly what was built and how to recreate it
+- If new scripts are created, add them to the Script-to-GameObject table in Section 4 under `<!-- SCRIPT_TABLE_UPDATE -->`
+- If new packages/assets are added, update Section 2
+- The report must let someone recreate the project from scratch — be specific with inspector values, menu paths, and click sequences
+
+### 2. README.md (GitHub README — 20% grade)
+- Keep the project structure tree current when new folders/scripts are added
+- Update the "How It Works" section when new features land
+- Keep third-party assets and packages tables current
+
+### 3. STORYBOARD.md (Internal tracker)
+- Check off completed tasks `- [x]`
+- Update Current Status section (phase, last updated, last action)
+
+### 4. VIDEO_SCRIPT.md (when created)
+- Update section timings and content as features complete
+
+### Submission Info
+- **Team size:** 6 members (including Varun)
+- **Deliverables:** Project report, explainer YouTube video, GitHub repo with README, presentation
+- **Grading:** Report 20%, Video 20%, GitHub+README 20%, Presentation 40%
+- **Deadline:** At least 1 day before presentation
+- **Project doc:** https://claude.ai/artifact/DtsJ9vqWteEWnAJ6NyAZTM
 
 ## Key Technical Notes
 - LowpolyStreetPack props are Z-up: use `SpawnPropZUp()` with `Euler(-90, yRot, 0)`

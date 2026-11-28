@@ -1,12 +1,10 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Live score display — builds itself at runtime.
-/// </summary>
 public class ScoreUI : MonoBehaviour
 {
     Text scoreText;
+    GameObject scorePanel;
 
     void Start()
     {
@@ -32,30 +30,22 @@ public class ScoreUI : MonoBehaviour
         }
         if (canvas == null) return;
 
-        var rt = GetComponent<RectTransform>();
-        if (rt == null) rt = gameObject.AddComponent<RectTransform>();
+        // Create a fresh panel under the canvas (avoid conflicts with existing TMP components)
+        scorePanel = new GameObject("ScorePanel");
+        scorePanel.transform.SetParent(canvas.transform, false);
+        var panelRT = scorePanel.AddComponent<RectTransform>();
+        panelRT.anchorMin = new Vector2(0.75f, 0.92f);
+        panelRT.anchorMax = new Vector2(0.98f, 0.98f);
+        panelRT.offsetMin = Vector2.zero;
+        panelRT.offsetMax = Vector2.zero;
 
-        // Position at top-right
-        rt.SetParent(canvas.transform, false);
-        rt.anchorMin = new Vector2(0.75f, 0.92f);
-        rt.anchorMax = new Vector2(0.98f, 0.98f);
-        rt.offsetMin = Vector2.zero;
-        rt.offsetMax = Vector2.zero;
-
-        // Background (separate child so Image doesn't conflict with existing Graphic)
-        var bgGO = new GameObject("ScoreBG");
-        bgGO.transform.SetParent(transform, false);
-        var bgRT = bgGO.AddComponent<RectTransform>();
-        bgRT.anchorMin = Vector2.zero;
-        bgRT.anchorMax = Vector2.one;
-        bgRT.offsetMin = Vector2.zero;
-        bgRT.offsetMax = Vector2.zero;
-        var bg = bgGO.AddComponent<Image>();
+        // Background
+        var bg = scorePanel.AddComponent<Image>();
         bg.color = new Color(0.05f, 0.05f, 0.08f, 0.7f);
 
         // Score text
         var textGO = new GameObject("ScoreLabel");
-        textGO.transform.SetParent(transform, false);
+        textGO.transform.SetParent(scorePanel.transform, false);
         var textRT = textGO.AddComponent<RectTransform>();
         textRT.anchorMin = Vector2.zero;
         textRT.anchorMax = Vector2.one;
@@ -80,5 +70,7 @@ public class ScoreUI : MonoBehaviour
     {
         if (GameManager.Instance != null)
             GameManager.Instance.onScoreChanged.RemoveListener(UpdateScore);
+        if (scorePanel != null)
+            Destroy(scorePanel);
     }
 }
