@@ -1,0 +1,353 @@
+{
+  "dialogues": {
+    "arrogant": {
+      "idle": [
+        "Do you know how much this suit costs? More than your rent.",
+        "I don't walk — I stride. There's a difference.",
+        "My portfolio gained more this morning than most people earn in a month.",
+        "This neighborhood used to be exclusive. Now look at it."
+      ],
+      "phone": [
+        "Tell them the offer stands until five. After that, I walk.",
+        "No, I said the PREMIUM package. Do I look like someone who settles?",
+        "Push the meeting to Tuesday. I have a yacht thing.",
+        "My accountant says I need more write-offs. Suggest something creative."
+      ],
+      "bragging": [
+        "Just closed on the penthouse. Corner unit, obviously.",
+        "Three cars and I still take the driver most days.",
+        "My bonus this quarter? Let's just say six figures doesn't cover it."
+      ],
+      "worried": [
+        "If this deal falls through, heads will roll. Starting with mine.",
+        "The market's been... unpredictable. Not that I'd admit that publicly."
+      ]
+    },
+    "anxious": {
+      "idle": [
+        "I really hope I didn't forget to lock the door...",
+        "Late again. Professor Martinez is going to notice this time.",
+        "If I skip lunch I can save enough for the textbook by Friday.",
+        "Two more shifts this week. I can do this. I can do this."
+      ],
+      "phone": [
+        "Mom, I'm fine. No, really. The ramen is fine, it's not every night.",
+        "Can I pick up an extra shift Saturday? I really need the hours.",
+        "The landlord said the check bounced? That's impossible, I—okay, I'll figure it out.",
+        "I know the assignment's due tomorrow. I'm working on it between shifts."
+      ],
+      "worried": [
+        "What if I fail this semester? I can't afford to retake it.",
+        "I haven't checked my bank balance in three days. I'm scared to.",
+        "Everyone else seems to have it figured out. Why can't I?"
+      ],
+      "arguing": [
+        "I'm sorry, I really am. I just can't cover your half this month.",
+        "No, I didn't forget. I literally don't have it right now."
+      ]
+    },
+    "kind": {
+      "idle": [
+        "Oh, what a lovely day. Perfect for the park.",
+        "I should bring cookies to the library volunteers tomorrow.",
+        "These young people move so fast. No time to notice the flowers.",
+        "My Arthur would have loved this weather. He always did."
+      ],
+      "phone": [
+        "Yes dear, I'm walking just fine. The hip is much better, thank you.",
+        "Tell the grandchildren I'm knitting them scarves. The blue one is almost done.",
+        "No, I don't need a ride. The walk keeps me young.",
+        "The pharmacy said the prescription went up again. I'll manage."
+      ],
+      "worried": [
+        "I do worry about the neighborhood sometimes. It's changed so much.",
+        "The pension doesn't stretch like it used to. But we make do.",
+        "I hope the library doesn't cut hours again. Those children need it."
+      ]
+    },
+    "tired": {
+      "idle": [
+        "One more hour and I'm done. Just one more hour.",
+        "My feet haven't stopped hurting since Tuesday.",
+        "If I walk fast enough, I might catch the early bus home.",
+        "Double shift again. The tips better be worth it."
+      ],
+      "phone": [
+        "I sent the money. It should be there by Thursday.",
+        "Tell mama I'm eating. Yes, real food. Don't worry about me.",
+        "I can't talk long, break's almost over.",
+        "No, I haven't been to the doctor. I'll go when I can afford to."
+      ],
+      "worried": [
+        "What happens if I get sick? I don't have insurance.",
+        "The boss keeps cutting hours. How am I supposed to live?",
+        "Sometimes I wonder if it was worth coming here."
+      ]
+    },
+    "smooth": {
+      "idle": [
+        "Location, location, location. That's what I always say.",
+        "See that building? I sold three units there last month.",
+        "Everyone wants to be in this neighborhood now. Supply and demand, baby.",
+        "It's not selling, it's lifestyle consultation."
+      ],
+      "phone": [
+        "I've got a buyer lined up. They haven't seen it yet, but trust me.",
+        "The open house is Sunday. I need you there with the champagne.",
+        "Market's hot right now. If they don't act today, it's gone tomorrow.",
+        "Commission on this one is going to be very nice."
+      ],
+      "bragging": [
+        "Top seller three months running. The board's a little intimidated.",
+        "Just upgraded the car. You have to look the part."
+      ]
+    },
+    "exhausted": {
+      "idle": [
+        "Coffee number four. Or is it five? I lost count.",
+        "Thirty hours in. The patient in 4B needs new vitals.",
+        "I became a doctor to help people. I didn't expect this much paperwork.",
+        "If I sit down, I might not get back up."
+      ],
+      "phone": [
+        "I'll be home by... actually, I don't know when I'll be home.",
+        "The attending wants the chart updated. I'll do it on my break. If I get one.",
+        "Remind me to eat something. Actual food, not vending machine food.",
+        "I love this job. I really do. I'm just so tired."
+      ],
+      "worried": [
+        "What if I miss something because I'm too tired to think straight?",
+        "Student loans are $200,000. I won't pay them off until I'm fifty."
+      ]
+    },
+    "gruff": {
+      "idle": [
+        "These streets weren't always this crowded.",
+        "Back's killing me. Twenty years on sites will do that.",
+        "She wants to study art. I told her she should, even though I don't get it.",
+        "The crew did good work today. I won't tell them, but they did."
+      ],
+      "phone": [
+        "Yeah, pour's scheduled for Thursday. Weather better hold.",
+        "Tell the sub we need those materials by morning or don't bother.",
+        "She got into the honors program. Don't tell her I cried.",
+        "What do you mean the inspector's coming early?"
+      ],
+      "worried": [
+        "If this project runs over budget, they'll cut the whole crew.",
+        "College costs more every year. I don't know how other parents do it."
+      ]
+    },
+    "vain": {
+      "idle": [
+        "Is this my good side? I think every side is my good side.",
+        "Three thousand followers this week. We're growing.",
+        "This outfit is giving main character energy, honestly.",
+        "I should do a city walk video. The aesthetics here are perfect."
+      ],
+      "phone": [
+        "The brand deal fell through? Their loss. Next!",
+        "I need ring lights for the apartment. The natural light is mid.",
+        "Tell them I'll post it tonight. Fifty stories minimum.",
+        "Who's that person? They keep looking at me. Probably a fan."
+      ],
+      "bragging": [
+        "Got invited to the VIP section last night. Again.",
+        "My skin care routine costs more than some people's groceries."
+      ]
+    },
+    "quiet": {
+      "idle": [
+        "Same bench. Same time. She always liked it here.",
+        "The pigeons remember me. I bring bread every day.",
+        "Young people are always rushing. Where are they all going?",
+        "It's quieter now. I used to mind. Now I don't."
+      ],
+      "phone": [
+        "No, I don't need anything. Just checking in.",
+        "The VA appointment is next week. I'll take the bus.",
+        "Thank you for calling. It's nice to hear a voice.",
+        "I'm fine, son. Really. The house is just a little quiet."
+      ],
+      "worried": [
+        "Sometimes the memories come back when I don't expect them.",
+        "I should eat more. She'd be upset if she saw how thin I've gotten."
+      ]
+    },
+    "dreamy": {
+      "idle": [
+        "The light hitting that building right now — I need to sketch this.",
+        "Colors everywhere. Most people walk right past them.",
+        "I wish paint wasn't so expensive. The good stuff, anyway.",
+        "Gallery said they'd look at my portfolio. That was three weeks ago."
+      ],
+      "phone": [
+        "Can you spot me for art supplies? I'll pay you back when the commission comes through.",
+        "The mural project might happen! They haven't said no yet.",
+        "I know ramen again. But the sunset from the fire escape was worth it.",
+        "Mom, art IS a real career. It just takes time."
+      ],
+      "worried": [
+        "What if I'm not good enough? What if nobody ever sees my work?",
+        "Rent's due in a week and I sold nothing this month."
+      ]
+    },
+    "impatient": {
+      "idle": [
+        "Why is everyone walking so slowly? Move.",
+        "Time is literally money. And these people are costing me.",
+        "I could buy this entire block and turn it into something useful.",
+        "My car is worth more than these buildings."
+      ],
+      "phone": [
+        "I said liquidate the position. Now. Not in an hour. NOW.",
+        "If the quarterly numbers aren't on my desk by four, someone's fired.",
+        "The charity gala? Fine, put me down for ten thousand. No, don't photograph me.",
+        "Tell my assistant to push everything. I have a migraine."
+      ],
+      "bragging": [
+        "Net worth went up twelve percent this quarter. In a down market.",
+        "The yacht needs a new something. I don't even know what. Just fix it."
+      ]
+    },
+    "determined": {
+      "idle": [
+        "School pickup at three. Groceries after. Dinner by six. I can do this.",
+        "Every penny counts. Every single one.",
+        "The kids don't know how tight things are. And they won't.",
+        "If this bus is late again, I'll miss the second job."
+      ],
+      "phone": [
+        "Baby, eat the leftovers. Mommy will be home soon.",
+        "I can't take another shift. I haven't seen the kids since Tuesday.",
+        "The school wants field trip money again. How much? ...I'll figure it out.",
+        "Thank you for watching them. I owe you."
+      ],
+      "worried": [
+        "What if something happens to me? Who takes care of them?",
+        "The car made that noise again. I can't afford a repair right now."
+      ]
+    },
+    "worried": {
+      "idle": [
+        "If I lose one more customer, that's it. We're done.",
+        "Twenty years building this shop. It can't end like this.",
+        "The chain store across the street charges half what I do.",
+        "My father started this business. I can't be the one to close it."
+      ],
+      "phone": [
+        "Supplier wants payment by Friday. I'm working on it.",
+        "No, don't order more inventory. We need to sell what we have first.",
+        "The loan officer called again. Tell them I'll call back tomorrow.",
+        "If the holiday rush doesn't come through, I don't know what we'll do."
+      ]
+    },
+    "flashy": {
+      "idle": [
+        "These shoes? Limited edition. Only two hundred pairs worldwide.",
+        "VIP list at three clubs tonight. It's all about who you know.",
+        "Looking good isn't cheap, but it's worth it.",
+        "Everyone's looking. That's the point."
+      ],
+      "phone": [
+        "The chain's real. The watch is... look, don't worry about the watch.",
+        "Need to return the car by Monday. Tell them the scratches were already there.",
+        "If we split the bottle service four ways it's almost affordable.",
+        "Instagram says the last post got two thousand likes. Big moves."
+      ],
+      "bragging": [
+        "Got the VIP upgrade last night. Well, I knew the bouncer.",
+        "These sunglasses cost more than — actually, let's not talk about it."
+      ]
+    },
+    "compassionate": {
+      "idle": [
+        "Mr. Henderson smiled today. First time in weeks.",
+        "This job doesn't pay enough, but the moments that matter aren't about money.",
+        "I should call the family. They'll want to know about the progress.",
+        "Everyone deserves dignity. Everyone."
+      ],
+      "phone": [
+        "The patient is comfortable. That's what matters right now.",
+        "I can pick up Mrs. Chen's medication on my way in.",
+        "My shift ended two hours ago but I want to stay until they fall asleep.",
+        "No, I'm not crying. I'm just... it was a hard day."
+      ],
+      "worried": [
+        "Sometimes I wonder if I make enough of a difference.",
+        "Rent went up again. How do they expect us to live on this salary?"
+      ]
+    },
+    "nervous": {
+      "idle": [
+        "Markets open in ten minutes. Deep breaths.",
+        "Up fifty, down thirty, up twenty. Rinse, repeat.",
+        "I should diversify. I know I should diversify.",
+        "The screen never stops. Even when I close my eyes, I see numbers."
+      ],
+      "phone": [
+        "SELL. All of it. Wait — no. Hold. Actually — sell half.",
+        "My therapist says I need to stop checking the charts at 3 AM.",
+        "It's not gambling if you have a system. I have a system.",
+        "The crypto position is... look, it'll come back. It always comes back."
+      ],
+      "worried": [
+        "One bad day and everything I've built evaporates.",
+        "My hands are shaking again. That can't be normal."
+      ]
+    },
+    "distracted": {
+      "idle": [
+        "If we pivot the AI features before Q2... no, Q3...",
+        "My Series C is oversubscribed. That's a good problem.",
+        "Who are all these people? Don't they have startups to run?",
+        "I should fire my CTO. Or promote him. One of those."
+      ],
+      "phone": [
+        "The board meeting is in an hour and I haven't read the deck.",
+        "Tell engineering to ship it. I don't care if it's not ready.",
+        "Valuation is up? Good. Wait — in what currency?",
+        "I haven't slept in two days but I've had an idea that changes everything."
+      ],
+      "bragging": [
+        "Forbes wants an interview. Again.",
+        "My net worth updates every six seconds on Bloomberg."
+      ]
+    },
+    "cold": {
+      "idle": [
+        "Everyone in this city is a potential liability.",
+        "Emotions are for people who can't afford lawyers.",
+        "I bill in six-minute increments. Even this walk costs someone.",
+        "The case is airtight. Their tears won't change the verdict."
+      ],
+      "phone": [
+        "File the motion by end of day. No extensions.",
+        "Tell opposing counsel their settlement offer is insulting.",
+        "My win rate is ninety-two percent. I don't take cases I can't win.",
+        "Dinner? I'll be at the office. As usual."
+      ]
+    }
+  },
+  "vulnerability_cues": {
+    "high": [
+      "You hear them mention struggling to pay rent.",
+      "They're counting change carefully.",
+      "Their clothes are worn but clean — clearly taking care of what they have.",
+      "They mention skipping meals to save money.",
+      "They're on the phone worrying about bills."
+    ],
+    "medium": [
+      "They seem stressed but holding it together.",
+      "They mention long work hours.",
+      "They're checking the time anxiously.",
+      "They look tired but determined."
+    ],
+    "low": [
+      "Their clothes and accessories look expensive.",
+      "They seem completely unbothered by the world around them.",
+      "They're casually discussing large sums of money.",
+      "They exude confidence and entitlement."
+    ]
+  }
+}

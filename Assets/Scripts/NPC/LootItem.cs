@@ -7,24 +7,25 @@ public class LootItem
     public int value;
     public Color itemColor;
     public bool isJunk;
+    [Range(0f, 1f)] public float weight; // pseudo-haptic weight: 0 = light, 1 = heavy
 
     public static LootItem[] ValuableItems = new LootItem[]
     {
-        new LootItem { itemName = "Cash", value = 40, itemColor = new Color(0.3f, 0.65f, 0.3f) },
-        new LootItem { itemName = "Wallet", value = -1, itemColor = new Color(0.4f, 0.26f, 0.13f) },  // -1 = random value at steal time
-        new LootItem { itemName = "Phone", value = 60, itemColor = new Color(0.2f, 0.2f, 0.2f) },
-        new LootItem { itemName = "Watch", value = 80, itemColor = new Color(1f, 0.84f, 0f) },
-        new LootItem { itemName = "Jewellery", value = 120, itemColor = new Color(0.9f, 0.75f, 0.1f) },
-        new LootItem { itemName = "Gun", value = 150, itemColor = new Color(0.15f, 0.15f, 0.15f) },
-        new LootItem { itemName = "Drugs", value = 100, itemColor = new Color(0.95f, 0.95f, 0.95f) },
+        new LootItem { itemName = "Cash", value = 40, itemColor = new Color(0.3f, 0.65f, 0.3f), weight = 0.2f },
+        new LootItem { itemName = "Wallet", value = -1, itemColor = new Color(0.4f, 0.26f, 0.13f), weight = 0.6f },  // -1 = random value at steal time
+        new LootItem { itemName = "Phone", value = 60, itemColor = new Color(0.2f, 0.2f, 0.2f), weight = 0.7f },
+        new LootItem { itemName = "Watch", value = 80, itemColor = new Color(1f, 0.84f, 0f), weight = 0.4f },
+        new LootItem { itemName = "Jewellery", value = 120, itemColor = new Color(0.9f, 0.75f, 0.1f), weight = 0.3f },
+        new LootItem { itemName = "Gun", value = 150, itemColor = new Color(0.15f, 0.15f, 0.15f), weight = 1.0f },
+        new LootItem { itemName = "Drugs", value = 100, itemColor = new Color(0.95f, 0.95f, 0.95f), weight = 0.3f },
     };
 
     public static LootItem[] JunkItems = new LootItem[]
     {
-        new LootItem { itemName = "Old Receipt", value = 0, itemColor = new Color(0.95f, 0.95f, 0.8f), isJunk = true },
-        new LootItem { itemName = "Gum Wrapper", value = 0, itemColor = new Color(0.3f, 0.7f, 0.9f), isJunk = true },
-        new LootItem { itemName = "Condom Packet", value = 0, itemColor = new Color(0.8f, 0.2f, 0.3f), isJunk = true },
-        new LootItem { itemName = "Car Keys", value = 0, itemColor = Color.gray, isJunk = true },
+        new LootItem { itemName = "Old Receipt", value = 0, itemColor = new Color(0.95f, 0.95f, 0.8f), isJunk = true, weight = 0.05f },
+        new LootItem { itemName = "Gum Wrapper", value = 0, itemColor = new Color(0.3f, 0.7f, 0.9f), isJunk = true, weight = 0.05f },
+        new LootItem { itemName = "Condom Packet", value = 0, itemColor = new Color(0.8f, 0.2f, 0.3f), isJunk = true, weight = 0.1f },
+        new LootItem { itemName = "Car Keys", value = 0, itemColor = Color.gray, isJunk = true, weight = 0.15f },
     };
 
     /// <summary>
@@ -47,7 +48,8 @@ public class LootItem
                 itemName = walletValue == 0 ? "Empty Wallet" : $"Wallet (${walletValue})",
                 value = walletValue,
                 itemColor = item.itemColor,
-                isJunk = walletValue == 0
+                isJunk = walletValue == 0,
+                weight = item.weight
             };
         }
         return item;

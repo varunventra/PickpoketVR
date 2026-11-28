@@ -20,6 +20,9 @@ public class Pedestrian : MonoBehaviour
     public List<LootItem> carriedItems = new List<LootItem>();
     public bool fullyLooted; // all items stolen
 
+    [Header("Personality")]
+    public NPCPersonality personality;
+
     [Header("Awareness")]
     public float awareness;
     public float awarenessDecay = 10f;
@@ -37,6 +40,13 @@ public class Pedestrian : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         agent.speed = Random.Range(1.2f, 2.5f);
+
+        // Assign a random personality
+        personality = NPCPersonality.GetRandom();
+
+        // Add dialogue component if not already present
+        if (GetComponent<NPCDialogue>() == null)
+            gameObject.AddComponent<NPCDialogue>();
 
         // Each NPC carries 1-4 random items
         int itemCount = Random.Range(1, 5);

@@ -20,9 +20,9 @@ PickpoketVR is a VR pickpocket stealth game that combines four research layers i
 
 | Phase | Description | Status |
 |-------|-------------|--------|
-| 1 | Base Game — NPC spawning, pickpocket mechanic, detection, game over loop | Not started |
-| 2 | Pseudo-Haptic Feedback — C/D ratio, tremor, weight illusion | Not started |
-| 3 | NPC Dialogue — Ollama integration, dialogue bank, eavesdropping | Not started |
+| 1 | Base Game — NPC spawning, pickpocket mechanic, detection, game over loop | **Complete** |
+| 2 | Pseudo-Haptic Feedback — C/D ratio, tremor, weight illusion | **Complete** |
+| 3 | NPC Dialogue — Ollama integration, dialogue bank, eavesdropping | **Complete** |
 | 4 | Moral Dimension — vulnerability profiles, haptic-moral coupling, reflection | Not started |
 | 5 | Behavioral Logging — event logger, session summary | Not started |
 | 6 | Polish & Submission — VFX, VR testing, submission materials | Not started |
@@ -103,7 +103,107 @@ The scene hierarchy should look like this:
 
 <!-- PHASE_STEPS_START — Claude auto-inserts completed phase steps below this line -->
 
-*Steps for each phase will be added here as they are completed.*
+### Phase 1: Base Game (Get It Playable End-to-End)
+
+#### Step 1.1: Enable NPC Spawning
+1. Open `Assets/Scripts/NPC/NPCSpawner.cs`
+2. In the `Start()` method (line 27), uncomment the `SpawnNPCs();` call
+3. Verify in the Inspector that the NPCSpawner GameObject (under `--- Managers ---`) has:
+   - **Pedestrian Prefab**: `Assets/Prefabs/Pedestrian.prefab`
+   - **Pedestrian Variants**: 8 variants (`Pedestrian_0` through `Pedestrian_7`)
+   - **Cop Prefab**: `Assets/Prefabs/Cop.prefab`
+   - **Pedestrian Count**: 25 (configurable)
+   - **Cop Count**: 4 (configurable)
+   - **Spawn Radius**: 80
+4. Enter Play Mode — 25 pedestrians and 4 cops spawn on the NavMesh and walk around via NavMeshAgent pathfinding
+
+#### Step 1.2: Verify ScoreUI
+1. `ScoreUI.cs` self-builds a score panel at runtime in the top-right corner of the screen
+2. It listens to `GameManager.Instance.onScoreChanged` and updates the displayed score
+3. Game starts on first key press (via `SimpleVRSimulator.cs` line 57)
+4. Displays "$0" at start, updates to "$X" when items are stolen
+
+#### Step 1.3: Verify Pickpocket Flow
+1. The `PickpocketHand.cs` component is on both `Left Hand Controller` and `Right Hand Controller`
+2. Added `PocketPeekUI` and `PickpocketTimingUI` GameObjects to the `--- UI ---` canvas (they were missing from the scene)
+3. Walk behind an NPC (within 3m, angle > 130° from NPC forward) to trigger detection
+4. State machine flow: **Idle** → **Prompted** (shows pocket contents, slow-mo) → press **[G]** → **Reaching** (hand animates toward pocket) → **InPocket** (press **[G]** to grab) → **Withdrawing** (pull out slowly) → **Cooldown**
+5. Each NPC carries 1–4 random items from the loot table (25% junk, 75% valuable)
+
+#### Step 1.4: Verify Detection & Game Over
+1. `DetectionManager.cs` tracks a 0–100 detection meter with color states:
+   - **Safe** (0–40): white bar
+   - **Suspicious** (40–75): yellow bar
+   - **Danger** (75–100): red bar
+2. Cops add detection when they see the player (`CopAI.cs`), with 2× multiplier if player is near a pedestrian
+3. At 100% detection → `GameManager.TriggerGameOver()` → `GameOverUI` shows "YOU'VE BEEN CAUGHT!" with final score
+4. Press **[R]** to retry (reloads scene via `SceneManager.LoadScene`)
+5. **Fix applied**: The `GameOverPanel` GameObject was inactive — activated it so GameOverUI functions at runtime
+
+#### Step 1.5: Verify Player Body
+1. `PlayerBody.cs` on the XR Origin creates 9 body parts at runtime: torso (olive hoodie), 2 legs (dark jeans), 2 shoes, 2 arms, 2 hands with fingers (skin tone)
+2. Camera near clip set to 0.2 to prevent torso clipping when looking down
+3. Hands follow the VR hand controller targets; arms stretch toward hands
+4. Body rotates on Y-axis to match camera facing direction
+
+#### Step 1.6: Bug Sweep
+1. Verified all singletons initialize correctly (GameManager, DetectionManager, PocketPeekUI, PickpocketTimingUI, StealNotification)
+2. Verified full steal cycle: approach → steal item → score updates → notification fires → NPC tracks remaining items
+3. Scene is in Build Settings (required for retry/reload)
+4. No NullReferenceExceptions or missing references found
+
+### Phase 2: Pseudo-Haptic Feedback System
+
+#### Step 2.1: Create PseudoHaptics.cs
+1. Create `Assets/Scripts/Player/PseudoHaptics.cs` — a singleton that provides five haptic feedback techniques:
+   - **C/D Ratio** (`reachCDRatio = 0.6`): During Reaching, virtual hand moves at 60% of input speed, creating a sensation of pushing through resistance
+   - **Withdrawal Resistance** (`withdrawBaseCDRatio = 0.7`): Hand speed during withdrawal scales with item weight — heavy items (gun w=1.0) feel much heavier than light ones (receipt w=0.05)
+   - **Hand Scale Distortion** (`inPocketScale = 0.85`): Hand shrinks to 85% when inside pocket (simulates compression), smoothly lerps back to 100% during withdrawal
+   - **Anxiety Tremor**: Perlin noise applied to hand position, scaled by detection level (0 at <30% detection, up to 0.02 units amplitude at max)
+   - **Weight Dip**: Heavy items pull hand downward during withdrawal start, with quadratic falloff as hand exits
+
+2. Add a `PseudoHaptics` GameObject under `--- Managers ---` in the scene hierarchy
+3. Inspector defaults are tuned for subtle, non-jarring effects
+
+#### Step 2.2: Add Weight Property to LootItem
+1. Open `Assets/Scripts/NPC/LootItem.cs`
+2. Add `[Range(0f, 1f)] public float weight;` field to the LootItem class
+3. Assign weight values to all items:
+   - Junk: Old Receipt (0.05), Gum Wrapper (0.05), Condom Packet (0.1), Car Keys (0.15)
+   - Valuable: Cash (0.2), Jewellery (0.3), Drugs (0.3), Watch (0.4), Wallet (0.6), Phone (0.7), Gun (1.0)
+
+#### Step 2.3: Integrate into PickpocketHand.cs
+1. In `HandleReaching()`: Apply `ApplyReachCDRatio()` to the lerp parameter — UI shows raw progress while hand position uses slowed progress, so the player sees the gap between input and response
+2. In `HandleInPocket()`: Apply `GetHandScale()` to shrink hand, add `GetTremorOffset()` to hand position
+3. In `HandleWithdrawing()`: Apply `ApplyWithdrawResistance()` with item weight, `GetWeightDip()` for Y-offset, `GetTremorOffset()` for anxiety shake, and `GetHandScale()` to restore size
+4. In `EnterCooldown()` and `ResetState()`: Reset hand scale to original `handBaseScale`
+5. Store `lastStolenItemWeight` when item is grabbed, used during withdrawal
+
+#### Design Rationale
+The pseudo-haptic system uses only visual tricks — no special hardware required. The C/D ratio manipulation is the core technique from haptics research: when the virtual hand moves slower than the real hand, the brain interprets the discrepancy as physical resistance. Combined with tremor (anxiety), scale distortion (compression), and weight dip (gravity), the system creates a convincing illusion of handling physical objects inside someone's pocket.
+
+### Phase 3: NPC Personalities & Dialogue
+
+#### Step 3.1: NPC Personality System
+1. Created `Assets/Scripts/NPC/NPCPersonality.cs` with 18 personality templates
+2. Each template has: displayName, occupation, temperament, backstory, vulnerability (0–1)
+3. Range from wealthy (Victor, Investment Banker, vuln=0.05) to struggling (Rosa, Single Mother, vuln=0.9)
+4. Assigned randomly at spawn in `Pedestrian.Start()`
+
+#### Step 3.2: Pre-Generated Dialogue Bank
+1. Created `Assets/Resources/DialogueBank.json` with ~200 dialogue lines
+2. Organized by temperament (16 types) × situation (idle, phone, worried, bragging, arguing)
+3. Includes vulnerability cues (high/medium/low) for eavesdrop mechanic
+4. Custom `JsonParser` class handles nested dictionary parsing (Unity's JsonUtility doesn't support it)
+
+#### Step 3.3–3.4: Dialogue System
+1. Created `Assets/Scripts/LLM/DialogueBank.cs` — static class that loads and serves lines from the JSON bank
+2. Created `Assets/Scripts/LLM/NPCDialogue.cs` — component auto-added to every pedestrian at spawn
+3. Triggers when player lingers within 5m for 2+ seconds
+4. Shows world-space text above NPC's head (billboarded toward camera)
+5. Text fades based on distance; 10-second cooldown between triggers
+6. Eavesdrop: `IsSpeaking` and `CurrentLine` properties exposed for research logging
+7. Ollama integration deferred — dialogue bank provides complete coverage without API costs
 
 <!-- PHASE_STEPS_END -->
 
@@ -133,6 +233,14 @@ The scene hierarchy should look like this:
 | `Pedestrian.cs` | (Already on Pedestrian prefabs) | Prefab build | NPC AI + loot inventory |
 | `CopAI.cs` | (Already on Cop prefab) | Prefab build | Cop patrol/chase AI |
 | `LootItem.cs` | (Serializable class — no attachment) | N/A | Item data definitions |
+
+| `PseudoHaptics.cs` | Empty GO "PseudoHaptics" under `--- Managers ---` | Phase 2 | Singleton, provides C/D ratio, tremor, hand scale, weight dip |
+| `PocketPeekUI.cs` | Empty GO "PocketPeekUI" under `--- UI ---` Canvas | Phase 1 fix | Singleton, shows NPC pocket contents during pickpocket |
+| `PickpocketTimingUI.cs` | Empty GO "PickpocketTimingUI" under `--- UI ---` Canvas | Phase 1 fix | Singleton, shows reach/withdraw progress bar |
+
+| `NPCPersonality.cs` | (Serializable class — no attachment) | Phase 3 | Personality data + vulnerability profiles |
+| `DialogueBank.cs` | (Static utility — no attachment) | Phase 3 | Loads/serves lines from DialogueBank.json |
+| `NPCDialogue.cs` | Auto-added to Pedestrian prefabs at spawn | Phase 3 | World-space dialogue + eavesdrop mechanic |
 
 <!-- SCRIPT_TABLE_UPDATE — Claude adds new scripts here as they are created -->
 

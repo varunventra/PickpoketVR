@@ -38,6 +38,8 @@ public class PickpocketHand : MonoBehaviour
     Vector3 handPocketWorldPos;
     Transform handTransform;
     bool isLeftHand;
+    float lastStolenItemWeight; // weight of last stolen item (for withdrawal resistance)
+    Vector3 handBaseScale;      // original hand scale
 
     // Cached
     Transform playerTransform;
@@ -65,6 +67,7 @@ public class PickpocketHand : MonoBehaviour
 
         // Determine if this is the left or right hand
         isLeftHand = gameObject.name.ToLower().Contains("left");
+        handBaseScale = handTransform.localScale;
     }
 
     void Update()
@@ -199,16 +202,28 @@ public class PickpocketHand : MonoBehaviour
         stateTimer += Time.deltaTime;
         float t = Mathf.Clamp01(stateTimer / reachDuration);
 
+        // Pseudo-haptic: C/D ratio makes virtual hand lag behind input
+        float hapticT = PseudoHaptics.Instance != null
+            ? PseudoHaptics.Instance.ApplyReachCDRatio(t)
+            : t;
+
         // Recalculate pocket position (NPC might be moving)
         handPocketWorldPos = currentTarget.transform.position
             + currentTarget.transform.right * (isLeftHand ? 0.3f : -0.3f)
             + Vector3.up * 0.9f
             - currentTarget.transform.forward * 0.15f;
 
-        // Smoothly move hand toward pocket
+        // Smoothly move hand toward pocket (with C/D resistance)
         Vector3 restWorld = handTransform.parent.TransformPoint(handRestLocalPos);
-        handTransform.position = Vector3.Lerp(restWorld, handPocketWorldPos, EaseInOut(t));
+        Vector3 handPos = Vector3.Lerp(restWorld, handPocketWorldPos, EaseInOut(hapticT));
 
+        // Pseudo-haptic: anxiety tremor
+        if (PseudoHaptics.Instance != null)
+            handPos += PseudoHaptics.Instance.GetTremorOffset();
+
+        handTransform.position = handPos;
+
+        // UI shows raw progress (so player sees the "gap" between input and hand)
         PickpocketTimingUI.Instance?.UpdateReachProgress(t);
 
         if (t >= 1f)
@@ -243,7 +258,19 @@ public class PickpocketHand : MonoBehaviour
             + currentTarget.transform.right * (isLeftHand ? 0.3f : -0.3f)
             + Vector3.up * 0.9f
             - currentTarget.transform.forward * 0.15f;
-        handTransform.position = handPocketWorldPos;
+
+        Vector3 inPocketPos = handPocketWorldPos;
+        // Pseudo-haptic: anxiety tremor while hand is in pocket
+        if (PseudoHaptics.Instance != null)
+            inPocketPos += PseudoHaptics.Instance.GetTremorOffset();
+        handTransform.position = inPocketPos;
+
+        // Pseudo-haptic: shrink hand scale to simulate compression
+        if (PseudoHaptics.Instance != null)
+        {
+            float scale = PseudoHaptics.Instance.GetHandScale(state, 0f);
+            handTransform.localScale = handBaseScale * scale;
+        }
 
         // Lingering too long in pocket = NPC notices
         if (stateTimer > 2f)
@@ -267,6 +294,8 @@ public class PickpocketHand : MonoBehaviour
             {
                 GameManager.Instance.AddScore(item.value);
                 StealNotification.Instance?.ShowSteal(item);
+                // Store weight for pseudo-haptic withdrawal resistance
+                lastStolenItemWeight = item.weight;
             }
 
             state = PickpocketState.Withdrawing;
@@ -285,9 +314,28 @@ public class PickpocketHand : MonoBehaviour
         // Lerp hand back to rest position based on time
         float withdrawProgress = Mathf.Clamp01(withdrawTimer / safeWithdrawTime);
 
-        Vector3 restWorld = handTransform.parent.TransformPoint(handRestLocalPos);
-        handTransform.position = Vector3.Lerp(handPocketWorldPos, restWorld, EaseInOut(withdrawProgress));
+        // Pseudo-haptic: withdrawal resistance based on item weight
+        float hapticProgress = withdrawProgress;
+        if (PseudoHaptics.Instance != null)
+            hapticProgress = PseudoHaptics.Instance.ApplyWithdrawResistance(withdrawProgress, lastStolenItemWeight);
 
+        Vector3 restWorld = handTransform.parent.TransformPoint(handRestLocalPos);
+        Vector3 handPos = Vector3.Lerp(handPocketWorldPos, restWorld, EaseInOut(hapticProgress));
+
+        // Pseudo-haptic: weight dip (heavy items pull hand down)
+        if (PseudoHaptics.Instance != null)
+        {
+            handPos.y += PseudoHaptics.Instance.GetWeightDip(lastStolenItemWeight, hapticProgress);
+            // Anxiety tremor
+            handPos += PseudoHaptics.Instance.GetTremorOffset();
+            // Hand scale lerps back to normal
+            float scale = PseudoHaptics.Instance.GetHandScale(state, hapticProgress);
+            handTransform.localScale = handBaseScale * scale;
+        }
+
+        handTransform.position = handPos;
+
+        // UI shows raw progress (player sees gap between intent and hand position)
         PickpocketTimingUI.Instance?.UpdateWithdrawProgress(withdrawProgress);
 
         // Check for fast movement (player moving body quickly during withdrawal)
@@ -347,6 +395,7 @@ public class PickpocketHand : MonoBehaviour
 
         // Return hand to rest
         handTransform.localPosition = handRestLocalPos;
+        handTransform.localScale = handBaseScale;
 
         RestoreTime();
         PocketPeekUI.Instance?.HidePeek();
@@ -362,7 +411,10 @@ public class PickpocketHand : MonoBehaviour
 
         // Return hand to rest position
         if (handTransform != null)
+        {
             handTransform.localPosition = handRestLocalPos;
+            handTransform.localScale = handBaseScale;
+        }
 
         RestoreTime();
         PocketPeekUI.Instance?.HidePeek();

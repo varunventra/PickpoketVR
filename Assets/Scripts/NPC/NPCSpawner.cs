@@ -24,7 +24,7 @@ public class NPCSpawner : MonoBehaviour
             spawnCenter = transform;
         }
 
-        // SpawnNPCs();
+        SpawnNPCs();
     }
 
     void SpawnNPCs()
