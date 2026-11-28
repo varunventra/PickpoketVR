@@ -1,0 +1,54 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Asset meta data should only be ignored when the corresponding asset is also ignored
+!/[Aa]ssets/**/*.meta
+
+# IDE
+.vsconfig
+.idea/
+.vs/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Gradle (Android)
+*.apk
+*.aab
+*.unitypackage
+*.gradle
+
+# Crashlytics
+crashlytics-build.properties
+
+# Builds
+*.exe
+*.app
+*.x86_64
+
+# Plugins - keep large binary plugins tracked via LFS or exclude
+# /Assets/Plugins/
+
+# AI Game Dev temp
+.ai-game-dev/
