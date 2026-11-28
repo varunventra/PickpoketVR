@@ -10,13 +10,13 @@ public class CopAI : MonoBehaviour
     public float maxWaitTime = 5f;
 
     [Header("Detection")]
-    public float viewAngle = 160f;
-    public float viewDistance = 12f;
-    public float detectionRate = 25f;
-    public float chaseSpeed = 4.5f;
+    public float viewAngle = 120f;
+    public float viewDistance = 8f;
+    public float detectionRate = 20f;
+    public float chaseSpeed = 4f;
 
     [Header("Pickpocket Detection")]
-    public float pickpocketDetectionMultiplier = 3f; // detection multiplier when player is near a pedestrian
+    public float pickpocketDetectionMultiplier = 2f; // detection multiplier when player is near a pedestrian
     public float nearPedestrianRange = 3f;           // range to check if player is near a pedestrian
 
     [Header("State")]

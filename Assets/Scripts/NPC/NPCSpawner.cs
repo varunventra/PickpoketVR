@@ -9,8 +9,8 @@ public class NPCSpawner : MonoBehaviour
     public GameObject copPrefab;
 
     [Header("Spawn Settings")]
-    public int pedestrianCount = 25;
-    public int copCount = 4;
+    public int pedestrianCount = 45;
+    public int copCount = 3;
     public float spawnRadius = 80f;
 
     [Header("Spawn Area")]

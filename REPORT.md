@@ -142,8 +142,8 @@ After attaching `NPCSpawner.cs` to the NPCSpawner GameObject:
 - **Pedestrian Prefab**: Assign `Assets/Prefabs/Pedestrian.prefab`
 - **Pedestrian Variants**: Assign `Pedestrian_0` through `Pedestrian_7` (8 variants)
 - **Cop Prefab**: Assign `Assets/Prefabs/Cop.prefab`
-- **Pedestrian Count**: 25
-- **Cop Count**: 4
+- **Pedestrian Count**: 45
+- **Cop Count**: 3
 - **Spawn Radius**: 80
 
 ---

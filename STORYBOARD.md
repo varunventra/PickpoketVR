@@ -23,7 +23,7 @@
 
 - [ ] **1.1 Enable NPC Spawning**
   - Uncomment `SpawnNPCs()` in `NPCSpawner.cs:27`
-  - Enter play mode, verify 25 pedestrians + 4 cops spawn on NavMesh
+  - Enter play mode, verify 45 pedestrians + 3 cops spawn on NavMesh
   - Verify NPCs walk around (NavMeshAgent pathfinding working)
   - Fix any spawn issues (Y position, NavMesh sampling failures)
 
