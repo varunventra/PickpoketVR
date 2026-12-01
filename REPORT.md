@@ -7,7 +7,7 @@ Unity 6 (6000.x) · Universal Render Pipeline 17.5 · Windows · keyboard + mous
 |---|---|
 | GitHub repository | https://github.com/varunventra/PickpoketVR (private: ask the team for access) |
 | Explainer video | *add the YouTube link here* |
-| Team | 6 members. The work split is in §9 and in `Docs/PickpoketVR_Team_Guide.pdf` |
+| Team | 6 members. The work split is in §10 and in `Docs/PickpoketVR_Team_Guide.pdf` |
 
 ![The fountain plaza at street level](Docs/images/plaza_crowd.png)
 
