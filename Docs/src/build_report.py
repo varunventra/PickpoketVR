@@ -54,7 +54,7 @@ ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
 li { margin-bottom: 1.1mm; }
 a { color: #2f5f9e; text-decoration: none; word-break: break-all; }
 code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.6pt; background: var(--soft); padding: 0 1mm; border-radius: 2px; }
-pre { font-family: Consolas, monospace; font-size: 8.1pt; background: var(--soft); padding: 3mm; border-radius: 3px; margin: 0 0 3mm; white-space: pre; line-height: 1.35; break-inside: avoid; overflow: hidden; }
+pre { font-family: Consolas, monospace; font-size: 8.1pt; background: var(--soft); padding: 3mm; border-radius: 3px; margin: 0 0 3mm; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.35; break-inside: avoid; overflow: hidden; }
 pre code { background: none; padding: 0; font-size: inherit; }
 table { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 8.8pt; }
 th, td { text-align: left; vertical-align: top; padding: 1.4mm 2mm; border-bottom: 1px solid var(--rule); }

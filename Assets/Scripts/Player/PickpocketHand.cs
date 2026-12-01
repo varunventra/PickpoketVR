@@ -14,8 +14,8 @@ using UnityEngine;
 public class PickpocketHand : MonoBehaviour
 {
     [Header("Proximity Detection")]
-    public float detectRange = 2.5f;
-    public float behindAngle = 120f;
+    public float detectRange = 3f;
+    public float behindAngle = 100f;
 
     [Header("Speed Thresholds (progress/sec)")]
     [Tooltip("Below this = lingering, detection builds")]
@@ -39,12 +39,12 @@ public class PickpocketHand : MonoBehaviour
     [Range(0.4f, 1f)] public float heavyItemSpeedFactor = 0.75f;
     [Tooltip("Jolt charged when a too-fast episode ends: hit × (peak speed / limit)^1.5 — " +
              "a hard yank costs far more than a slightly quick pull, however short it is")]
-    public float desktopTooFastHit = 12f;
+    public float desktopTooFastHit = 15f;
     [Tooltip("Extra detection per second while over the limit (× how far over)")]
     public float desktopTooFastRate = 6f;
     [Tooltip("Seconds of stalling before suspicion starts building")]
     public float stallGrace = 0.6f;
-    public float stallDetectionRate = 15f;
+    public float stallDetectionRate = 8f;
 
     [Header("Detection Penalties")]
     public float fumbleDetection = 35f;

@@ -68,14 +68,14 @@
   <div>
     <table class="small">
       <tr><th style="width:30%">Role</th><th>Area</th></tr>
-      <tr><td><span class="swatch" style="background:var(--m1)"></span>Member 1 · Varun (team lead)</td><td>Pickpocket interaction and pseudo-haptics</td></tr>
+      <tr><td><span class="swatch" style="background:var(--m1)"></span>Member 1</td><td>Pickpocket interaction and pseudo-haptics</td></tr>
       <tr><td><span class="swatch" style="background:var(--m2)"></span>Member 2</td><td>NPC perception, suspicion and police AI</td></tr>
       <tr><td><span class="swatch" style="background:var(--m3)"></span>Member 3</td><td>Dialogue, eavesdropping and the LLM</td></tr>
       <tr><td><span class="swatch" style="background:var(--m4)"></span>Member 4</td><td>City generation and crowd simulation</td></tr>
       <tr><td><span class="swatch" style="background:var(--m5)"></span>Member 5</td><td>Research logging and the moral record</td></tr>
       <tr><td><span class="swatch" style="background:var(--m6)"></span>Member 6</td><td>Game flow, UI and the reflection screen</td></tr>
     </table>
-    <p class="small muted">Unity 6 · URP 17.5 · 40 C# scripts, about 10,100 lines · 401-line dialogue bank · repository: github.com/varunventra/PickpoketVR (private). Replace “Member 2–6” with names before handing this in.</p>
+    <p class="small muted">Unity 6000.5.8f1 · URP 17.5 · 40 C# scripts, about 10,100 lines · 401-line dialogue bank · repository: github.com/varunventra/PickpoketVR. Replace “Member 2–6” with names before handing this in.</p>
   </div>
 </section>
 
@@ -132,8 +132,8 @@
       <td class="small">NPCDialogue, DialogueBank, ConversationBank, LootHints, OllamaClient + DialogueBank.json</td><td>1,280 + 401 lines of writing</td>
       <td class="small">Lines must be true: a hint about cash only plays if the NPC really has cash, and that includes lines a live LLM writes. Defining what counts as “heard” matters for the research data. NPC-to-NPC conversations, live cop gossip and an optional asynchronous LLM call with a fallback all have to fit together. The writing itself has to carry moral weight.</td></tr>
     <tr><td><b>4</b></td><td><span class="swatch" style="background:var(--m4)"></span><b>City &amp; crowd</b></td>
-      <td class="small">StreetBuilder, WaypointManager, NPCSpawner, NPCPersonality, LootItem, NPCWalkAnimation, NPCLod, SceneSetup, BuildStreetMenu</td><td>2,550</td>
-      <td class="small">Procedural layout from mismatched third-party packs, a NavMesh bake, and a crowd that gathers in believable places. The 12 personas and the loot economy live here too. Animating models that would not retarget forced a procedural walk. Running 78 agents within budget needed LOD.</td></tr>
+      <td class="small">StreetBuilder, WaypointManager, NPCSpawner, NPCPersonality, LootItem, NPCWalkAnimation, NPCLod, SceneSetup, BuildStreetMenu</td><td>2,482</td>
+      <td class="small">Procedural layout from mismatched third-party packs, a NavMesh bake, and a crowd that gathers in believable places. The 12 personas and the loot economy live here too. Animating models that would not retarget forced a procedural walk.</td></tr>
     <tr><td><b>5</b></td><td><span class="swatch" style="background:var(--m5)"></span><b>Research logging &amp; moral record</b></td>
       <td class="small">EventLogger, SessionSummary, DataExporter, MoralTracker</td><td>862</td>
       <td class="small">Conceptually simpler, but it must be correct: every hook in parts 1–3 reports here, and a wrong definition (what counts as “heard first”, what counts as an attempt) silently corrupts the study. The gaze classification and buffered writing need care.</td></tr>
@@ -235,7 +235,7 @@
   <figcaption>Main data flows between the six parts. Solid arrows are calls made every frame or on events; dashed arrows are set-up or modifiers.</figcaption>
   </figure>
 
-  <p><b>Singletons.</b> Every global system is a <code>MonoBehaviour</code> with a static <code>Instance</code> (GameManager, DetectionManager, PseudoHaptics, MoralTracker, EventLogger, SessionSummary, OllamaClient, VisualEffects, WorldPocketUI and the UI pieces). Callers always use the null-conditional form, <code>EventLogger.Instance?.Log…</code>, so any system can be removed without breaking the others. <code>GameManager.Awake</code> creates any missing singleton, which means even a near-empty scene runs.</p>
+  <p><b>Singletons.</b> Every global system is a <code>MonoBehaviour</code> with a static <code>Instance</code> (GameManager, DetectionManager, PseudoHaptics, MoralTracker, EventLogger, SessionSummary, OllamaClient, VisualEffects, WorldPocketUI and the UI pieces). Callers always use the null-conditional form, <code>EventLogger.Instance?.Log…</code>, so any system can be removed without breaking the others. <code>GameManager.Start</code> always creates <code>ReflectionUI</code> and <code>OllamaClient</code>, and re-creates PseudoHaptics, MoralTracker, VisualEffects, EventLogger or SessionSummary if one is missing. DetectionManager, NPCSpawner, WorldPocketUI and the UI pieces are <b>not</b> created at runtime: <i>Setup Scene</i> puts them in the scene.</p>
   <p><b>Scene vs. runtime.</b> The city is generated once in the editor and saved into <code>SampleScene</code>. The player rig, managers and HUD are placed in the scene. NPCs do not exist until Play: <code>NPCSpawner</code> creates them and adds their components (<code>Pedestrian</code>, <code>NavMeshAgent</code>, <code>NPCWalkAnimation</code>, <code>NPCLod</code>, plus <code>CopAI</code> for cops), and <code>Pedestrian</code> adds <code>NPCDialogue</code>. That is why you won't find pedestrians in the Hierarchy before pressing Play.</p>
 </section>
 
@@ -253,7 +253,7 @@
   <p>The best way to understand the project is to follow one theft. The colour of each step shows whose code is running.</p>
   <table class="small">
     <tr><th style="width:9%">When</th><th style="width:7%">Who</th><th>What happens in the code</th></tr>
-    <tr><td>t = 0</td><td><span class="swatch" style="background:var(--m3)"></span>3</td><td>The player stands 3 m from Gladys, a retired teacher (vulnerability 0.85). After 1 s in earshot <code>NPCDialogue.TriggerSoloDialogue</code> runs. On a 35% roll it asks <code>LootHints.GetHint</code> for a hint about a real item. Otherwise it picks a situation (vulnerable NPCs lean towards “worried”) and a bank line that passes <code>LootHints.IsConsistent</code>. She says: “Feels weird carrying paper again. Landlord won't take anything else.”</td></tr>
+    <tr><td>t = 0</td><td><span class="swatch" style="background:var(--m3)"></span>3</td><td>The player stands 3 m from Gladys, a retired teacher (vulnerability 0.9). After 1 s in earshot <code>NPCDialogue.TriggerSoloDialogue</code> runs. On a 35% roll it asks <code>LootHints.GetHint</code> for a hint about a real item. Otherwise it picks a situation (vulnerable NPCs lean towards “worried”) and a bank line that passes <code>LootHints.IsConsistent</code>. She says: “Feels weird carrying paper again. Landlord won't take anything else.”</td></tr>
     <tr><td>t = 0.1</td><td><span class="swatch" style="background:var(--m5)"></span>5</td><td>The player is within 4.5 m and the bubble is on screen, so the line counts as heard. <code>MoralTracker.RecordEavesdrop</code> stores it against her id, the logger writes <code>eavesdrop_start</code>, and <code>SessionSummary</code> starts counting eavesdrop seconds.</td></tr>
     <tr><td>t = 6</td><td><span class="swatch" style="background:var(--m2)"></span>2</td><td>The player circles behind her. While nearby, every bystander's <code>Pedestrian</code> perception runs. Simply walking past has a strangeness of 0.25 and awareness from presence alone is capped at 30, so nobody minds.</td></tr>
     <tr><td>t = 8</td><td><span class="swatch" style="background:var(--m1)"></span>1</td><td>Within 3 m and within ±50° of directly behind her, <code>PickpocketHand</code> moves Idle → <b>Prompted</b>. <code>Time.timeScale</code> drops to 0.5 and the logger writes <code>peek_start</code>.</td></tr>
@@ -342,13 +342,13 @@
   <table class="small">
     <tr><th>Example</th><th>w</th><th>v</th><th>C/D</th><th>Mouse travel needed</th></tr>
     <tr><td>Phone from a lawyer</td><td>0.25</td><td>0.1</td><td>0.90</td><td>≈ 34 units (≈ 340 px)</td></tr>
-    <tr><td>$40 cash from a retired teacher</td><td>0.15</td><td>0.85</td><td>0.71</td><td>≈ 43 units</td></tr>
+    <tr><td>$40 cash from a retired teacher</td><td>0.15</td><td>0.9</td><td>0.70</td><td>≈ 44 units</td></tr>
     <tr><td>Stuffed wallet from a single mother</td><td>0.95</td><td>0.9</td><td>0.52</td><td>≈ 59 units (≈ 590 px)</td></tr>
   </table>
   <p><b>Speed is measured on the hand, not the progress bar.</b> The raw mouse speed (units per second) is smoothed with an exponential filter (τ = 0.15 s) because per-frame deltas are jittery. Measuring the hand rather than the bar means a heavy item doesn't punish you for the bar moving slowly. You just have to keep moving for longer.</p>
   <ul>
-    <li><b>Too slow</b> (&lt; 4 units/s for more than 0.6 s): the victim's awareness rises at 15 per second. A hand resting in a pocket gets noticed.</li>
-    <li><b>Too fast</b> (&gt; 40 units/s, lowered to 75% of that for the heaviest items): a small continuous cost while over the limit. Then, when the speed comes back under the limit, the whole “jerk episode” is charged in one go: <code>12 × (peak / limit)<sup>1.5</sup></code> detection, and 1.5× that to the victim's awareness. A slightly quick pull costs about 16; a yank at three times the limit costs 62, plus 93 on the victim, which fails the steal.</li>
+    <li><b>Too slow</b> (&lt; 4 units/s for more than 0.6 s): the victim's awareness rises at 8 per second (<code>stallDetectionRate</code>) and the detection meter at 4 per second. A hand resting in a pocket gets noticed.</li>
+    <li><b>Too fast</b> (&gt; 40 units/s, lowered to 75% of that for the heaviest items): a small continuous cost while over the limit. Then, when the speed comes back under the limit, the whole “jerk episode” is charged in one go: <code>15 × (peak / limit)<sup>1.5</sup></code> detection, and 1.5× that to the victim's awareness. A slightly quick pull costs about 20; a yank at three times the limit costs 78, plus 117 on the victim, which fails the steal.</li>
   </ul>
   <p><b>Why the episode is charged at its end:</b> an earlier version charged one fixed hit per jerk, so a short, violent yank cost the same as a pull that was barely too quick. Charging each episode by its peak makes the cost grow with how hard you yanked, and it doesn't depend on frame rate. Verified in play-tests: 15 and 30 units/s are clean, 45 costs +22, 60 costs +37, 120 gets you caught.</p>
 
@@ -394,7 +394,7 @@
 
   <h3>5.1 Pedestrian awareness</h3>
   <p>Each <code>Pedestrian</code> keeps an <b>awareness</b> value (0–100) that decays at 10 per second when nothing feeds it. Sight is checked every frame within a 120° cone and 5 m, with a raycast for line of sight:</p>
-  <div class="formula">Δawareness = 15 × (1 − distance / 5) × angleFactor × strangeness × Δt</div>
+  <div class="formula">Δawareness = 3 × 15 × (1 − distance / 5) × angleFactor × strangeness × Δt</div>
   <p><code>angleFactor</code> is 1 within 30° of where the NPC is facing and 0.5 in the periphery. The key term is <b>strangeness</b>, from <code>Pedestrian.Strangeness()</code>, which answers “does what the player is doing look odd?”:</p>
   <table class="small">
     <tr><th>Situation</th><th>Strangeness</th></tr>
@@ -507,7 +507,7 @@
   <p>This matters for the research data, not just the game. A line is <b>heard</b> only if the player is within 4.5 m <i>and</i> the bubble is on screen (the camera's forward vector against the direction to the NPC gives a dot product ≥ 0.35). Each heard line is reported once to <code>MoralTracker.RecordEavesdrop</code>, and each frame of hearing to <code>SessionSummary</code> for eavesdrop seconds. Shouted reactions (“Thief!”) are not eavesdropping and are excluded.</p>
 
   <h3>6.7 The dialogue bank</h3>
-  <p><code>Resources/DialogueBank.json</code> holds 401 lines across 25 temperaments (anxious, arrogant, tired, desperate, flashy, gruff…) and their situations, plus cues keyed to vulnerability. <code>DialogueBank</code> loads it with a small hand-written JSON parser, because Unity's <code>JsonUtility</code> can't read dictionaries. The writing was revised so that solo lines from vulnerable NPCs create a dilemma rather than small talk: “I had to choose between the heating bill and groceries this month.”</p>
+  <p><code>Resources/DialogueBank.json</code> holds 401 lines: 388 lines across 25 temperaments (anxious, arrogant, tired, desperate, flashy, gruff…) and their situations, plus 13 cues keyed to vulnerability. <code>DialogueBank</code> loads it with a small hand-written JSON parser, because Unity's <code>JsonUtility</code> can't read dictionaries. The writing was revised so that solo lines from vulnerable NPCs create a dilemma rather than small talk: “I had to choose between the heating bill and groceries this month.”</p>
 
   <h3>6.8 Decisions to defend</h3>
   <ul>
@@ -539,20 +539,20 @@
 <!-- ───────────────────────── MEMBER 4 ───────────────────────── -->
 <section class="page">
   <div class="member-head"><div><span class="tag" style="background:var(--m4)">Member 4</span><h2>7 · City &amp; crowd</h2></div>
-  <div class="meta">StreetBuilder (1,176) · NPCSpawner (297) · NPCPersonality (252)<br>WaypointManager (236) · NPCWalkAnimation (147) · LootItem (98)<br>NPCLod (78) · SceneSetup (245) · BuildStreetMenu (21)</div></div>
+  <div class="meta">StreetBuilder (1,176) · NPCSpawner (297) · NPCPersonality (252)<br>WaypointManager (236) · NPCWalkAnimation (147) · LootItem (98)<br>NPCLod (78) · SceneSetup (177) · BuildStreetMenu (21)</div></div>
 
   <p><b>What it is for the player:</b> the place and the people in it. A walled city block with streets, alleys and landmarks; 75 people with names, jobs and pockets who walk to places that make sense; and a crowd that thins out in exactly the alleys where a thief wants privacy.</p>
 
   <h3>7.1 Generating the city: StreetBuilder</h3>
   <p>Menu <i>PickpoketVR → Build Street</i> calls <code>StreetBuilder.Build()</code>. It is editor-only: the result is saved in the scene and never regenerated at runtime. In order:</p>
   <ol>
-    <li><code>LoadPrefabs</code> collects building, shop and prop prefabs from the Synty, Simple Town and Low Poly Street packs by path.</li>
-    <li><code>BuildGround</code>, <code>BuildRoadSurfaces</code> and <code>BuildDashedLine</code> lay a cross of 10 m roads from the plaza to the wall at ±60 m, with lane markings.</li>
+    <li><code>LoadPrefabs</code> collects prefabs by path: building shells, background buildings, café furniture, crates, the statue, wall pieces and the skyline from POLYGON Starter (<code>Assets/Synty/PolygonGeneric</code>, plus one car from <code>PolygonStarter</code>); the street-facing shops, bins, hot-dog truck and pizza car from Simple Town Lite; trees, benches, lamps, hydrants and signs from the Low Poly Street Pack.</li>
+    <li><code>BuildGround</code>, <code>BuildRoadSurfaces</code> and <code>BuildDashedLine</code> lay a 130 m × 130 m ground and a cross of four 16 m-wide streets (two 2.5 m lanes at ±3.5 m from the centre line, plus pavement) from the 20 m × 20 m plaza to the wall at ±60 m, with dashed centre lines. Alleys are 7 m wide at ±34 m; shops sit on a 20 m grid and background buildings on a 15 m grid.</li>
     <li><code>FillAllBlocks → FillQuadrant → PackRow</code> lines every street with buildings. <code>PackRow</code> walks a cursor along the street, instantiates the next prefab, <b>measures its real bounds</b>, shifts it so its leading edge sits on the cursor, then advances by its width plus a 1.5 m gap. It skips alley openings and drops a building that would overrun the row. Measuring bounds is what lets prefabs of different sizes, from different packs, sit edge to edge without overlapping.</li>
     <li><code>RemoveOverlappingBuildings</code> is a clean-up pass for any remaining intersections.</li>
     <li><code>DecorateAllAlleys</code> and <code>DecorateAllStreets</code> place benches, lamps, trees, hydrants and planters, plus café clusters and vendor stalls.</li>
     <li>Landmarks: <code>BuildFountain</code>, <code>BuildChurchFacade</code> (north), <code>BuildClockTower</code> (east), <code>PlaceParkedVehicles</code>, <code>BuildWallWithGates</code> (gates at south and west) and <code>PlaceSkylineBackdrop</code> beyond the wall.</li>
-    <li><code>BuildNavMesh</code> bakes the navigation mesh. Buildings and props get a <code>NavMeshObstacle</code> and are marked static so agents route around them.</li>
+    <li><code>BuildNavMesh</code> adds a <code>NavMeshSurface</code> to StreetBuilder (Collect Objects = All, Use Geometry = Physics Colliders, default Humanoid agent: radius 0.5 m, height 2 m, slope 45°, step 0.75 m) and bakes it. Buildings, the fountain basin, the church, the clock tower and parked vehicles get a carving box <code>NavMeshObstacle</code>, so agents route around them.</li>
   </ol>
 
   <figure style="margin-top:2mm">
@@ -580,10 +580,10 @@
   <pre>upperLegL.localRotation = restL;
 upperLegL.rotation = Quaternion.AngleAxis(sin(cycle) * legSwing * moveFactor, transform.right) * upperLegL.rotation;</pre>
   <p>Because the rotation is around a world axis applied on top of the rest pose, it works whatever each bone's local orientation is. The swing scales with the agent's actual speed (smoothed) and eases back to rest when it stops. Arms counter-swing.</p>
-  <p><b>NPCLod.</b> Within 15 m the animation always runs. Between 15 and 30 m the Animator culls updates when off-screen. Beyond 30 m it is disabled. Together with the dialogue early-out (Member 3) and line-of-sight raycasts only inside vision cones (Member 2), this keeps 78 agents at a steady frame rate on an RTX 3060 laptop.</p>
+  <p><b>Every NPC is always walking.</b> <code>NPCWalkAnimation</code> runs at every distance, so the crowd never freezes in the background. <code>NPCLod</code> is left over from the earlier Mecanim setup: it only switches the model's Animator by distance (on within 30 m, off beyond), and the game doesn't use that Animator, so it doesn't affect the walk. What keeps 78 agents at a steady frame rate on an RTX 3060 laptop is the dialogue early-out (Member 3) and line-of-sight raycasts only inside vision cones (Member 2). If asked: we chose not to cut the walk with distance because a frozen crowd in the distance looks wrong.</p>
 
   <h3>7.5 SceneSetup</h3>
-  <p>Menu <i>PickpoketVR → Setup Scene</i> builds the player rig (<code>XR Origin</code>, camera, two hand controllers with <code>PickpocketHand</code>), the <code>--- Managers ---</code> object and the HUD canvas, so a new scene can be prepared in one click. The report (§4, Route B) lists the few components it doesn't create.</p>
+  <p>Menu <i>PickpoketVR → Setup Scene</i> builds the player rig (<code>XR Origin</code>, camera, two hand controllers with <code>PickpocketHand</code>), the <code>--- Managers ---</code> object and the HUD canvas, plus <code>XR Interaction Manager</code>, <code>StreetBuilder</code> and <code>WaypointManager</code>, so a new scene can be prepared in one click. The report (§4, Step 4) explains what each part does and how to build the same hierarchy by hand.</p>
 
   <h3>7.6 Decisions to defend</h3>
   <ul>
@@ -704,7 +704,7 @@ upperLegL.rotation = Quaternion.AngleAxis(sin(cycle) * legSwing * moveFactor, tr
   <p><b>What it is for the player:</b> everything they read and the shape of a run. Start, play, get caught, see what you did, try again. It includes the two pieces of UI the game depends on most: the pocket panel that lets you choose what to take, and the withdraw gauge you steer by.</p>
 
   <h3>9.1 GameManager</h3>
-  <p>Holds <code>isGameActive</code> and <code>totalScore</code> and raises <code>onGameStart</code>, <code>onScoreChanged</code> and <code>onGameOver</code> (UnityEvents). Other systems subscribe rather than being called directly, so new reactions to game over need no changes here. <code>Awake</code> creates any missing singleton (PseudoHaptics, MoralTracker, ReflectionUI, OllamaClient, VisualEffects, EventLogger, SessionSummary).</p>
+  <p>Holds <code>isGameActive</code> and <code>totalScore</code> and raises <code>onGameStart</code>, <code>onScoreChanged</code> and <code>onGameOver</code> (UnityEvents). Other systems subscribe rather than being called directly, so new reactions to game over need no changes here. <code>Start</code> creates ReflectionUI and OllamaClient (they are not in the scene) and re-creates PseudoHaptics, MoralTracker, VisualEffects, EventLogger or SessionSummary if one is missing. It does not create DetectionManager, NPCSpawner, WorldPocketUI or the UI.</p>
 
   <h3>9.2 The pocket panel: WorldPocketUI</h3>
   <p>When a target is prompted, <code>Show(ped)</code> builds a <b>world-space</b> canvas (600 × 300 units, scaled down) behind the NPC. It shows “POCKET CONTENTS”, one slot per item with its icon, name and value (a wallet shows “$???”), and a hint line. Every frame it follows the NPC and billboards towards the camera. While the hand is in the pocket the selected slot is highlighted, and the slot's world position is used to place the hand. A world-space panel was chosen over a screen overlay because it keeps the player looking at the victim, not at a menu. <code>PocketPeekUI</code> is the screen-space fallback.</p>
@@ -784,7 +784,7 @@ upperLegL.rotation = Quaternion.AngleAxis(sin(cycle) * legSwing * moveFactor, tr
   <h3>What each person should be able to do without notes</h3>
   <ul>
     <li>Explain their part in two sentences to someone who hasn't seen the game.</li>
-    <li>Name their scripts and which GameObject each is on (REPORT.md §6 has the full map).</li>
+    <li>Name their scripts and which GameObject each is on (REPORT.md §5 has the full map).</li>
     <li>Give one formula or algorithm from their section and explain why it is shaped that way.</li>
     <li>Describe one thing that went wrong and how it was fixed.</li>
     <li>Explain how their part connects to the steal in section 3.4.</li>
@@ -797,7 +797,7 @@ upperLegL.rotation = Quaternion.AngleAxis(sin(cycle) * legSwing * moveFactor, tr
     <li><b>Student and parent-with-child personas</b> from the original design were not built.</li>
     <li><b>Live LLM dialogue</b> works but is slow on our hardware, so it's optional; responses aren't streamed.</li>
     <li><b>NPCs don't idle-animate</b> when standing still, and one item icon (“Drugs”) is a plain square.</li>
-    <li><b>Licensing.</b> Synty and Asset Store packs are committed to the repository only because it is private. It must not be made public without removing them.</li>
+    <li><b>Licensing.</b> The three Synty / Asset Store packs are included in the repository so the project opens directly. They stay under their publishers' licences: don't redistribute them or reuse them outside this project. Anyone rebuilding from scratch downloads them from the links in the report (§1). Only Simple Town Lite needs its materials converted to URP.</li>
   </ul>
 </section>
 
@@ -820,7 +820,7 @@ upperLegL.rotation = Quaternion.AngleAxis(sin(cycle) * legSwing * moveFactor, tr
     <tr><td>World-space UI</td><td>A canvas placed in the 3D scene, as opposed to one drawn flat over the screen.</td></tr>
     <tr><td>JSONL</td><td>JSON Lines: one complete JSON object per line of a text file.</td></tr>
     <tr><td>Ollama</td><td>A free tool for running language models locally. Optional here.</td></tr>
-    <tr><td>Quaternius</td><td>The source of the free (CC0) 3D character models used for every NPC.</td></tr>
+    <tr><td>Quaternius</td><td>The author of the free (CC0) 3D character models used for every NPC. We downloaded them from Poly Pizza.</td></tr>
     <tr><td>Synty</td><td>Studio that makes the low-poly POLYGON and Simple Town art packs used for the city.</td></tr>
   </table>
 

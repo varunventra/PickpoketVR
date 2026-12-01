@@ -98,7 +98,7 @@ We don't know the exact slot length yet. **Ask the instructor**, then use the co
 | What stops the player just being noticed for walking near people? | Member 2 | The strangeness model: presence alone counts 0.25 and is capped. Only strange behaviour builds suspicion. A 70 s innocent walk ends with detection 0 |
 | How do you know "listened first" is accurate? | Member 5 | A line counts only if the player was within 4.5 m with the bubble on screen, and only if it was heard before the hand went in. Lines heard during the reach don't count |
 | How long did it take / what was hardest? | Anyone | Have one honest sentence ready for your own part |
-| Can I run it myself? | Member 1 | Yes. The README has the steps, and the report rebuilds it from scratch |
+| Can I run it myself? | Member 1 | Yes. Clone the GitHub repository and open it in Unity 6000.5.8f1: every asset is already included, so you just open `SampleScene` and press Play (README). The report also rebuilds it from an empty project, step by step |
 
 **Rule for everyone:** never say the game "shows" or "proves" anything about players. Say it is "built to test" it.
 

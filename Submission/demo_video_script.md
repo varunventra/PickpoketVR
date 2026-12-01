@@ -26,8 +26,8 @@ Record the screen first (no talking), then record the narration separately while
 
 **Prepare the material for half 1 (Build it)**
 1. Create a **new, empty folder** for the rebuild, for example `Desktop\PickpoketVR_Rebuild`. You will make a fresh Unity project there on camera.
-2. Download the three Asset Store packs into your Unity account beforehand (Package Manager → My Assets → Download), so importing on camera is quick.
-3. Keep the main `PickpoketVR` project folder open in File Explorer. You'll copy `Assets/Scripts`, `Assets/Resources`, `Assets/Animations/Quaternius_Controller.controller`, `Assets/Models/Quaternius` and `Assets/Synty/PolygonGeneric` from it.
+2. Add the three free packs (Low Poly Street Pack, POLYGON Starter Pack, Simple Town Lite) to your Unity account and download them beforehand (Package Manager → My Assets → Download), so importing on camera is quick.
+3. Keep the main `PickpoketVR` project folder open in File Explorer. You'll copy `Assets/Scripts`, `Assets/Resources` and `Assets/Models/Quaternius` from it.
 4. In Unity, use a clean layout: **Window → Layouts → Default**. Make the editor full screen.
 
 **Prepare the material for half 2 (Play it)**
@@ -55,7 +55,7 @@ Record the screen first (no talking), then record the narration separately while
 ### Scene 2 · Create the project · 0:45–1:30
 **SCREEN:** Unity Hub.
 **DO:**
-1. Unity Hub → **New project** → pick **Universal 3D** → name it `PickpoketVR` → location: your rebuild folder → **Create project**.
+1. Unity Hub → **New project** → editor version **6000.5.8f1** → pick **Universal 3D** → name it `PickpoketVR` → location: your rebuild folder → **Create project**.
 2. Cut the wait. When the editor opens, go to **Window → Package Manager → Unity Registry**.
 3. Search for and install **AI Navigation**, **Input System**, **XR Interaction Toolkit**, **OpenXR** and **XR Hands**. Click "Yes" on the Input System restart prompt.
 
@@ -77,28 +77,28 @@ Record the screen first (no talking), then record the narration separately while
 ### Scene 4 · Import the art · 2:10–3:10
 **SCREEN:** Package Manager → My Assets, then File Explorer next to Unity.
 **DO:**
-1. **My Assets** → import **Low Poly Street Pack** → **Import**. Do the same for **POLYGON Starter Pack** and **Simple Town Lite**. Cut the import waits.
-2. Drag `Assets/Synty/PolygonGeneric` from the main project's folder into the new project's `Assets/Synty/` folder in File Explorer.
-3. In Unity, select the Synty `Materials` folders → **Edit → Rendering → Materials → Convert Selected Built-in Materials to URP**. Show a pink material turning normal if you can.
-4. Copy `Assets/Models/Quaternius` the same way. Click one FBX and show **Rig → Animation Type: Generic** in the Inspector.
+1. **My Assets** → select **Low Poly Street Pack** → **Import** → import everything. Do the same for **POLYGON Starter Pack** and **Simple Town Lite**. Cut the import waits.
+2. In the Project window, open `Assets/Synty` and show the three folders the POLYGON Starter Pack installed: `PolygonGeneric`, `PolygonStarter`, `SyntyPackageHelper`.
+3. Drag a Simple Town Lite prefab (for example `PizzaShop`) into the scene: it is pink. Select `Assets/SimpleTownLite/Materials` → **Edit → Rendering → Materials → Convert Selected Built-In Materials to Current SRP**. Show it turning normal, then delete the prefab from the scene.
+4. In File Explorer, copy `Assets/Models/Quaternius` from the main project into the new one. Click one FBX (for example `Suit`) and show **Rig → Animation Type: Generic** in the Inspector.
 
 **SAY:**
-> Step two is the art. From the Asset Store we import three free packs: Low Poly Street Pack, Synty's POLYGON Starter Pack and Simple Town Lite. The buildings come from Synty's POLYGON Generic pack. The links are at the start of our report.
+> Step two is the art. From the Asset Store we import three free packs: the Low Poly Street Pack for trees, benches and lamps; Synty's POLYGON Starter Pack, which gives us the building shells, café props and the city wall; and Simple Town Lite for the shop fronts and the vans. The links are at the start of our report.
 >
-> Synty's materials are made for Unity's old render pipeline, so they show up pink. Unity's material converter fixes that in one click.
+> Simple Town Lite is the only pack made for Unity's old render pipeline, so its buildings show up pink. Unity's material converter fixes that in one click. The other two packs need nothing.
 >
-> The characters are thirteen free models from Quaternius. They're public domain, so they're included in our repository. Their rig type is Generic.
+> The characters are thirteen free models by Quaternius, which we downloaded from Poly Pizza. They're public domain, so they're included in our repository. Their rig type is Generic.
 
 ### Scene 5 · Add our scripts · 3:10–3:50
 **SCREEN:** File Explorer, then Unity's Project window.
 **DO:**
-1. Copy `Assets/Scripts`, `Assets/Resources` and `Assets/Animations/Quaternius_Controller.controller` from the main project into the new one.
+1. Copy `Assets/Scripts` and `Assets/Resources` from the main project into the new one.
 2. Switch to Unity and let it compile (cut the wait).
 3. Point the mouse at the new **PickpoketVR** menu in the menu bar and open it, showing *Setup Scene*, *Build Street* and *Data Export*.
 4. Briefly expand the `Scripts` folder to show the sub-folders: GameManagement, LLM, NPC, Player, Research, UI, Editor.
 
 **SAY:**
-> Step three. We copy in our forty scripts, the dialogue bank (four hundred lines of NPC speech) and the animator controller. They're organised by system: game management, dialogue, NPCs, the player, research logging and UI.
+> Step three. We copy in our forty scripts and the dialogue bank: four hundred lines of NPC speech. The scripts are organised by system: game management, dialogue, NPCs, the player, research logging and UI.
 >
 > Once they compile, there's a new PickpoketVR menu. We'll use two of its commands to build the whole scene.
 
@@ -121,7 +121,7 @@ Record the screen first (no talking), then record the narration separately while
 >
 > Under UI are the detection bar, the score, the steal pop-up, the game-over screen and the pickpocket speed gauge. Every one of these scripts builds its own interface when the game starts.
 >
-> If you'd rather do it by hand, the report lists every script, the object it goes on, and when.
+> If you'd rather do it by hand, the report explains each of these parts and how to build it yourself, component by component.
 
 ### Scene 7 · Build Street: generate the city · 5:10–6:20
 **SCREEN:** Scene view, zoomed out.
@@ -147,16 +147,16 @@ Record the screen first (no talking), then record the narration separately while
 ### Scene 8 · Press Play: it runs · 6:20–7:00
 **SCREEN:** Game view + Console.
 **DO:**
-1. **File → Build Profiles** → **Add Open Scenes**. Close the window.
-2. Press **Play**, click into the Game view, and press any key.
-3. Show the Console line `[NPCSpawner] Spawned 75/75 pedestrians + 3/3 cops`.
-4. Walk forward into the crowd for a few seconds.
-5. Stop Play.
+1. Press **Play**, click into the Game view, and press any key.
+2. Show the Console line `[NPCSpawner] Spawned 75/75 pedestrians + 3/3 cops`.
+3. Walk forward into the crowd for a few seconds.
+4. Stop Play.
+5. **File → Build Profiles** → select **Windows** → show `Scenes/SampleScene` ticked in its Scene List (if it isn't: **Scene List** → **Add Open Scenes**). Hover over **Build**, but don't build on camera. Close the window.
 
 **SAY:**
-> Add the scene to the build, and press Play.
+> Press Play.
 >
-> When the game starts, the spawner adds the rest of the scripts by itself: every pedestrian gets its AI, its walk animation and its dialogue, and the three police officers get the police AI. Seventy-five pedestrians and three cops. That's the whole project rebuilt. To make an executable, it's File, Build Profiles, Build.
+> When the game starts, the spawner adds the rest of the scripts by itself: every pedestrian gets its AI, its walk animation and its dialogue, and the three police officers get the police AI. Seventy-five pedestrians and three cops. That's the whole project rebuilt. To make an executable: File, Build Profiles, check our scene is in the list, and Build.
 >
 > Now let's play it.
 
@@ -239,7 +239,7 @@ Record each scene below as its own take, and retry until you get a good one. Dia
 **End card (add in editing):**
 - the team members' names;
 - the GitHub link;
-- "Assets: Quaternius (CC0), Synty Studios, Dynamic Art. Built with Unity 6."
+- "Assets: Quaternius (CC0, via Poly Pizza), Synty Studios, Dynamic Art. Built with Unity 6000.5.8f1."
 
 ---
 

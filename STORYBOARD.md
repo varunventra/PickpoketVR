@@ -71,7 +71,9 @@
 - [x] IEEE VR extended abstract (false playtest claims removed; numbers corrected)
 - [x] REPORT.md, README.md, Team Guide PDF (work split + technical deep dive), video script
 - [ ] Demo video recording (script ready: Submission/demo_video_script.md)
-- [ ] Presentation slides
+- [x] Presentation slides (deck artifact + Submission/presentation_guide.md)
+- [x] Report PDF with cover/contents (Docs/src/build_report_pdf.py); Setup Scene rebuild verified
+- [x] Report fixes from independent review (15/20): assets, manual Setup Scene steps, city layout, code excerpts, 8 editor screenshots, log appendix; propagated to README, Team Guide, deck, video script, presentation guide, abstract
 - [ ] Final commit & push
 
 ---
@@ -89,3 +91,5 @@
 | 2026-12-01 | Keep stricter pocket zone (±50° of behind) | Varun: deliberate deviation, documented |
 | 2026-12-01 | Team Guide uses role placeholders (Member 1 = Varun, lead) | Names filled in later |
 | 2026-12-01 | Skip student + parent-with-child personas | Varun: ignore |
+| 2026-12-01 | Repo public until after the presentation, art packs left in | Varun, aware of the licence issue |
+| 2026-12-01 | Every fix must be reflected in all deliverable documents | Varun |

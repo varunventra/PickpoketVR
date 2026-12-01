@@ -2,7 +2,7 @@
 
 A first-person pickpocketing game about who you steal from. You work a crowded city block: listen to strangers, slip behind them, reach into their pockets and ease out a wallet slowly enough that they don't feel it. The 75 pedestrians are people, not targets. Some are bankers, some are choosing between rent and groceries, and what they say tells you both what's in their pockets and what it would cost them to lose it.
 
-Built in Unity 6 (URP) as a research prototype for the IEEE VR 2027 demo track. It combines **pseudo-haptic feedback**, **NPCs with personalities**, a **moral layer** and **research-grade behaviour logging**.
+Built in Unity 6000.5.8f1 (URP 17.5) as a research prototype for the IEEE VR 2027 demo track. It combines **pseudo-haptic feedback**, **NPCs with personalities**, a **moral layer** and **research-grade behaviour logging**.
 
 **Explainer video:** *add the YouTube link here* · **Project report:** [REPORT.md](REPORT.md) (PDF: [Submission/PickpoketVR_Project_Report.pdf](Submission/PickpoketVR_Project_Report.pdf)), which also rebuilds the project from an empty Unity scene, step by step.
 
@@ -21,22 +21,22 @@ Built in Unity 6 (URP) as a research prototype for the IEEE VR 2027 demo track. 
 | | |
 |---|---|
 | OS | Windows 10/11 (64-bit) |
-| Engine | **Unity 6** (6000.x) with *Windows Build Support*. The project uses URP 17.5 |
+| Engine | **Unity 6000.5.8f1** with *Windows Build Support* (the version we built and tested on; older versions are in the [Unity download archive](https://unity.com/releases/editor/archive)). The project uses URP 17.5 |
 | Input | **Keyboard + mouse**. A VR code path exists, but OpenXR is switched off because the team has no headset to test on |
 | Hardware | Tested on an RTX 3060 Laptop (6 GB), i7-11800H, 16 GB RAM: steady frame rate with 78 NPCs |
 | Optional | [Ollama](https://ollama.com) for live LLM dialogue. Without it the game uses its built-in dialogue bank |
 
 ## Run it
 
-1. Clone the repository (private; ask the team for access):
+1. Clone the repository:
    ```bash
    git clone https://github.com/varunventra/PickpoketVR.git
    ```
-2. In **Unity Hub → Add**, select the cloned `PickpoketVR` folder and open it with Unity 6. The first import takes a few minutes.
+2. In **Unity Hub → Add**, select the cloned `PickpoketVR` folder and open it with Unity 6000.5.8f1. The first import takes a few minutes. Every asset the game needs is already in the repository, so nothing else has to be imported.
 3. Open `Assets/Scenes/SampleScene.unity`.
 4. Press **Play**, click inside the Game view, and press any key to start.
 
-**To make a standalone build:** File → Build Profiles → Windows → Build. `SampleScene` is the only scene.
+**To make a standalone build:** File → Build Profiles → select **Windows** → check that `Scenes/SampleScene` is ticked in its Scene List → **Build**, and pick an empty folder. `SampleScene` is the only scene.
 
 **Optional live dialogue:** install Ollama, run `ollama pull llama3.1:8b`, and keep `ollama serve` running before you press Play. The game detects it automatically. If Ollama isn't found, the Console shows `[OllamaClient] Not available — using DialogueBank fallback` and everything still works.
 
@@ -80,7 +80,7 @@ Assets/
     UI/              ReflectionUI, GameOverUI, WorldPocketUI, PocketPeekUI, PickpocketTimingUI,
                      DetectionBarUI, ScoreUI, StealNotification, VisualEffects, ItemIconGenerator, UISprites
     Editor/          SceneSetup, BuildStreetMenu, DataExporter (menu: PickpoketVR → …)
-  Resources/         DialogueBank.json (401 lines across 25 temperaments)
+  Resources/         DialogueBank.json (401 lines: 25 temperaments + vulnerability cues)
   Models/Quaternius/ NPC character models (CC0)
   Synty/, LowpolyStreetPack/, SimpleTownLite/   third-party art (see below)
   Scenes/SampleScene.unity
@@ -110,13 +110,12 @@ In the editor, **PickpoketVR → Data Export** browses sessions and exports CSV.
 | Asset | Source | Licence |
 |---|---|---|
 | Low Poly Street Pack (Dynamic Art) | [Unity Asset Store #67475](https://assetstore.unity.com/packages/3d/environments/urban/low-poly-street-pack-67475) | Asset Store EULA |
-| POLYGON – Starter Pack (Synty) | [Unity Asset Store #156819](https://assetstore.unity.com/packages/3d/props/polygon-starter-pack-156819) | Asset Store EULA |
+| POLYGON – Starter Pack (Synty), one pack that installs `Assets/Synty/PolygonGeneric`, `PolygonStarter` and `SyntyPackageHelper` | [Unity Asset Store #156819](https://assetstore.unity.com/packages/3d/props/polygon-starter-pack-156819) or [Synty Store](https://syntystore.com/products/polygon-starter-pack) | Asset Store EULA / Synty licence |
 | Simple Town Lite – Cartoon Assets (Synty) | [Unity Asset Store #43480](https://assetstore.unity.com/packages/slug/43480) | Asset Store EULA |
-| POLYGON Generic (Synty) | [Synty Store](https://syntystore.com) | Synty EULA |
-| Character models | [Quaternius](https://quaternius.com) | CC0 |
+| 13 character models by Quaternius (downloaded from Poly Pizza) | [Poly Pizza](https://poly.pizza/search/low%20poly%20characters) · [quaternius.com](https://quaternius.com) | CC0 |
 | Ollama (optional) | [ollama.com](https://ollama.com) | MIT |
 
-The art packs are in this repository only because it is private. Don't make it public without removing them.
+The three Synty / Asset Store packs are included so the project opens directly. They stay under their publishers' licences: don't redistribute them or reuse them outside this project. To rebuild the project from scratch, download them from the links above (REPORT.md §4, Route B). Only Simple Town Lite needs its materials converted to URP.
 
 ## Unity packages
 

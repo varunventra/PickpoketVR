@@ -16,7 +16,7 @@ ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
 li { margin-bottom: 1.1mm; }
 a { color: #2f5f9e; text-decoration: none; word-break: break-all; }
 code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.6pt; background: var(--soft); padding: 0 1mm; border-radius: 2px; }
-pre { font-family: Consolas, monospace; font-size: 8.1pt; background: var(--soft); padding: 3mm; border-radius: 3px; margin: 0 0 3mm; white-space: pre; line-height: 1.35; break-inside: avoid; overflow: hidden; }
+pre { font-family: Consolas, monospace; font-size: 8.1pt; background: var(--soft); padding: 3mm; border-radius: 3px; margin: 0 0 3mm; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.35; break-inside: avoid; overflow: hidden; }
 pre code { background: none; padding: 0; font-size: inherit; }
 table { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 8.8pt; }
 th, td { text-align: left; vertical-align: top; padding: 1.4mm 2mm; border-bottom: 1px solid var(--rule); }
@@ -36,7 +36,8 @@ strong { font-weight: 650; }
 <li>§3 is a short account of how we actually built it.</li>
 <li>§4 is the tutorial: it rebuilds the project from an empty Unity project, one numbered step at a time. Each step says which scripts to attach to which GameObjects, and when.</li>
 <li>§5 is the full script → GameObject table.</li>
-<li>§6–§10 cover how the systems work, how to play, testing, limitations and the team.</li>
+<li>§6–§10 cover how the systems work (with key code excerpts), how to play, testing, limitations and the team.</li>
+<li>Appendix A is a session-log excerpt backing one of the §8 test results.</li>
 </ul>
 <hr />
 <h2>1. Third-Party Assets and Packages (install these first)</h2>
@@ -52,39 +53,33 @@ strong { font-weight: 650; }
 </thead>
 <tbody>
 <tr>
+<td>POLYGON – Starter Pack (one pack; it installs <code>Assets/Synty/PolygonGeneric</code>, <code>Assets/Synty/PolygonStarter</code> and <code>Assets/Synty/SyntyPackageHelper</code>)</td>
+<td>Synty Studios · free</td>
+<td>Unity Asset Store: <a href="https://assetstore.unity.com/packages/3d/props/polygon-starter-pack-156819">https://assetstore.unity.com/packages/3d/props/polygon-starter-pack-156819</a> · Synty Store: <a href="https://syntystore.com/products/polygon-starter-pack">https://syntystore.com/products/polygon-starter-pack</a></td>
+<td>Building shells, background buildings, café tables and chairs, shelves, crates, barrels, food, bottles, the statue and plinth, the perimeter wall, the skyline, and one parked car</td>
+</tr>
+<tr>
 <td>Low Poly Street Pack</td>
 <td>Dynamic Art · Unity Asset Store · free</td>
 <td>https://assetstore.unity.com/packages/3d/environments/urban/low-poly-street-pack-67475</td>
-<td>Trees, bushes, benches, lamps, hydrants, mailboxes, signs, planters, road blocks</td>
-</tr>
-<tr>
-<td>POLYGON – Starter Pack</td>
-<td>Synty Studios · Unity Asset Store · free</td>
-<td>https://assetstore.unity.com/packages/3d/props/polygon-starter-pack-156819</td>
-<td>Base environment pieces</td>
+<td>Trees, bushes, plant pots, benches, lamps, hydrants, mailboxes, news boards, phone boxes, fuse boxes, street signs, road blocks</td>
 </tr>
 <tr>
 <td>Simple Town Lite – Cartoon Assets</td>
 <td>Synty Studios · Unity Asset Store · free</td>
 <td>https://assetstore.unity.com/packages/slug/43480</td>
-<td>Town buildings and vehicles (pizza vans)</td>
+<td>Street-facing shops (apartment block, pizza shop, drugstore), bins, the hot-dog truck and the pizza car</td>
 </tr>
 <tr>
-<td>POLYGON Generic</td>
-<td>Synty Studios · Synty Store</td>
-<td>https://syntystore.com</td>
-<td>Building shells and street props (<code>Assets/Synty/PolygonGeneric</code>)</td>
-</tr>
-<tr>
-<td>13 character models (Suit, Formal, Beach, Farmer, Worker, Punk, Adventurer, PoliceOfficer and five Smooth_* variants)</td>
-<td>Quaternius · CC0 (public domain)</td>
-<td>https://quaternius.com</td>
-<td>Every NPC body (<code>Assets/Models/Quaternius</code>). Because they are CC0, the FBX files are included in the repository</td>
+<td>13 character models: Suit, Formal, Beach, Smooth_Female_Casual, Farmer, Smooth_Female_Dress, Worker_v2, Worker, Punk, Adventurer, Smooth_Male_LongSleeve, Smooth_Female_Alternative, PoliceOfficer</td>
+<td>Quaternius · CC0 (public domain) · downloaded from Poly Pizza</td>
+<td>https://poly.pizza/search/low%20poly%20characters (author page: <a href="https://quaternius.com)">https://quaternius.com)</a></td>
+<td>Every NPC body (<code>Assets/Models/Quaternius</code>). The folder holds 19 FBX files; these 13 are the ones the game uses. Because they are CC0, they are included in the repository</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><strong>Licence note.</strong> The Synty and Asset Store packs are committed to this <strong>private</strong> repository so the instructor can open the project directly. They must not be redistributed. If the repository is ever made public, remove <code>Assets/Synty</code>, <code>Assets/LowpolyStreetPack</code> and <code>Assets/SimpleTownLite</code>, and import them from the links above instead.</p>
+<p><strong>Licence note.</strong> The three Synty / Asset Store packs are included in the repository so the project opens directly, without importing anything. They remain under their publishers' licences (Unity Asset Store EULA and Synty's licence): do not redistribute them or reuse them outside this project. To rebuild from scratch (§4, Route B), download them yourself from the links above.</p>
 </blockquote>
 <h3>1.2 Unity packages (Window → Package Manager → Unity Registry)</h3>
 <table>
@@ -267,7 +262,7 @@ strong { font-weight: 650; }
 </ul>
 <h3>Route A — open the finished project (about 10 minutes)</h3>
 <ol>
-<li>Install <strong>Unity Hub</strong> and <strong>Unity 6</strong> (6000.x) with <em>Windows Build Support</em>.</li>
+<li>Install <strong>Unity Hub</strong> and <strong>Unity 6000.5.8f1</strong> with <em>Windows Build Support</em>. If Unity Hub doesn't list that version, get it from the Unity download archive (<a href="https://unity.com/releases/editor/archive).">https://unity.com/releases/editor/archive).</a> We built and tested only on this version.</li>
 <li>Clone the repository: <code>git clone <a href="https://github.com/varunventra/PickpoketVR.git">https://github.com/varunventra/PickpoketVR.git</a></code></li>
 <li>In Unity Hub, click <strong>Add → Add project from disk</strong> and select the <code>PickpoketVR</code> folder. Open it. The first import takes several minutes.</li>
 <li>Open <code>Assets/Scenes/SampleScene.unity</code>.</li>
@@ -276,27 +271,33 @@ strong { font-weight: 650; }
 <h3>Route B — rebuild from scratch</h3>
 <h4>Step 1 · Create the project</h4>
 <ol>
-<li>Unity Hub → <strong>New project</strong> → <strong>Universal 3D</strong> template → Unity 6. Name it <code>PickpoketVR</code>.</li>
-<li>Open <strong>Window → Package Manager → Unity Registry</strong> and install the packages from §1.2: AI Navigation, Input System, XR Interaction Toolkit, OpenXR and XR Hands.</li>
+<li>Unity Hub → <strong>New project</strong> → <strong>Universal 3D</strong> template → editor <strong>6000.5.8f1</strong>. Name it <code>PickpoketVR</code>.</li>
+<li>Open <strong>Window → Package Manager → Unity Registry</strong> and install the packages from §1.2: AI Navigation, Input System, XR Interaction Toolkit, OpenXR and XR Hands. If Unity offers to enable the new input backend and restart, either answer is fine: the next step sets it.</li>
 <li>Open <strong>Edit → Project Settings → Player → Other Settings</strong> and set <strong>Active Input Handling</strong> to <strong>Both</strong>. Unity restarts.</li>
 <li>Under <strong>Project Settings → XR Plug-in Management</strong>, leave <strong>OpenXR unticked</strong>. Tick it only when testing on a headset.</li>
-<li>Under <strong>Project Settings → Graphics → Always Included Shaders</strong>, add <strong>Universal Render Pipeline/Particles/Unlit</strong>. The steal particle burst needs it in builds.</li>
+<li>Under <strong>Project Settings → Graphics → Always Included Shaders</strong>, increase the size by one and pick <strong>Universal Render Pipeline/Particles/Unlit</strong>. The steal particle burst needs it in builds.</li>
 </ol>
-<p><em>You should see:</em> an empty URP project with no Console errors.</p>
+<figure><img alt="Package Manager → Project → All Packages after Step 1 (AI Game Developer — MCP is our development-only tool)" src="../images/setup_packages.png"><figcaption>Package Manager → Project → All Packages after Step 1 (AI Game Developer — MCP is our development-only tool)</figcaption></figure>
+<figure><img alt="Active Input Handling set to Both" src="../images/setup_input_handling.png"><figcaption>Active Input Handling set to Both</figcaption></figure>
+<figure><img alt="Always Included Shaders with the URP particle shader added" src="../images/setup_always_included.png"><figcaption>Always Included Shaders with the URP particle shader added</figcaption></figure>
+<p><em>You should see:</em> an empty URP project with no Console errors, and the packages above under <strong>Package Manager → Project → All Packages</strong>.</p>
 <h4>Step 2 · Import the art</h4>
 <ol>
-<li>In <strong>Window → Package Manager → My Assets</strong>, download and import <strong>Low Poly Street Pack</strong>, <strong>POLYGON Starter Pack</strong> and <strong>Simple Town Lite</strong> (links in §1.1).</li>
-<li>Import <strong>POLYGON Generic</strong> from the Synty Store into <code>Assets/Synty/PolygonGeneric</code>.</li>
-<li>The Synty packs ship with built-in pipeline materials, which render pink in URP. Select their <code>Materials</code> folders and run <strong>Edit → Rendering → Materials → Convert Selected Built-in Materials to URP</strong>.</li>
-<li>Copy the folder <code>Assets/Models/Quaternius/</code> from our repository into your project with the same path. These are the 13 CC0 character FBX files. Our code loads them by path, so keep the file names. In the Inspector, set each one's <strong>Rig → Animation Type</strong> to <strong>Generic</strong>.</li>
+<li>Import the three packs from §1.1, either:<ul>
+<li><strong>from the Unity Asset Store:</strong> add each free pack to your account on its Asset Store page, then in <strong>Window → Package Manager → My Assets</strong> select it, click <strong>Download</strong>, then <strong>Import</strong> and import everything; or</li>
+<li><strong>from the Synty Store</strong> (POLYGON Starter Pack only): download the <code>.unitypackage</code>, then <strong>Assets → Import Package → Custom Package…</strong> and import everything.</li>
+</ul>
+</li>
+<li>You now have <code>Assets/LowpolyStreetPack</code>, <code>Assets/SimpleTownLite</code> and <code>Assets/Synty</code> (with <code>PolygonGeneric</code>, <code>PolygonStarter</code> and <code>SyntyPackageHelper</code> inside it, all from the one POLYGON Starter Pack).</li>
+<li><strong>Convert only Simple Town Lite's materials.</strong> It is the only pack that ships built-in-pipeline <em>Standard</em> materials (9 of them), which render pink in URP. Select the folder <code>Assets/SimpleTownLite/Materials</code>, then run <strong>Edit → Rendering → Materials → Convert Selected Built-In Materials to Current SRP</strong>. (Unity's newer tool, <strong>Window → Rendering → Render Pipeline Converter → Material Upgrade</strong>, does the same.) The POLYGON materials use Synty's own shaders and the Low Poly Street Pack has no material files, so neither needs converting.</li>
+<li>Copy the folder <code>Assets/Models/Quaternius/</code> from our repository into your project at the same path. These are the CC0 character FBX files. Our code loads them by path, so keep the file names. Each one's <strong>Rig → Animation Type</strong> must be <strong>Generic</strong>: the <code>.meta</code> files in the folder already say so, so copy them too.</li>
 </ol>
-<p><em>You should see:</em> the packs in the Project window and no pink materials when you drag a Synty prefab into the scene.</p>
+<p><em>You should see:</em> the three packs in the Project window, and no pink materials when you drag a Simple Town Lite prefab (for example <code>PizzaShop</code>) into the scene.</p>
 <h4>Step 3 · Add our scripts and data</h4>
 <ol>
 <li>Copy these from our repository into your project at the same paths:<ul>
 <li><code>Assets/Scripts/</code> (all sub-folders)</li>
 <li><code>Assets/Resources/DialogueBank.json</code> (the 401-line dialogue bank)</li>
-<li><code>Assets/Animations/Quaternius_Controller.controller</code></li>
 </ul>
 </li>
 <li>Wait for compilation to finish.</li>
@@ -305,7 +306,7 @@ strong { font-weight: 650; }
 <h4>Step 4 · Build the scene skeleton: <strong>PickpoketVR → Setup Scene</strong></h4>
 <ol>
 <li>Create a new scene with <strong>File → New Scene → Basic (URP)</strong>. Save it as <code>Assets/Scenes/SampleScene.unity</code>.</li>
-<li>Run <strong>PickpoketVR → Setup Scene</strong>.</li>
+<li>Run <strong>PickpoketVR → Setup Scene</strong> (source: <code>Assets/Scripts/Editor/SceneSetup.cs</code>).</li>
 </ol>
 <p>This one menu command creates and wires every scene object. It deletes the template's camera and builds this hierarchy, <strong>attaching these scripts now</strong>:</p>
 <pre><code>XR Origin                    (6, 0, 6), beside the fountain
@@ -336,47 +337,138 @@ WaypointManager        WaypointManager
     PocketPeekUI       PocketPeekUI
     PickpocketTimingUI PickpocketTimingUI
 </code></pre>
-<p>It also adds the <code>PocketZone</code> tag and selects the new <code>XR Origin</code>. The TrackedPoseDrivers only do anything when a headset is connected; with keyboard and mouse, <code>SimpleVRSimulator</code> moves the camera and hands.</p>
-<blockquote>
-<p><strong>Doing it by hand instead?</strong> Create exactly the hierarchy above and attach the listed components. Each UI script builds its own widgets at runtime, so its GameObject only needs a <code>RectTransform</code> under the canvas. Keep <code>GameOverUI</code> on an object that stays <strong>active</strong>: it hides and shows its own panel. On the <code>NPCSpawner</code> component, right-click the header and choose <strong>Refresh Model Registry</strong>.</p>
-</blockquote>
+<figure><img alt="Hierarchy and Inspector straight after Setup Scene (captured in a test scene called Rebuild; XR Origin selected)" src="../images/setup_hierarchy.png"><figcaption>Hierarchy and Inspector straight after Setup Scene (captured in a test scene called Rebuild; XR Origin selected)</figcaption></figure>
+<p><strong>What each part of Setup Scene does, and how to do the same by hand.</strong> Every object below is a plain <strong>GameObject → Create Empty</strong>, renamed, with components added through <strong>Add Component</strong>. Field values not listed keep their defaults.</p>
+<p><em>a. The player (<code>XR Origin</code>).</em></p>
+<ol>
+<li>Delete the template's <code>Main Camera</code>.</li>
+<li>Create <code>XR Origin</code> at position (6, 0, 6). Add <strong>XR Origin</strong> (from XR Core Utils), <strong>Character Controller</strong> (Height 1.8, Radius 0.3, Center (0, 0.9, 0)), <strong>SimpleVRSimulator</strong> and <strong>PlayerBody</strong>.</li>
+<li>Under it, create <code>Camera Offset</code> at (0, 0, 0).</li>
+<li>Under <code>Camera Offset</code>, create <code>Main Camera</code> at (0, 1.6, 0): tag <strong>MainCamera</strong>, add <strong>Camera</strong> (Near clip 0.1), <strong>Audio Listener</strong> and <strong>Tracked Pose Driver (Input System)</strong> with Position <code>&lt;XRHMD&gt;/centerEyePosition</code> and Rotation <code>&lt;XRHMD&gt;/centerEyeRotation</code>.</li>
+<li>On the <strong>XR Origin</strong> component, set <em>Camera Floor Offset Object</em> = <code>Camera Offset</code> and <em>Camera</em> = <code>Main Camera</code>.</li>
+<li>Under <code>Camera Offset</code>, create <code>Left Hand Controller</code> at (−0.2, 1.3, 0.3): add <strong>Sphere Collider</strong> (Is Trigger, Radius 0.15), <strong>Rigidbody</strong> (Is Kinematic), <strong>PickpocketHand</strong>, and a <strong>Tracked Pose Driver (Input System)</strong> bound to <code>&lt;XRController&gt;{LeftHand}/devicePosition</code> and <code>…/deviceRotation</code>.</li>
+<li>Create <code>Right Hand Controller</code> at (0.2, 1.3, 0.3) the same way, with <code>{RightHand}</code> bindings.</li>
+</ol>
+<p>On keyboard and mouse the Tracked Pose Drivers do nothing; <code>SimpleVRSimulator</code> moves the body, camera and hands, and <code>PlayerBody</code> draws the visible hands and torso.</p>
+<p><em>b. <code>XR Interaction Manager</code>.</em> One empty object with <strong>XR Interaction Manager</strong>. The XR Interaction Toolkit expects one in the scene; only the VR path uses it.</p>
+<p><em>c. The managers.</em> Create an empty <code>--- Managers ---</code>. Under it, create one child per manager, named after its script, and add that script: <code>GameManager</code>, <code>DetectionManager</code>, <code>NPCSpawner</code>, <code>PseudoHaptics</code>, <code>MoralTracker</code>, <code>VisualEffects</code>, <code>WorldPocketUI</code>, <code>EventLogger</code>, <code>SessionSummary</code>. On <code>NPCSpawner</code>, right-click the component header and choose <strong>Refresh Model Registry</strong>: this fills its list with the 13 character models so that builds can spawn them.</p>
+<p><em>d. The city and destinations.</em> Create <code>StreetBuilder</code> (add <strong>StreetBuilder</strong>) and <code>WaypointManager</code> (add <strong>WaypointManager</strong>). Both stay empty until Step 5.</p>
+<p><em>e. The UI host.</em> Create an empty <code>--- UI ---</code> and add <strong>Canvas</strong> (Render Mode <em>Screen Space – Overlay</em>), <strong>Canvas Scaler</strong> and <strong>Graphic Raycaster</strong>. Under it, create one child per UI script (right-click <code>--- UI ---</code> → <strong>Create Empty</strong>, which gives it a <code>RectTransform</code>): <code>DetectionBar</code> + <strong>DetectionBarUI</strong>, <code>ScoreText</code> + <strong>ScoreUI</strong>, <code>StealNotification</code> + <strong>StealNotification</strong>, <code>GameOverUI_Host</code> + <strong>GameOverUI</strong>, <code>PocketPeekUI</code> + <strong>PocketPeekUI</strong>, <code>PickpocketTimingUI</code> + <strong>PickpocketTimingUI</strong>. Each script builds its own widgets at runtime, so nothing else is needed. Keep <code>GameOverUI_Host</code> <strong>active</strong>: it hides and shows its own panel.</p>
+<p><em>f. A tag.</em> Setup Scene also adds the tag <code>PocketZone</code> (Project Settings → Tags and Layers). The current gameplay code doesn't use it, so it is optional.</p>
 <p><em>You should see:</em> the hierarchy above, and <code>[PickpoketVR] Scene setup complete! Next: PickpoketVR &gt; Build Street…</code> in the Console.</p>
 <h4>Step 5 · Generate the city: <strong>PickpoketVR → Build Street</strong></h4>
 <ol>
-<li>Run <strong>PickpoketVR → Build Street</strong>. It finishes in a few seconds.</li>
+<li>Run <strong>PickpoketVR → Build Street</strong> (it calls <code>StreetBuilder.Build()</code>). It finishes in a few seconds.</li>
 <li>Save the scene (<strong>Ctrl+S</strong>).</li>
 </ol>
-<p><code>StreetBuilder</code> generates the city as its own children:</p>
-<ul>
-<li>a ground plane and a cross of 10 m roads running from the plaza to the wall at ±60 m, with dashed lines;</li>
-<li>buildings packed edge to edge along every street, with alleys cut between them;</li>
-<li>the fountain plaza, a church façade (north) and a clock tower (east);</li>
-<li>a perimeter wall with gates at (0, −60) and (−60, 0);</li>
-<li>benches, lamps, trees, hydrants and signs.</li>
-</ul>
-<p>It then <strong>adds a <code>NavMeshSurface</code> to <code>StreetBuilder</code> and bakes the NavMesh</strong>, so you don't add one yourself. Building colliders become <code>NavMeshObstacle</code>s, so NPCs route around them.</p>
+<p><code>StreetBuilder</code> deletes its old children and builds the city as new children, in this order: ground, road surfaces, building blocks, street decoration, fountain, church, clock tower, parked vehicles, wall with gates, skyline, NavMesh. The layout (constants at the top of <code>StreetBuilder.cs</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Size and position</th>
+<th>Made from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ground</td>
+<td>130 m × 130 m plane</td>
+<td>Generated (warm stone material)</td>
+</tr>
+<tr>
+<td>City</td>
+<td>120 m × 120 m, inside a perimeter wall at ±60 m</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Fountain plaza</td>
+<td>20 m × 20 m at the centre, with the fountain in the middle</td>
+<td>Fountain built from cubes, topped by a POLYGON Starter plinth and statue</td>
+</tr>
+<tr>
+<td>Four streets</td>
+<td>16 m wide (two 2.5 m lanes at ±3.5 m from the centre line, plus pavement), running from the plaza to the wall, with dashed centre lines</td>
+<td>Generated road surfaces</td>
+</tr>
+<tr>
+<td>Alleys</td>
+<td>7 m wide, at ±34 m from the centre, cut between the buildings</td>
+<td>Gaps left in the blocks</td>
+</tr>
+<tr>
+<td>Street-facing shops</td>
+<td>On a 20 m grid, packed edge to edge with a 1.5 m gap</td>
+<td>Simple Town Lite (apartment block, pizza shop, drugstore) and POLYGON Starter building shells</td>
+</tr>
+<tr>
+<td>Background buildings</td>
+<td>On a 15 m grid behind the shops</td>
+<td>POLYGON Starter</td>
+</tr>
+<tr>
+<td>Street furniture</td>
+<td>Along every street</td>
+<td>Low Poly Street Pack (trees, benches, lamps, hydrants, signs, mailboxes…); POLYGON Starter (café tables, crates, barrels, shelves)</td>
+</tr>
+<tr>
+<td>Church façade</td>
+<td>North, at (0, 0, 56)</td>
+<td>Built from cubes</td>
+</tr>
+<tr>
+<td>Clock tower</td>
+<td>East, at (56, 0, 0)</td>
+<td>Built from cubes</td>
+</tr>
+<tr>
+<td>Parked vehicles</td>
+<td>On the streets</td>
+<td>Simple Town Lite (hot-dog truck, pizza car); one POLYGON Starter car</td>
+</tr>
+<tr>
+<td>Wall and gates</td>
+<td>Wall at ±60 m; gates in the south (0, −60) and west (−60, 0) walls; north and east walls are solid</td>
+<td>POLYGON Starter wall pieces</td>
+</tr>
+<tr>
+<td>Skyline</td>
+<td>Outside the wall</td>
+<td>POLYGON Starter buildings</td>
+</tr>
+</tbody>
+</table>
+<p>Buildings, the fountain basin, the church, the clock tower and vehicles get a carving box <strong>NavMeshObstacle</strong>, so NPCs route around them.</p>
+<p>Finally, Build Street <strong>adds a <code>NavMeshSurface</code> to <code>StreetBuilder</code> and bakes it</strong>, so you don't add one yourself. The settings are <em>Collect Objects = All</em> and <em>Use Geometry = Physics Colliders</em>, with the default Humanoid agent (radius 0.5 m, height 2 m, max slope 45°, step height 0.75 m). <strong>To bake by hand</strong> (for example after moving something): select <code>StreetBuilder</code>, find <strong>NavMeshSurface</strong> in the Inspector, check those two fields, and click <strong>Bake</strong>.</p>
 <figure><img alt="Top-down view of the generated city" src="../images/city_topdown.png"><figcaption>Top-down view of the generated city</figcaption></figure>
+<figure><img alt="The baked street-level NavMesh (blue, triangle edges in light blue) drawn over a top-down render. Buildings, the fountain and vehicles are carved out" src="../images/setup_navmesh.png"><figcaption>The baked street-level NavMesh (blue, triangle edges in light blue) drawn over a top-down render. Buildings, the fountain and vehicles are carved out</figcaption></figure>
 <p><em>You should see:</em> the city above in the Scene view, and a blue NavMesh overlay on the streets when the AI Navigation gizmos are on.</p>
 <h4>Step 6 · Check the NPC setup</h4>
 <ol>
-<li>Select <strong>NPCSpawner</strong>. <em>Pedestrian Count</em> should be <strong>75</strong>, <em>Cop Count</em> <strong>3</strong>, and the <strong>Model Registry</strong> list should have <strong>13 entries</strong>, each with a model assigned. Builds can only spawn models listed here. If an entry is empty, the Quaternius files from Step 2.4 are missing or renamed.</li>
+<li>Select <strong>NPCSpawner</strong>. <em>Pedestrian Count</em> should be <strong>75</strong>, <em>Cop Count</em> <strong>3</strong>, and the <strong>Model Registry</strong> list (<em>Models</em>) should have <strong>13 entries</strong>, each with a model assigned. Builds can only spawn models listed here. If an entry is empty, the Quaternius files from Step 2.4 are missing or renamed.</li>
 <li>Select <strong>WaypointManager</strong>. Its 41 attraction points (fountain, church, clock tower, shop fronts, bench areas) are built in code; nothing to set.</li>
 </ol>
+<figure><img alt="NPCSpawner with its 13-entry model registry" src="../images/setup_npcspawner.png"><figcaption>NPCSpawner with its 13-entry model registry</figcaption></figure>
 <h4>Step 7 · Play</h4>
 <ol>
-<li>Open <strong>File → Build Profiles</strong> and add <code>SampleScene</code> to the scene list.</li>
 <li>Press <strong>Play</strong>. Click into the Game view and press any key.</li>
 <li><strong>At runtime the game attaches the rest by itself:</strong><ul>
 <li><code>NPCSpawner</code> adds <code>Pedestrian</code>, <code>NPCWalkAnimation</code>, <code>NPCLod</code>, a <code>NavMeshAgent</code> and a <code>CapsuleCollider</code> to every NPC, and <code>CopAI</code> to the 3 cops.</li>
 <li>Each <code>Pedestrian</code> adds <code>NPCDialogue</code>.</li>
-<li><code>GameManager</code> creates <code>ReflectionUI</code> and <code>OllamaClient</code>, plus any manager missing from the scene.</li>
+<li><code>GameManager.Start</code> creates <code>ReflectionUI</code> and <code>OllamaClient</code> as new root objects. It also re-creates <code>PseudoHaptics</code>, <code>MoralTracker</code>, <code>VisualEffects</code>, <code>EventLogger</code> or <code>SessionSummary</code> if one of those is missing from the scene. It does <strong>not</strong> create <code>DetectionManager</code>, <code>NPCSpawner</code>, <code>WorldPocketUI</code> or the UI objects, so those must exist (Step 4).</li>
 </ul>
 </li>
 </ol>
+<figure><img alt="Console after pressing Play" src="../images/setup_console.png"><figcaption>Console after pressing Play</figcaption></figure>
 <p><em>You should see:</em> <code>[NPCSpawner] Spawned 75/75 pedestrians + 3/3 cops</code> in the Console, and a crowd walking through the plaza. Walk behind someone and their <strong>POCKET CONTENTS</strong> panel opens.</p>
 <figure><img alt="Behind a mark: the world-space pocket panel" src="../images/city_pocket_prompt.png"><figcaption>Behind a mark: the world-space pocket panel</figcaption></figure>
 <h4>Step 8 · Build the executable</h4>
-<p><strong>File → Build Profiles → Windows → Build.</strong> A standalone build runs with the same controls.</p>
+<ol>
+<li>Open <strong>File → Build Profiles</strong>. Under <strong>Platforms</strong>, select <strong>Windows</strong>. Its <strong>Scene List</strong> must show <code>Scenes/SampleScene</code> ticked. If it doesn't, click <strong>Scene List</strong> in the left column (or <strong>Open Scene List</strong>), then <strong>Add Open Scenes</strong>.</li>
+<li>Click <strong>Build</strong> (bottom right) and choose an empty output folder.</li>
+<li>Run <code>PickpoketVR.exe</code> from that folder. It uses the same controls as the editor.</li>
+</ol>
+<figure><img alt="Build Profiles with SampleScene in the scene list" src="../images/setup_build_profiles.png"><figcaption>Build Profiles with SampleScene in the scene list</figcaption></figure>
 <h4>Step 9 (optional) · Live LLM dialogue</h4>
 <ol>
 <li>Install Ollama, run <code>ollama pull llama3.1:8b</code>, and keep it running on <code>localhost:11434</code>.</li>
@@ -460,7 +552,7 @@ WaypointManager        WaypointManager
 <tr>
 <td><code>GameManager</code></td>
 <td><code>--- Managers ---/GameManager</code></td>
-<td>Game state, score, game over and retry; creates any missing singleton</td>
+<td>Game state, score, game over and retry. In <code>Start</code> it creates <code>ReflectionUI</code> and <code>OllamaClient</code>, and re-creates five other managers if they are missing (§6.1)</td>
 </tr>
 <tr>
 <td><code>DetectionManager</code></td>
@@ -640,8 +732,8 @@ WaypointManager        WaypointManager
 <h3>6.1 Architecture</h3>
 <pre><code>            ┌───────────────┐  score, game over  ┌───────────────┐
  input ───► │ PickpocketHand │ ──────────────────►│  GameManager  │──► GameOverUI / ReflectionUI
- (KBM/VR)   │ state machine  │◄── C/D, tremor ─── │ (creates the  │
-            └──────┬────────┘     PseudoHaptics   │  singletons)  │
+ (KBM/VR)   │ state machine  │◄── C/D, tremor ─── │ (Start: makes │
+            └──────┬────────┘     PseudoHaptics   │ Reflection/LLM│
                    │ AddDetection                 └───────────────┘
                    ▼
             ┌──────────────┐◄── AddDetection ── Pedestrian (awareness, warnings, theft reaction)
@@ -652,7 +744,7 @@ WaypointManager        WaypointManager
                     ▼
                MoralTracker ──► ReflectionUI           EventLogger / SessionSummary ◄── everything
 </code></pre>
-<p>Every global system is a singleton (<code>X.Instance</code>). <code>GameManager.Awake</code> creates any that are missing, so even a minimal scene runs.</p>
+<p>Every global system is a singleton (<code>X.Instance</code>). <code>GameManager.Start</code> always creates <code>ReflectionUI</code> and <code>OllamaClient</code> (they are not in the scene), and re-creates <code>PseudoHaptics</code>, <code>MoralTracker</code>, <code>VisualEffects</code>, <code>EventLogger</code> and <code>SessionSummary</code> if one is missing. <code>DetectionManager</code>, <code>NPCSpawner</code>, <code>WorldPocketUI</code> and the UI scripts are <strong>not</strong> created at runtime: they must be in the scene (Step 4).</p>
 <h3>6.2 City (<code>StreetBuilder</code>, <code>WaypointManager</code>, <code>Landmarks</code>)</h3>
 <p><code>StreetBuilder.Build()</code> (≈1,200 lines) runs only in the editor; its output is saved in the scene. <code>PackRow</code> measures each prefab's real bounds and packs buildings edge to edge with a 1.5 m gap.</p>
 <p><code>WaypointManager</code> defines 41 attraction points, each with a density weight, a linger time and a radius. An NPC picks its next destination by density × persona affinity × distance. For example, bankers like shop fronts twice as much, and retired people like benches three times as much.</p>
@@ -663,16 +755,17 @@ WaypointManager        WaypointManager
 <li><strong>Personas:</strong> 12 templates. Banker and Lawyer (v = 0.1); Freelancer, Barista, Foreman, Site Engineer, Street Musician and Travel Blogger in the middle; Unemployed, Single Mother, Retired Veteran and Retired Teacher (v up to 0.9). Each sets temperament, backstory, walk speed and body model.</li>
 <li><strong>Loot:</strong> 1–4 items per pedestrian. The chance of junk rises from 25% to 60% with vulnerability, and vulnerable people carry essentials (cash, phone) rather than luxuries. A wallet's cash is rolled when you take it (20% empty, up to $200), and its weight scales with the cash.</li>
 <li><strong>Animation:</strong> procedural. <code>NPCWalkAnimation</code> swings legs and arms around the NPC's world-space right axis, scaled by agent speed. This works whatever the bones' local orientation, which is why retargeting failed and this succeeded.</li>
-<li><strong>Level of detail:</strong> <code>NPCLod</code> culls animation beyond 15 m and disables it beyond 30 m.</li>
+<li><strong>Always walking:</strong> the procedural walk runs on every NPC at every distance, so the crowd never freezes in the background. <code>NPCLod</code> is left over from the earlier Mecanim setup: it only switches the model's Animator by distance (on within 30 m, off beyond), and the game doesn't use that Animator, so it has no effect on the walk.</li>
 </ul>
 <h3>6.4 Perception and police (<code>Pedestrian</code>, <code>CopAI</code>, <code>DetectionManager</code>)</h3>
 <ul>
-<li><strong>Pedestrian awareness (0–100).</strong> Sight is a 120° cone, 5 m deep, with line of sight. The gain is 15 × (1 − d/5) × angle factor × <strong>strangeness</strong>.</li>
+<li><strong>Pedestrian awareness (0–100).</strong> Sight is a 120° cone, 5 m deep, with line of sight. Each second the player is seen, awareness rises by 3 × 15 × (1 − d/5) × angle factor × <strong>strangeness</strong>, where d is the distance and the angle factor is 1 in the central 60° of the cone and 0.5 at its edges.</li>
 <li><strong>Strangeness.</strong> Simply being present counts 0.25, and awareness from presence alone is capped at 30. It rises to:<ul>
 <li>0.6 for hovering close while still;</li>
 <li>0.7 for staring for more than 3 s;</li>
 <li>1.0 for lurking in someone's pocket zone;</li>
 <li>1.5 for having your hand in a pocket in front of them.</li>
+<li>It is also at least 0.6 once the pedestrian has been warned about you, or has seen you lurking.</li>
 </ul>
 </li>
 <li><strong>Modifiers.</strong> Distracted NPCs (on the phone, or in a conversation) gain ×0.4. Standing within 1.4 m for more than 2.5 s adds 10 per second. Sprinting is heard within 8 m.</li>
@@ -681,6 +774,25 @@ WaypointManager        WaypointManager
 <li><strong>Cops.</strong> Their cone is 150° and 8 m deep, and an innocent player in view never pushes them past 30 suspicion. Suspicion builds from lurking (×2), sprinting (×1.75), theft reports and recognising a face (×4). They become Suspicious at 50 and chase at 90. They remember a lurker or an escaped thief for 5 minutes. They patrol the main roads and say aloud where they are heading next about 40% of the time.</li>
 <li><strong>Detection meter.</strong> <code>DetectionManager</code> decays at 5 per second. It reads Suspicious at 40 and Danger at 75; at 100 the game is over.</li>
 </ul>
+<figure><img alt="A pedestrian who has seen too much warns the people around them" src="../images/suspicion_warning.png"><figcaption>A pedestrian who has seen too much warns the people around them</figcaption></figure>
+<p><strong>Key code: how strange the player looks</strong> (<code>Pedestrian.cs</code>)</p>
+<pre><code class="language-csharp">float Strangeness(float distance)
+{
+    var pcc = playerTransform.GetComponent&lt;CharacterController&gt;();
+    float pSpeed = pcc != null ? new Vector3(pcc.velocity.x, 0f, pcc.velocity.z).magnitude : 0f;
+    if (pSpeed &lt; 0.5f &amp;&amp; distance &lt; 4f) watchTimer += Time.deltaTime; else watchTimer = 0f;
+
+    float s = presenceFactor;                                            // 0.25: just there
+    if (distance &lt; 2.5f &amp;&amp; pSpeed &lt; 1f) s = Mathf.Max(s, closeFactor);   // 0.6: hovering close
+    if (watchTimer &gt; 3f) s = Mathf.Max(s, watchingFactor);              // 0.7: watching me
+    if (warnedAboutPlayer || sawPlayerLurking) s = Mathf.Max(s, 0.6f);  // someone warned me
+    var engaged = PickpocketHand.EngagedTarget;
+    if (engaged != null &amp;&amp; engaged != this)                              // lurking 1.0 / hand in pocket 1.5
+        s = Mathf.Max(s, PickpocketHand.HandInPocket ? witnessFactor : lurkingFactor);
+    return s;
+}
+</code></pre>
+<p>Each pedestrian calls this every frame the player is inside its sight cone. The result multiplies the awareness gain, so the same pedestrian reacts very differently to <em>what</em> the player is doing: walking past costs almost nothing, while reaching into someone else's pocket in front of them costs six times as much. A second rule caps awareness at 30 while the strangeness is only the presence value (and the player isn't standing too close), so an innocent player can never be caught just for being in the crowd. This is the fix for our early bug where simply walking around got you arrested (§3, item 6).</p>
 <h3>6.5 Pickpocketing and pseudo-haptics (<code>PickpocketHand</code>, <code>PseudoHaptics</code>)</h3>
 <p><strong>The state machine.</strong></p>
 <ul>
@@ -689,12 +801,45 @@ WaypointManager        WaypointManager
 <li><strong>InPocket:</strong> mouse X picks the item. Staying longer than 1.5 s costs awareness.</li>
 <li><strong>Withdrawing:</strong> you drag the mouse down.</li>
 </ul>
+<p><strong>Key code: the pocket zone</strong> (<code>PickpocketHand.cs</code>)</p>
+<pre><code class="language-csharp">bool IsBehindNPC(Pedestrian ped)
+{
+    Vector3 npcForward = ped.transform.forward;
+    Vector3 toPlayer = (playerTransform.position - ped.transform.position).normalized;
+    float angle = Vector3.Angle(npcForward, toPlayer);
+    return angle &gt; (180f - behindAngle * 0.5f);
+}
+</code></pre>
+<p><code>angle</code> is 0° when the player stands right in front of the NPC and 180° directly behind. With <code>behindAngle</code> = 100°, the test passes above 130°, which is a 100° wedge behind the NPC (±50° either side of directly behind). Together with the 3 m <code>detectRange</code>, this decides when the pocket panel opens.</p>
 <p><strong>The withdraw C/D ratio:</strong></p>
 <blockquote>
 <p>C/D = (1 − 0.3 · item weight) × (1 − 0.3 · vulnerability)</p>
 </blockquote>
 <p>Reaching uses 0.6 × (1 − 0.3 · vulnerability).</p>
-<p><strong>The safe speed band</strong> is 4–40 mouse units/s, and heavy items lower its upper limit by up to 25%. Stalling for more than 0.6 s builds the victim's awareness. A too-fast pull is charged when it ends: 12 × (peak / limit)^1.5.</p>
+<p><strong>Key code: the control/display ratio</strong> (<code>PickpocketHand.cs</code> and <code>PseudoHaptics.cs</code>)</p>
+<pre><code class="language-csharp">// PickpocketHand: the ratio for the current state
+float vuln = ph.GetVulnerabilityModifier(GetTargetVulnerability());
+switch (state)
+{
+    case PickpocketState.Reaching:    return (!isVR || vrInResistanceZone) ? ph.reachCDRatio * vuln : 1f;
+    case PickpocketState.InPocket:    return inPocketCDRatio * vuln;
+    case PickpocketState.Withdrawing: return ph.ApplyWithdrawResistance(1f, lastStolenItemWeight) * vuln;
+    default:                          return 1f;
+}
+
+// PseudoHaptics
+public float ApplyWithdrawResistance(float rawProgress, float itemWeight)
+{
+    float weightedRatio = Mathf.Lerp(1f, withdrawBaseCDRatio, itemWeight);   // 1 → 0.7 as weight goes 0 → 1
+    return rawProgress * weightedRatio;
+}
+public float GetVulnerabilityModifier(float vulnerability)
+{
+    return Mathf.Lerp(1f, 1f - vulnerabilityResistance, Mathf.Clamp01(vulnerability));  // 1 → 0.7
+}
+</code></pre>
+<p>The C/D ratio is how far the hand moves for each unit of real input. Every state multiplies its ratio by the victim's vulnerability modifier, so on the most vulnerable victim it is 30% lower than on a banker. With keyboard and mouse, a lower ratio makes the automatic reach take longer and makes the pull-out need more mouse travel (and so a longer, steadier drag) for the same progress. In VR, the visible hand lags behind the real hand by the same ratio. The player feels this as resistance, but the game never shows the number. This is the "moral coupling" layer of §2.2 in code.</p>
+<p><strong>The safe speed band</strong> is 4–40 mouse units/s, and heavy items lower its upper limit by up to 25%. Stalling for more than 0.6 s builds the victim's awareness. A too-fast pull is charged when it ends: 15 × (peak / limit)^1.5.</p>
 <p><strong>The visible hand</strong> = real hand + C/D lag + tremor + weight dip + item feel:</p>
 <ul>
 <li><strong>Tremor:</strong> Perlin noise above 30% detection, starting earlier and with a faint baseline for vulnerable victims.</li>
@@ -708,6 +853,7 @@ WaypointManager        WaypointManager
 <li><strong>Conversations</strong> between nearby NPCs come from five pools (wealth, vulnerable, cop intel, generic, distracted). Cop gossip is generated from a real cop's position, so it is true.</li>
 <li><strong>Hearing</strong> a line needs you within 4.5 m with the bubble on screen. Every heard line goes to <code>MoralTracker</code>.</li>
 </ul>
+<figure><img alt="Eavesdropping: a pedestrian's line hints at both their cash and their rent" src="../images/eavesdrop.png"><figcaption>Eavesdropping: a pedestrian's line hints at both their cash and their rent</figcaption></figure>
 <h3>6.7 Moral layer (<code>MoralTracker</code>, <code>ReflectionUI</code>, <code>GameOverUI</code>)</h3>
 <p><code>MoralTracker</code> stores up to 6 heard lines per NPC, every theft, and whether you heard the victim <em>before</em> reaching in. <code>ReflectionUI</code> lists each victim with their occupation, what you took, everything they carried and what you heard. Session stats show attempts, steals, average vulnerability and the share of victims you listened to first.</p>
 <figure><img alt="Reflection screen" src="../images/reflection.png"><figcaption>Reflection screen</figcaption></figure>
@@ -819,7 +965,7 @@ WaypointManager        WaypointManager
 </tr>
 <tr>
 <td>Delayed notice: player 30 m away vs 3 m behind</td>
-<td>"Hold on — my wallet is gone…" (+3) vs "Thief! Right there…" (+20, a cop investigates)</td>
+<td>"Hold on — my wallet is gone…" (+5) vs "Thief! Right there…" (+20, a cop investigates)</td>
 </tr>
 <tr>
 <td>Distracted NPC, same 1 s in plain view</td>
@@ -865,7 +1011,7 @@ WaypointManager        WaypointManager
 <tr>
 <td>Member 1 (team lead)</td>
 <td>Pickpocket interaction and pseudo-haptics</td>
-<td><code>PickpocketHand</code>, <code>PseudoHaptics</code>, <code>SimpleVRSimulator</code>, <code>VRMode</code></td>
+<td><code>PickpocketHand</code>, <code>PseudoHaptics</code>, <code>SimpleVRSimulator</code>, <code>PlayerBody</code>, <code>VRMode</code>, <code>TestHooks</code></td>
 </tr>
 <tr>
 <td>Member 2</td>
@@ -874,13 +1020,13 @@ WaypointManager        WaypointManager
 </tr>
 <tr>
 <td>Member 3</td>
-<td>Dialogue and eavesdropping</td>
+<td>Dialogue, eavesdropping and the LLM</td>
 <td><code>NPCDialogue</code>, <code>DialogueBank</code>, <code>ConversationBank</code>, <code>LootHints</code>, <code>OllamaClient</code></td>
 </tr>
 <tr>
 <td>Member 4</td>
 <td>City generation and crowd simulation</td>
-<td><code>StreetBuilder</code>, <code>WaypointManager</code>, <code>NPCSpawner</code>, <code>NPCPersonality</code>, <code>NPCWalkAnimation</code>, <code>NPCLod</code></td>
+<td><code>StreetBuilder</code>, <code>WaypointManager</code>, <code>NPCSpawner</code>, <code>NPCPersonality</code>, <code>LootItem</code>, <code>NPCWalkAnimation</code>, <code>NPCLod</code>, <code>Editor/SceneSetup</code>, <code>Editor/BuildStreetMenu</code></td>
 </tr>
 <tr>
 <td>Member 5</td>
@@ -889,8 +1035,26 @@ WaypointManager        WaypointManager
 </tr>
 <tr>
 <td>Member 6</td>
-<td>UI, feedback and reflection screen</td>
-<td><code>ReflectionUI</code>, <code>GameOverUI</code>, <code>WorldPocketUI</code>, <code>PickpocketTimingUI</code>, <code>DetectionBarUI</code>, <code>ScoreUI</code>, <code>StealNotification</code>, <code>VisualEffects</code>, <code>ItemIconGenerator</code></td>
+<td>Game flow, UI and the reflection screen</td>
+<td><code>GameManager</code>, <code>ReflectionUI</code>, <code>GameOverUI</code>, <code>WorldPocketUI</code>, <code>PocketPeekUI</code>, <code>PickpocketTimingUI</code>, <code>DetectionBarUI</code>, <code>ScoreUI</code>, <code>StealNotification</code>, <code>VisualEffects</code>, <code>ItemIconGenerator</code>, <code>UISprites</code></td>
 </tr>
 </tbody>
-</table></body></html>
+</table>
+<hr />
+<h2 class="pb">Appendix A. Session-log excerpt (evidence for §8)</h2>
+<p>This excerpt is from <code>session_20261201_090048.jsonl</code>, one of our scripted test sessions (input driven through <code>TestHooks</code>). Position, gaze and haptic-snapshot lines are left out. It is the "full steal" row of §8: the player is prompted behind Reid (a Travel Blogger, vulnerability 0.30), reaches in, takes his jewellery, and pulls out at 14–15 mouse units/s, inside the 4–40 safe band, so no detection is added.</p>
+<pre><code class="language-json">{&quot;t&quot;:15.655,&quot;event&quot;:&quot;peek_start&quot;,&quot;npc&quot;:&quot;Reid&quot;,&quot;npc_id&quot;:&quot;NPC_74&quot;,&quot;items&quot;:3,&quot;vulnerability&quot;:0.30}
+{&quot;t&quot;:15.701,&quot;event&quot;:&quot;pickpocket_state&quot;,&quot;from&quot;:&quot;Prompted&quot;,&quot;to&quot;:&quot;Reaching&quot;,&quot;npc&quot;:&quot;Reid&quot;,&quot;npc_id&quot;:&quot;NPC_74&quot;,&quot;progress&quot;:0.000,&quot;elapsed&quot;:0.00}
+{&quot;t&quot;:16.665,&quot;event&quot;:&quot;eavesdrop_start&quot;,&quot;npc&quot;:&quot;Reid&quot;,&quot;npc_id&quot;:&quot;NPC_74&quot;,&quot;line&quot;:&quot;Running low on funds. Might need to find work for a week.&quot;}
+{&quot;t&quot;:17.730,&quot;event&quot;:&quot;pickpocket_state&quot;,&quot;from&quot;:&quot;Reaching&quot;,&quot;to&quot;:&quot;InPocket&quot;,&quot;npc&quot;:&quot;Reid&quot;,&quot;npc_id&quot;:&quot;NPC_74&quot;,&quot;progress&quot;:0.923,&quot;elapsed&quot;:2.03}
+{&quot;t&quot;:18.009,&quot;event&quot;:&quot;steal_success&quot;,&quot;npc&quot;:&quot;Reid&quot;,&quot;npc_id&quot;:&quot;NPC_74&quot;,&quot;item&quot;:&quot;Jewellery&quot;,&quot;value&quot;:120,&quot;weight&quot;:0.30,&quot;vulnerability&quot;:0.30}
+{&quot;t&quot;:18.009,&quot;event&quot;:&quot;grab_timing&quot;,&quot;npc&quot;:&quot;Reid&quot;,&quot;npc_id&quot;:&quot;NPC_74&quot;,&quot;peek_to_grab&quot;:2.40,&quot;item_weight&quot;:0.30}
+{&quot;t&quot;:18.009,&quot;event&quot;:&quot;pickpocket_state&quot;,&quot;from&quot;:&quot;InPocket&quot;,&quot;to&quot;:&quot;Withdrawing&quot;,&quot;npc&quot;:&quot;Reid&quot;,&quot;npc_id&quot;:&quot;NPC_74&quot;,&quot;progress&quot;:1.000,&quot;elapsed&quot;:0.28}
+{&quot;t&quot;:20.488,&quot;event&quot;:&quot;withdraw_complete&quot;,&quot;npc&quot;:&quot;Reid&quot;,&quot;npc_id&quot;:&quot;NPC_74&quot;,&quot;duration&quot;:2.480,&quot;avg_speed&quot;:14.135,&quot;peak_speed&quot;:15.000,&quot;speed_sd&quot;:2.310,&quot;grip&quot;:-1.00,&quot;item_weight&quot;:0.30,&quot;vulnerability&quot;:0.30,&quot;input&quot;:&quot;mouse_units_per_s&quot;}
+{&quot;t&quot;:20.488,&quot;event&quot;:&quot;pickpocket_state&quot;,&quot;from&quot;:&quot;Withdrawing&quot;,&quot;to&quot;:&quot;Cooldown&quot;,&quot;npc&quot;:&quot;Reid&quot;,&quot;npc_id&quot;:&quot;NPC_74&quot;,&quot;progress&quot;:0.076,&quot;elapsed&quot;:2.48}
+</code></pre>
+<p>Two details worth noticing:</p>
+<ul>
+<li>Reid's line was heard <em>during</em> the reach (t = 16.665, after the reach began at 15.701). Under our rule (§6.6, §6.7) that does <strong>not</strong> count as "listened first", so the reflection screen won't credit the player with listening before stealing from him.</li>
+<li><code>grip</code> is −1 because grip pressure only exists on the VR path; on keyboard and mouse it is logged as −1.</li>
+</ul></body></html>

@@ -19,7 +19,7 @@ public class StealNotification : MonoBehaviour
     float displayTimer;
 
     [Header("Settings")]
-    public float displayDuration = 2.5f;
+    public float displayDuration = 2f;
     public float fadeInSpeed = 8f;
     public float fadeOutSpeed = 3f;
 
