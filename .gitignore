@@ -61,3 +61,8 @@ Screenshots/
 .mcp.json
 .claude/settings.local.json
 .claude/projects/
+
+# Claude Code files (kept locally, not published)
+.claude/
+CLAUDE.md
+HANDOFF.md
