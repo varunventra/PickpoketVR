@@ -2,63 +2,48 @@
 
 ## Project
 - Unity 6 (URP 17.5) VR pickpocket stealth game
-- Dev log: `C:\Users\varun\OneDrive\Desktop\PickpoketVR_DevLog.md`
+- Project doc (source of truth): https://claude.ai/artifact/DtsJ9vqWteEWnAJ6NyAZTM
 - Use Unity MCP tools (rql-query, rql-mutate, csharp-exec, screenshot-isolated) to inspect and modify the scene
-- After editing StreetBuilder.cs, call `AssetDatabase.Refresh()` then `FindObjectOfType<StreetBuilder>().Build()` via csharp-exec, then save the scene
 
-## Continue Task (when user says "continue")
+## Workflow (ALWAYS follow this)
 
-1. Read `STORYBOARD.md` in this directory — it has the full checklist, current phase, and what to do next
-2. Find the first unchecked `- [ ]` task and start working on it
-3. After completing a task, update the checkbox to `- [x]` in STORYBOARD.md
-4. Update `Current Status` section at the top (phase, last updated, last action, blocker)
-5. If a phase is fully complete, move to the next phase
-6. Reference the project document when needed: https://claude.ai/artifact/DtsJ9vqWteEWnAJ6NyAZTM
+1. **Read HANDOFF.md first** — it has the current state from the last session
+2. **Ask before doing** — For every task Varun gives you:
+   - Ask clarifying questions to understand exactly what he wants and how
+   - Get 100% alignment before writing any code
+   - If it's trivial and obvious, just confirm quickly and do it
+3. **Do the work** — One task at a time. Cross-check against requirements as you go.
+4. **Show and verify** — Screenshot/demonstrate the result. Get Varun's approval before moving on.
+5. **Never auto-continue** — Don't silently move to the next task. Wait for Varun's direction.
 
-### Important
-- Use Unity MCP tools (rql-query, rql-mutate, csharp-exec, screenshot-isolated) to test in play mode
-- Don't skip ahead — complete tasks in order within each phase
-- If blocked, note the blocker in STORYBOARD.md and move to the next unblocked task
-- Commit after each phase completes
+## /save Command
 
-## Auto-Update Deliverables (DO THIS AFTER EVERY TASK)
+When Varun says `/save` or when context is running low, use the `save` skill to:
+- Write HANDOFF.md with: last session summary, current technical state, decisions made, what's next
+- Update memory files with any new lasting preferences or decisions
+- This enables seamless continuation in a new chat
 
-After completing any task from the storyboard, ALWAYS update these files automatically — do NOT wait to be asked:
+## Deliverables (update alongside code as features complete)
+- **REPORT.md** — Project report (20% grade). Must include: goal, step-by-step build process, third-party asset links, script-to-GameObject mapping. Must be reproducible.
+- **README.md** — GitHub README (20% grade). Setup/run instructions, platform requirements, clear enough for instructor to execute.
+- **STORYBOARD.md** — Big picture tracker. Broad checkboxes only.
+- **Video** — Explainer YouTube video (20% grade). Step-by-step recreation + demo at end.
+- **Presentation** — Each of 6 members presents their contribution (40% grade). Absent = zero.
 
-### 1. REPORT.md (Project Report — 20% grade)
-- Update the phase status table in Section 1
-- After completing a phase, add a detailed step-by-step walkthrough under `<!-- PHASE_STEPS_START -->` explaining exactly what was built and how to recreate it
-- If new scripts are created, add them to the Script-to-GameObject table in Section 4 under `<!-- SCRIPT_TABLE_UPDATE -->`
-- If new packages/assets are added, update Section 2
-- The report must let someone recreate the project from scratch — be specific with inspector values, menu paths, and click sequences
-
-### 2. README.md (GitHub README — 20% grade)
-- Keep the project structure tree current when new folders/scripts are added
-- Update the "How It Works" section when new features land
-- Keep third-party assets and packages tables current
-
-### 3. STORYBOARD.md (Internal tracker)
-- Check off completed tasks `- [x]`
-- Update Current Status section (phase, last updated, last action)
-
-### 4. VIDEO_SCRIPT.md (when created)
-- Update section timings and content as features complete
+### Deliverable Tracking Rules
+- When a feature is completed, update REPORT.md with: what was added, which scripts attach to which GameObjects, any third-party assets used
+- When project structure changes, update README.md with new setup steps
+- Log third-party assets at first use (Synty PolygonGeneric, Ollama, etc.)
+- Due at least 1 day before presentation
 
 ### Submission Info
 - **Team size:** 6 members (including Varun)
-- **Deliverables:** Project report, explainer YouTube video, GitHub repo with README, presentation
 - **Grading:** Report 20%, Video 20%, GitHub+README 20%, Presentation 40%
-- **Deadline:** At least 1 day before presentation
-- **Project doc:** https://claude.ai/artifact/DtsJ9vqWteEWnAJ6NyAZTM
+- **IEEE VR 2027 demo deadline:** December 7, 2026
 
 ## Key Technical Notes
-- LowpolyStreetPack props are Z-up: use `SpawnPropZUp()` with `Euler(-90, yRot, 0)`
-- Synty/SimpleTownLite props are Y-up: use `SpawnProp()` with `Euler(0, yRot, 0)`
-- Wall prefab mesh center offset: (-1.25, 0.75, 0) — pivot is NOT centered
-- Barricade rotation: `isZWall ? 90f : 0f` (barrier face perpendicular to road)
-- StreetBuilder.Build() is editor-only (menu: PickpoketVR > Build Street) — scene is pre-built and saved
-- `BuildStreetMenu.cs` editor script provides the menu command
+- NPC bodies are 13 Quaternius models (Generic rig) spawned at runtime by NPCSpawner from its serialized model registry; walking is procedural (NPCWalkAnimation, world-space bone rotation). NPCIdlePose / NPCVisualSetup / NPCAnimatorDriver were removed (backup: ../PickpoketVR_cleanup_backup)
+- StreetBuilder.Build() is editor-only — scene is pre-built and saved
 - XR Origin spawn: (6, 0, 6) — beside fountain
-- City: 51 buildings (16 shops + 35 bg), row-packed, 0 overlaps
-- PackRow() measures actual prefab bounds for tight side-by-side placement
-- RemoveOverlappingBuildings() runs post-placement as safety net
+- Deliverables: REPORT.md, README.md, Docs/PickpoketVR_Team_Guide.pdf (source Docs/src/team_guide.html, render with headless Edge --print-to-pdf), Submission/demo_video_script.md, Submission/pickpoketvr_abstract.tex
+- Don't claim user-study results anywhere: none have been run

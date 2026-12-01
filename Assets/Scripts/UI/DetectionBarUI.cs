@@ -23,6 +23,9 @@ public class DetectionBarUI : MonoBehaviour
 
         if (fillBar == null)
             BuildUI();
+
+        // Without a sprite a Filled image ignores fillAmount and always draws full width
+        UISprites.EnsureFillable(fillBar);
     }
 
     void BuildUI()

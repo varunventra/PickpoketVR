@@ -168,21 +168,33 @@ public class PlayerBody : MonoBehaviour
         bodyRoot.position = transform.position;
         bodyRoot.rotation = Quaternion.Euler(0, yRot, 0);
 
-        // Hands follow the hand controller targets
-        if (leftHandVisual != null && leftHandTarget != null)
-        {
-            leftHandVisual.position = leftHandTarget.position;
-            leftHandVisual.rotation = leftHandTarget.rotation;
-        }
-        if (rightHandVisual != null && rightHandTarget != null)
-        {
-            rightHandVisual.position = rightHandTarget.position;
-            rightHandVisual.rotation = rightHandTarget.rotation;
-        }
+        // Hands follow the *virtual* hand pose from PickpocketHand (pseudo-haptics:
+        // C/D lag, tremor, weight dip, scale) — falls back to the raw controller pose.
+        ApplyHandVisual(leftHandVisual, leftHandTarget, ref leftPickpocket);
+        ApplyHandVisual(rightHandVisual, rightHandTarget, ref rightPickpocket);
 
         // Arms stretch toward hands
-        StretchArm(leftArm, leftHandTarget, new Vector3(-0.2f, 1.05f, 0));
-        StretchArm(rightArm, rightHandTarget, new Vector3(0.2f, 1.05f, 0));
+        StretchArm(leftArm, leftHandVisual != null ? leftHandVisual : leftHandTarget, new Vector3(-0.2f, 1.05f, 0));
+        StretchArm(rightArm, rightHandVisual != null ? rightHandVisual : rightHandTarget, new Vector3(0.2f, 1.05f, 0));
+    }
+
+    PickpocketHand leftPickpocket, rightPickpocket;
+
+    void ApplyHandVisual(Transform visual, Transform target, ref PickpocketHand pickpocket)
+    {
+        if (visual == null || target == null) return;
+        if (pickpocket == null) pickpocket = target.GetComponent<PickpocketHand>();
+
+        if (pickpocket != null)
+        {
+            visual.position = pickpocket.VisualPosition;
+            visual.localScale = Vector3.one * pickpocket.VisualScale;
+        }
+        else
+        {
+            visual.position = target.position;
+        }
+        visual.rotation = target.rotation;
     }
 
     void StretchArm(Transform arm, Transform handTarget, Vector3 shoulderOffset)

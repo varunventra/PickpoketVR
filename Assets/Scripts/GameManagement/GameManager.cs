@@ -24,6 +24,48 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
+    void Start()
+    {
+        // Ensure singletons exist
+        if (PseudoHaptics.Instance == null)
+        {
+            var go = new GameObject("PseudoHaptics");
+            go.AddComponent<PseudoHaptics>();
+        }
+        if (MoralTracker.Instance == null)
+        {
+            var go = new GameObject("MoralTracker");
+            go.AddComponent<MoralTracker>();
+        }
+        if (ReflectionUI.Instance == null)
+        {
+            var go = new GameObject("ReflectionUI");
+            go.AddComponent<ReflectionUI>();
+        }
+        if (OllamaClient.Instance == null)
+        {
+            var go = new GameObject("OllamaClient");
+            go.AddComponent<OllamaClient>();
+        }
+        if (VisualEffects.Instance == null)
+        {
+            var go = new GameObject("VisualEffects");
+            go.AddComponent<VisualEffects>();
+        }
+        if (EventLogger.Instance == null)
+        {
+            var go = new GameObject("EventLogger");
+            go.AddComponent<EventLogger>();
+        }
+        if (SessionSummary.Instance == null)
+        {
+            var go = new GameObject("SessionSummary");
+            go.AddComponent<SessionSummary>();
+        }
+
+        StartGame();
+    }
+
     public void StartGame()
     {
         isGameActive = true;
@@ -43,6 +85,7 @@ public class GameManager : MonoBehaviour
     {
         if (!isGameActive) return;
         isGameActive = false;
+        EventLogger.Instance?.LogGameOver(totalScore);
         onGameOver?.Invoke();
         Debug.Log($"GAME OVER! Final score: {totalScore}");
     }

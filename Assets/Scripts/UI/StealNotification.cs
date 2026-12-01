@@ -54,8 +54,9 @@ public class StealNotification : MonoBehaviour
         panel = new GameObject("StealNotifPanel");
         panel.transform.SetParent(canvas.transform, false);
         var rt = panel.AddComponent<RectTransform>();
-        rt.anchorMin = new Vector2(0.35f, 0.7f);
-        rt.anchorMax = new Vector2(0.65f, 0.85f);
+        // Right side, clear of the withdraw panel / speed gauge (top-centre) and the pocket UI (centre)
+        rt.anchorMin = new Vector2(0.73f, 0.60f);
+        rt.anchorMax = new Vector2(0.98f, 0.74f);
         rt.offsetMin = Vector2.zero;
         rt.offsetMax = Vector2.zero;
 
@@ -91,6 +92,7 @@ public class StealNotification : MonoBehaviour
         itemNameText.fontSize = 20;
         itemNameText.fontStyle = FontStyle.Bold;
         itemNameText.alignment = TextAnchor.MiddleLeft;
+        itemNameText.resizeTextForBestFit = true; itemNameText.resizeTextMinSize = 12; itemNameText.resizeTextMaxSize = 36; // scale with screen size
 
         // Value / quip
         var valGO = new GameObject("Value");
@@ -104,6 +106,7 @@ public class StealNotification : MonoBehaviour
         itemValueText.font = Font.CreateDynamicFontFromOSFont("Arial", 15);
         itemValueText.fontSize = 15;
         itemValueText.alignment = TextAnchor.UpperLeft;
+        itemValueText.resizeTextForBestFit = true; itemValueText.resizeTextMinSize = 10; itemValueText.resizeTextMaxSize = 26; // scale with screen size
     }
 
     static readonly string[] junkQuips = {

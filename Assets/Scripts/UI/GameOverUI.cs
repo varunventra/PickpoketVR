@@ -69,8 +69,9 @@ public class GameOverUI : MonoBehaviour
         var titleGO = new GameObject("Title");
         titleGO.transform.SetParent(panel.transform, false);
         var titleRT = titleGO.AddComponent<RectTransform>();
-        titleRT.anchorMin = new Vector2(0.1f, 0.55f);
-        titleRT.anchorMax = new Vector2(0.9f, 0.75f);
+        // Layout: everything sits in the upper half — ReflectionUI owns the lower half (y 0.03–0.50)
+        titleRT.anchorMin = new Vector2(0.1f, 0.78f);
+        titleRT.anchorMax = new Vector2(0.9f, 0.93f);
         titleRT.offsetMin = Vector2.zero;
         titleRT.offsetMax = Vector2.zero;
         titleText = titleGO.AddComponent<Text>();
@@ -85,8 +86,8 @@ public class GameOverUI : MonoBehaviour
         var scoreGO = new GameObject("Score");
         scoreGO.transform.SetParent(panel.transform, false);
         var scoreRT = scoreGO.AddComponent<RectTransform>();
-        scoreRT.anchorMin = new Vector2(0.2f, 0.42f);
-        scoreRT.anchorMax = new Vector2(0.8f, 0.55f);
+        scoreRT.anchorMin = new Vector2(0.2f, 0.68f);
+        scoreRT.anchorMax = new Vector2(0.8f, 0.78f);
         scoreRT.offsetMin = Vector2.zero;
         scoreRT.offsetMax = Vector2.zero;
         scoreText = scoreGO.AddComponent<Text>();
@@ -99,8 +100,8 @@ public class GameOverUI : MonoBehaviour
         var retryGO = new GameObject("Retry");
         retryGO.transform.SetParent(panel.transform, false);
         var retryRT = retryGO.AddComponent<RectTransform>();
-        retryRT.anchorMin = new Vector2(0.25f, 0.28f);
-        retryRT.anchorMax = new Vector2(0.75f, 0.40f);
+        retryRT.anchorMin = new Vector2(0.3f, 0.555f);
+        retryRT.anchorMax = new Vector2(0.7f, 0.645f);
         retryRT.offsetMin = Vector2.zero;
         retryRT.offsetMax = Vector2.zero;
 

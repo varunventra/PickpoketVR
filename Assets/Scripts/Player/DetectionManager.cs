@@ -87,6 +87,8 @@ public class DetectionManager : MonoBehaviour
         {
             currentState = newState;
             onStateChanged?.Invoke(currentState);
+            EventLogger.Instance?.LogDetectionChange(detectionLevel, currentState.ToString());
+            SessionSummary.Instance?.RecordDetectionEvent();
         }
     }
 }

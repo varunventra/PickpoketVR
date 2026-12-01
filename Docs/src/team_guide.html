@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PickpoketVR — Team Guide</title>
+<style>
+  @page { size: A4; margin: 15mm 16mm 15mm 16mm; }
+  :root {
+    --ink: #1d1f23; --muted: #5b616b; --rule: #d9dce1; --soft: #f4f5f7;
+    --m1: #b5452f; --m2: #2f6db5; --m3: #7a4bb0; --m4: #2f8a5b; --m5: #b07d1f; --m6: #4a5a6a;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 9.5pt; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); line-height: 1.5; margin: 0; }
+  h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; line-height: 1.2; margin: 0; }
+  h1 { font-size: 26pt; }
+  h2 { font-size: 17pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 1.5px solid var(--ink); }
+  h3 { font-size: 12.5pt; margin: 6mm 0 2mm; break-after: avoid; }
+  h4 { break-after: avoid; }
+  h4 { font-size: 10.5pt; margin: 4mm 0 1.5mm; font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; }
+  p { margin: 0 0 2.6mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1.2mm; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.8pt; background: var(--soft); padding: 0 1mm; border-radius: 2px; }
+  pre { font-family: Consolas, monospace; font-size: 8.4pt; background: var(--soft); padding: 3mm; border-radius: 3px; margin: 0 0 3mm; white-space: pre-wrap; line-height: 1.4; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 9pt; break-inside: auto; }
+  th, td { text-align: left; vertical-align: top; padding: 1.6mm 2mm; border-bottom: 1px solid var(--rule); }
+  th { background: var(--soft); font-weight: 600; border-bottom: 1.5px solid #b9bdc4; }
+  tr { break-inside: avoid; }
+  .page { break-before: page; }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.8pt; }
+  .callout { border-left: 3px solid var(--ink); background: var(--soft); padding: 2.5mm 3.5mm; margin: 0 0 4mm; break-inside: avoid; }
+  .callout p:last-child { margin-bottom: 0; }
+  .formula { font-family: Georgia, serif; font-style: italic; font-size: 11pt; text-align: center; margin: 2mm 0 3.5mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  figure { margin: 0 0 4mm; break-inside: avoid; }
+  figure img { width: 100%; border-radius: 3px; display: block; }
+  figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 1.2mm; }
+  .tag { display: inline-block; font-size: 8pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #fff; padding: .4mm 2mm; border-radius: 2px; margin-bottom: 2mm; }
+  .member-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5px solid var(--ink); padding-bottom: 2mm; margin-bottom: 4mm; }
+  .member-head h2 { border: 0; padding: 0; margin: 0; }
+  .member-head .meta { text-align: right; font-size: 8.8pt; color: var(--muted); }
+  .qa dt { font-weight: 600; margin-top: 2mm; }
+  .qa dd { margin: .5mm 0 0 0; }
+  .toc { columns: 2; column-gap: 8mm; font-size: 9.5pt; }
+  .toc div { break-inside: avoid; margin-bottom: 1.2mm; }
+  .bar { height: 2.2mm; border-radius: 1mm; display: inline-block; vertical-align: middle; }
+  /* cover */
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .kicker { font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .cover h1 { font-size: 40pt; margin: 4mm 0 3mm; }
+  .cover .sub { font-size: 14pt; font-family: Georgia, serif; color: #3a3f47; max-width: 140mm; }
+  .cover img { width: 100%; border-radius: 4px; margin: 8mm 0; }
+  .swatch { display: inline-block; width: 3mm; height: 3mm; border-radius: 1px; margin-right: 1.5mm; vertical-align: -0.3mm; }
+</style>
+</head>
+<body>
+
+<!-- ───────────────────────── COVER ───────────────────────── -->
+<section class="cover">
+  <div>
+    <div class="kicker">Team guide · December 2026</div>
+    <h1>PickpoketVR</h1>
+    <div class="sub">Who builds and presents what, ordered by technical complexity, and how every part of the game works.</div>
+    <img src="../images/plaza_crowd.png" alt="">
+  </div>
+  <div>
+    <table class="small">
+      <tr><th style="width:30%">Role</th><th>Area</th></tr>
+      <tr><td><span class="swatch" style="background:var(--m1)"></span>Member 1 · Varun (team lead)</td><td>Pickpocket interaction and pseudo-haptics</td></tr>
+      <tr><td><span class="swatch" style="background:var(--m2)"></span>Member 2</td><td>NPC perception, suspicion and police AI</td></tr>
+      <tr><td><span class="swatch" style="background:var(--m3)"></span>Member 3</td><td>Dialogue, eavesdropping and the LLM</td></tr>
+      <tr><td><span class="swatch" style="background:var(--m4)"></span>Member 4</td><td>City generation and crowd simulation</td></tr>
+      <tr><td><span class="swatch" style="background:var(--m5)"></span>Member 5</td><td>Research logging and the moral record</td></tr>
+      <tr><td><span class="swatch" style="background:var(--m6)"></span>Member 6</td><td>Game flow, UI and the reflection screen</td></tr>
+    </table>
+    <p class="small muted">Unity 6 · URP 17.5 · 40 C# scripts, about 10,100 lines · 401-line dialogue bank · repository: github.com/varunventra/PickpoketVR (private). Replace “Member 2–6” with names before handing this in.</p>
+  </div>
+</section>
+
+<!-- ───────────────────────── CONTENTS ───────────────────────── -->
+<section class="page">
+  <h2>Contents</h2>
+  <div class="toc">
+    <div><b>1</b> How to use this guide</div>
+    <div><b>2</b> The work split</div>
+    <div><b>3</b> The whole project, technically</div>
+    <div style="padding-left:4mm">3.1 What the game is</div>
+    <div style="padding-left:4mm">3.2 Architecture</div>
+    <div style="padding-left:4mm">3.3 Game flow</div>
+    <div style="padding-left:4mm">3.4 One steal, through every system</div>
+    <div style="padding-left:4mm">3.5 Conventions the code follows</div>
+    <div style="padding-left:4mm">3.6 Numbers worth memorising</div>
+    <div><b>4</b> Member 1: Pickpocket interaction and pseudo-haptics</div>
+    <div><b>5</b> Member 2: Perception, suspicion and police</div>
+    <div><b>6</b> Member 3: Dialogue and eavesdropping</div>
+    <div><b>7</b> Member 4: City and crowd</div>
+    <div><b>8</b> Member 5: Research logging and the moral record</div>
+    <div><b>9</b> Member 6: Game flow, UI and reflection</div>
+    <div><b>10</b> Presentation plan</div>
+    <div><b>11</b> Honest limitations</div>
+    <div><b>12</b> Glossary</div>
+  </div>
+
+  <h2 style="margin-top:8mm">1 · How to use this guide</h2>
+  <p>The presentation is 40% of the grade and every one of us presents our own part. Anyone who is absent gets zero. This guide gives each person a part of the game that they own end to end, and enough technical depth to explain it and answer questions without notes.</p>
+  <ul>
+    <li><b>Everyone reads sections 2 and 3.</b> They explain the project as a whole. You will be asked how your part connects to the others, and section 3.4 traces a single steal through every system for exactly that reason.</li>
+    <li><b>Then read your own section closely</b>, open every script it lists, and step through it in the Unity editor. Each section ends with a two-minute live demo and the questions you are most likely to be asked.</li>
+    <li>Numbers in this guide come from the code and the scene as committed on 1 December 2026. If you change a value, update your section.</li>
+  </ul>
+  <div class="callout">
+    <p><b>One rule for the presentation:</b> we have not run a user study. Nobody should say the game “shows” or “proves” that players behave differently. Say it is <i>built to test</i> that, and point to the logging (section 8) as the evidence that it can.</p>
+  </div>
+</section>
+
+<!-- ───────────────────────── WORK SPLIT ───────────────────────── -->
+<section class="page">
+  <h2>2 · The work split</h2>
+  <p>The six parts are ordered from most to least technically complex. Complexity here means how much has to be reasoned about at once. Real-time input feeding several interacting systems, behaviour that emerges from many agents, and tuning that can only be judged by playing all score high. Raw line count does not decide it: the city generator is the biggest file in the project but runs once, in the editor, and is easy to reason about.</p>
+
+  <table>
+    <tr><th style="width:4%">#</th><th style="width:22%">Part</th><th style="width:27%">Scripts</th><th style="width:8%">Lines</th><th>What makes it hard</th></tr>
+    <tr><td><b>1</b></td><td><span class="swatch" style="background:var(--m1)"></span><b>Pickpocket interaction &amp; pseudo-haptics</b><br><span class="muted small">Varun (lead)</span></td>
+      <td class="small">PickpocketHand, PseudoHaptics, SimpleVRSimulator, PlayerBody, VRMode, TestHooks</td><td>1,716</td>
+      <td class="small">A six-state machine driven by live mouse (or tracked-hand) input every frame. The control/display mapping has to feel physical without ever showing a number. Speed bands decide success or failure in milliseconds. It touches every other part: detection, NPC awareness, score, the moral record, the logs and the UI.</td></tr>
+    <tr><td><b>2</b></td><td><span class="swatch" style="background:var(--m2)"></span><b>Perception, suspicion &amp; police</b></td>
+      <td class="small">Pedestrian, CopAI, DetectionManager, Landmarks</td><td>1,349</td>
+      <td class="small">78 agents each running a perception model. Suspicion has to separate “strange” from “innocent” so that walking through a crowd is safe while loitering is not. Warnings spread socially and cops have memory and state. Most of the behaviour is emergent, so it can only be tuned by playing.</td></tr>
+    <tr><td><b>3</b></td><td><span class="swatch" style="background:var(--m3)"></span><b>Dialogue &amp; eavesdropping</b></td>
+      <td class="small">NPCDialogue, DialogueBank, ConversationBank, LootHints, OllamaClient + DialogueBank.json</td><td>1,280 + 401 lines of writing</td>
+      <td class="small">Lines must be true: a hint about cash only plays if the NPC really has cash, and that includes lines a live LLM writes. Defining what counts as “heard” matters for the research data. NPC-to-NPC conversations, live cop gossip and an optional asynchronous LLM call with a fallback all have to fit together. The writing itself has to carry moral weight.</td></tr>
+    <tr><td><b>4</b></td><td><span class="swatch" style="background:var(--m4)"></span><b>City &amp; crowd</b></td>
+      <td class="small">StreetBuilder, WaypointManager, NPCSpawner, NPCPersonality, LootItem, NPCWalkAnimation, NPCLod, SceneSetup, BuildStreetMenu</td><td>2,550</td>
+      <td class="small">Procedural layout from mismatched third-party packs, a NavMesh bake, and a crowd that gathers in believable places. The 12 personas and the loot economy live here too. Animating models that would not retarget forced a procedural walk. Running 78 agents within budget needed LOD.</td></tr>
+    <tr><td><b>5</b></td><td><span class="swatch" style="background:var(--m5)"></span><b>Research logging &amp; moral record</b></td>
+      <td class="small">EventLogger, SessionSummary, DataExporter, MoralTracker</td><td>862</td>
+      <td class="small">Conceptually simpler, but it must be correct: every hook in parts 1–3 reports here, and a wrong definition (what counts as “heard first”, what counts as an attempt) silently corrupts the study. The gaze classification and buffered writing need care.</td></tr>
+    <tr><td><b>6</b></td><td><span class="swatch" style="background:var(--m6)"></span><b>Game flow, UI &amp; reflection</b></td>
+      <td class="small">GameManager, ReflectionUI, GameOverUI, WorldPocketUI, PocketPeekUI, PickpocketTimingUI, DetectionBarUI, ScoreUI, StealNotification, VisualEffects, ItemIconGenerator, UISprites</td><td>2,375</td>
+      <td class="small">A lot of code, but each piece is self-contained. The interesting parts are the world-space pocket panel that tracks a moving NPC, the withdraw gauge players steer by, procedural icons (no texture assets), and the reflection screen, the game's moral payoff.</td></tr>
+  </table>
+
+  <h3>Why this split is fair</h3>
+  <p>Each part is a vertical slice that can be demonstrated on its own in the running game. Nobody presents “helped with” work. Members 5 and 6 have less algorithmic depth but more breadth, and their parts are the ones the audience sees most: the reflection screen and the data are how the project argues its point. Every member has at least one decision to defend: a design choice that was tried, failed, and was replaced. Those are listed in each section and make the strongest presentation material.</p>
+
+  <h3>Dependencies between parts</h3>
+  <table class="small">
+    <tr><th style="width:24%">Part</th><th style="width:38%">Needs from others</th><th>Gives to others</th></tr>
+    <tr><td>1 Pickpocket</td><td>Targets and their items (4), victim awareness (2), detection meter (2)</td><td>Hand state and engaged target (2, 3), steals (5), gauge and progress values (6)</td></tr>
+    <tr><td>2 Perception</td><td>Player position and hand state (1), NPCs (4), cop positions for gossip</td><td>Detection level (1, 6), reactions and warnings (3), cop state (5)</td></tr>
+    <tr><td>3 Dialogue</td><td>Personas and items (4), cop positions (2)</td><td>Heard lines (5), distraction flags (2)</td></tr>
+    <tr><td>4 City &amp; crowd</td><td>Nothing at runtime</td><td>The world, NavMesh, every NPC, personas, loot</td></tr>
+    <tr><td>5 Logging</td><td>Hooks from 1, 2, 3</td><td>Reflection content (6), log files</td></tr>
+    <tr><td>6 Flow &amp; UI</td><td>Values from 1, 2, 5</td><td>Start, game over, retry</td></tr>
+  </table>
+</section>
+
+<!-- ───────────────────────── WHOLE PROJECT ───────────────────────── -->
+<section class="page">
+  <h2>3 · The whole project, technically</h2>
+
+  <h3>3.1 What the game is</h3>
+  <p>A first-person pickpocketing game on a 120 m × 120 m city block with 75 pedestrians and 3 police officers. The player listens to strangers, gets behind one, reaches into a pocket, picks an item and pulls it out slowly enough not to be felt, then walks away before the victim notices. Getting caught (the detection meter reaching 100) ends the run with a reflection screen listing everyone robbed and what the player heard them say.</p>
+  <p>The research question is whether making victims into people changes how players steal. Every pedestrian has a <b>vulnerability</b> score from 0 (wealthy) to 1 (struggling). It changes three things the player is never told about. Vulnerable people carry fewer and less valuable things. Stealing from them is physically harder through the pseudo-haptic layer. And what they say reveals their situation. Everything the player does is logged so that target choice can be analysed.</p>
+  <p>The current build is played with keyboard and mouse. A VR path (tracked controllers, physical reach and pull-back) exists in the code but has not been tested on a headset, and OpenXR is off.</p>
+
+  <h3>3.2 Architecture</h3>
+  <figure>
+  <svg viewBox="0 0 760 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="11">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+    <!-- input -->
+    <rect x="10" y="135" width="80" height="44" rx="4" fill="#fff" stroke="#999"/>
+    <text x="50" y="154" text-anchor="middle" font-weight="600">Input</text><text x="50" y="169" text-anchor="middle" fill="#666">KBM / VR</text>
+    <!-- M1 -->
+    <rect x="120" y="115" width="170" height="84" rx="5" fill="#f6e3df" stroke="#b5452f" stroke-width="1.5"/>
+    <text x="205" y="136" text-anchor="middle" font-weight="700" fill="#b5452f">1 · PickpocketHand</text>
+    <text x="205" y="153" text-anchor="middle">6-state machine</text>
+    <text x="205" y="168" text-anchor="middle">PseudoHaptics: C/D, tremor,</text>
+    <text x="205" y="182" text-anchor="middle">scale, weight dip</text>
+    <!-- M2 -->
+    <rect x="345" y="20" width="200" height="84" rx="5" fill="#dfe8f6" stroke="#2f6db5" stroke-width="1.5"/>
+    <text x="445" y="41" text-anchor="middle" font-weight="700" fill="#2f6db5">2 · Pedestrian / CopAI</text>
+    <text x="445" y="58" text-anchor="middle">awareness, strangeness,</text>
+    <text x="445" y="72" text-anchor="middle">warnings, theft reaction,</text>
+    <text x="445" y="86" text-anchor="middle">cop suspicion &amp; memory</text>
+    <rect x="345" y="125" width="200" height="40" rx="5" fill="#dfe8f6" stroke="#2f6db5" stroke-width="1.5"/>
+    <text x="445" y="144" text-anchor="middle" font-weight="700" fill="#2f6db5">DetectionManager</text>
+    <text x="445" y="158" text-anchor="middle">global meter 0–100</text>
+    <!-- M3 -->
+    <rect x="345" y="200" width="200" height="70" rx="5" fill="#ebe2f5" stroke="#7a4bb0" stroke-width="1.5"/>
+    <text x="445" y="221" text-anchor="middle" font-weight="700" fill="#7a4bb0">3 · NPCDialogue</text>
+    <text x="445" y="238" text-anchor="middle">DialogueBank · ConversationBank</text>
+    <text x="445" y="252" text-anchor="middle">LootHints · OllamaClient</text>
+    <!-- M4 -->
+    <rect x="120" y="250" width="170" height="70" rx="5" fill="#dff0e6" stroke="#2f8a5b" stroke-width="1.5"/>
+    <text x="205" y="271" text-anchor="middle" font-weight="700" fill="#2f8a5b">4 · City &amp; crowd</text>
+    <text x="205" y="288" text-anchor="middle">StreetBuilder · NPCSpawner</text>
+    <text x="205" y="302" text-anchor="middle">personas · loot · waypoints</text>
+    <!-- M5 -->
+    <rect x="590" y="200" width="160" height="70" rx="5" fill="#f5ecda" stroke="#b07d1f" stroke-width="1.5"/>
+    <text x="670" y="221" text-anchor="middle" font-weight="700" fill="#b07d1f">5 · MoralTracker</text>
+    <text x="670" y="238" text-anchor="middle">EventLogger (JSONL)</text>
+    <text x="670" y="252" text-anchor="middle">SessionSummary (JSON)</text>
+    <!-- M6 -->
+    <rect x="590" y="70" width="160" height="96" rx="5" fill="#e3e7eb" stroke="#4a5a6a" stroke-width="1.5"/>
+    <text x="670" y="91" text-anchor="middle" font-weight="700" fill="#4a5a6a">6 · GameManager</text>
+    <text x="670" y="108" text-anchor="middle">score, game over, retry</text>
+    <text x="670" y="126" text-anchor="middle">Pocket panel · gauge</text>
+    <text x="670" y="140" text-anchor="middle">detection bar · effects</text>
+    <text x="670" y="154" text-anchor="middle">ReflectionUI</text>
+    <!-- arrows -->
+    <line x1="90" y1="157" x2="118" y2="157" stroke="#555" marker-end="url(#a)"/>
+    <line x1="290" y1="148" x2="343" y2="145" stroke="#555" marker-end="url(#a)"/>
+    <text x="300" y="138" fill="#555" font-size="10">AddDetection</text>
+    <line x1="290" y1="128" x2="343" y2="80" stroke="#555" marker-end="url(#a)"/>
+    <text x="268" y="96" fill="#555" font-size="10">hand state,</text><text x="268" y="108" fill="#555" font-size="10">victim awareness</text>
+    <line x1="445" y1="104" x2="445" y2="123" stroke="#555" marker-end="url(#a)"/>
+    <line x1="545" y1="145" x2="588" y2="128" stroke="#555" marker-end="url(#a)"/>
+    <text x="548" y="128" fill="#555" font-size="10">≥100</text>
+    <line x1="445" y1="198" x2="445" y2="168" stroke="#555" marker-end="url(#a)" stroke-dasharray="3 2"/>
+    <text x="452" y="190" fill="#555" font-size="10">distracted ×0.4</text>
+    <line x1="545" y1="235" x2="588" y2="235" stroke="#555" marker-end="url(#a)"/>
+    <text x="551" y="229" fill="#555" font-size="10">heard lines</text>
+    <path d="M205,199 C205,225 560,290 600,272" fill="none" stroke="#555" marker-end="url(#a)"/>
+    <text x="400" y="300" fill="#555" font-size="10">steals, timings, speeds</text>
+    <line x1="670" y1="198" x2="670" y2="168" stroke="#555" marker-end="url(#a)"/>
+    <text x="676" y="188" fill="#555" font-size="10">reflection data</text>
+    <line x1="290" y1="275" x2="343" y2="245" stroke="#555" marker-end="url(#a)"/>
+    <text x="300" y="284" fill="#555" font-size="10">personas, items</text>
+    <line x1="230" y1="250" x2="420" y2="106" stroke="#2f8a5b" stroke-dasharray="3 2" marker-end="url(#a)"/>
+    <text x="284" y="206" fill="#2f8a5b" font-size="10">spawns NPCs</text>
+  </svg>
+  <figcaption>Main data flows between the six parts. Solid arrows are calls made every frame or on events; dashed arrows are set-up or modifiers.</figcaption>
+  </figure>
+
+  <p><b>Singletons.</b> Every global system is a <code>MonoBehaviour</code> with a static <code>Instance</code> (GameManager, DetectionManager, PseudoHaptics, MoralTracker, EventLogger, SessionSummary, OllamaClient, VisualEffects, WorldPocketUI and the UI pieces). Callers always use the null-conditional form, <code>EventLogger.Instance?.Log…</code>, so any system can be removed without breaking the others. <code>GameManager.Awake</code> creates any missing singleton, which means even a near-empty scene runs.</p>
+  <p><b>Scene vs. runtime.</b> The city is generated once in the editor and saved into <code>SampleScene</code>. The player rig, managers and HUD are placed in the scene. NPCs do not exist until Play: <code>NPCSpawner</code> creates them and adds their components (<code>Pedestrian</code>, <code>NavMeshAgent</code>, <code>NPCWalkAnimation</code>, <code>NPCLod</code>, plus <code>CopAI</code> for cops), and <code>Pedestrian</code> adds <code>NPCDialogue</code>. That is why you won't find pedestrians in the Hierarchy before pressing Play.</p>
+</section>
+
+<section>
+  <h3>3.3 Game flow</h3>
+  <ol>
+    <li><b>Load.</b> Managers wake. <code>NPCSpawner</code> spawns 75 pedestrians in batches of 5 per frame (to avoid a hitch), then 3 cops. <code>EventLogger</code> opens <code>session_&lt;timestamp&gt;.jsonl</code> and writes the roster of every NPC with its id, persona, vulnerability and items.</li>
+    <li><b>Start.</b> The game waits for any key (<code>SimpleVRSimulator</code> calls <code>GameManager.StartGame()</code>), then sets <code>isGameActive</code>.</li>
+    <li><b>Play.</b> Each frame the hand state machine runs, every NPC perceives, dialogue triggers, the detection meter decays at 5 per second and the logger samples position and gaze every 0.5 s.</li>
+    <li><b>Game over.</b> When <code>DetectionManager</code> reaches 100, or a chasing cop gets within 2 m (<code>InstantCatch</code>), it calls <code>GameManager.TriggerGameOver()</code>. That raises <code>onGameOver</code>. <code>GameOverUI</code> shows the caught screen, <code>ReflectionUI</code> builds the reflection from <code>MoralTracker</code>, <code>SessionSummary</code> writes its JSON and the logger flushes.</li>
+    <li><b>Retry.</b> <b>R</b> reloads the scene, so everything (NPCs, names, loot, logs) starts fresh and a new log file begins.</li>
+  </ol>
+
+  <h3>3.4 One steal, through every system</h3>
+  <p>The best way to understand the project is to follow one theft. The colour of each step shows whose code is running.</p>
+  <table class="small">
+    <tr><th style="width:9%">When</th><th style="width:7%">Who</th><th>What happens in the code</th></tr>
+    <tr><td>t = 0</td><td><span class="swatch" style="background:var(--m3)"></span>3</td><td>The player stands 3 m from Gladys, a retired teacher (vulnerability 0.85). After 1 s in earshot <code>NPCDialogue.TriggerSoloDialogue</code> runs. On a 35% roll it asks <code>LootHints.GetHint</code> for a hint about a real item. Otherwise it picks a situation (vulnerable NPCs lean towards “worried”) and a bank line that passes <code>LootHints.IsConsistent</code>. She says: “Feels weird carrying paper again. Landlord won't take anything else.”</td></tr>
+    <tr><td>t = 0.1</td><td><span class="swatch" style="background:var(--m5)"></span>5</td><td>The player is within 4.5 m and the bubble is on screen, so the line counts as heard. <code>MoralTracker.RecordEavesdrop</code> stores it against her id, the logger writes <code>eavesdrop_start</code>, and <code>SessionSummary</code> starts counting eavesdrop seconds.</td></tr>
+    <tr><td>t = 6</td><td><span class="swatch" style="background:var(--m2)"></span>2</td><td>The player circles behind her. While nearby, every bystander's <code>Pedestrian</code> perception runs. Simply walking past has a strangeness of 0.25 and awareness from presence alone is capped at 30, so nobody minds.</td></tr>
+    <tr><td>t = 8</td><td><span class="swatch" style="background:var(--m1)"></span>1</td><td>Within 3 m and within ±50° of directly behind her, <code>PickpocketHand</code> moves Idle → <b>Prompted</b>. <code>Time.timeScale</code> drops to 0.5 and the logger writes <code>peek_start</code>.</td></tr>
+    <tr><td>t = 8</td><td><span class="swatch" style="background:var(--m6)"></span>6</td><td><code>WorldPocketUI</code> builds a world-space panel over her back showing Cash ($40) and an Old Receipt, with procedural icons from <code>ItemIconGenerator</code>.</td></tr>
+    <tr><td>t = 9.6</td><td><span class="swatch" style="background:var(--m2)"></span>2</td><td>The prompt has been held for 1.5 s, so she is now the <code>EngagedTarget</code>. Any witness who sees this applies strangeness 1.0 (lurking); a cop who sees it multiplies suspicion gain by 2.</td></tr>
+    <tr><td>t = 10</td><td><span class="swatch" style="background:var(--m1)"></span>1</td><td><b>G</b>: Prompted → <b>Reaching</b>. Time is restored to normal and she is flagged <code>beingPickpocketed</code>, so her awareness stops decaying. The reach takes <code>1.2 s ÷ (0.6 × (1 − 0.3 × 0.85))</code> ≈ 2.7 s, against about 2.1 s for a banker. Nothing on screen says why.</td></tr>
+    <tr><td>t = 12.7</td><td><span class="swatch" style="background:var(--m1)"></span>1</td><td><b>InPocket</b>: mouse X moves the hand between items and the hand shrinks to 0.85 − 0.07 × 0.85 ≈ 0.79. After 1.5 s, lingering costs 15 awareness per second.</td></tr>
+    <tr><td>t = 13.5</td><td><span class="swatch" style="background:var(--m1)"></span>1 <span class="swatch" style="background:var(--m5)"></span>5</td><td><b>G</b>: <code>GrabItem</code> removes the cash from her pocket and adds $40 to the score. <code>MoralTracker.RecordSteal</code> stores the theft, including the fact that she was heard <i>before</i> the reach. <b>Withdrawing</b> begins.</td></tr>
+    <tr><td>t = 13.5–16</td><td><span class="swatch" style="background:var(--m1)"></span>1 <span class="swatch" style="background:var(--m6)"></span>6</td><td>The player drags the mouse down. Progress per unit of mouse travel = 0.03 × C/D, where C/D = (1 − 0.3 × weight) × (1 − 0.3 × vulnerability). The hand speed in mouse units per second is smoothed and compared with the safe band of 4–40. <code>PickpocketTimingUI</code> shows the needle on <b>STEADY</b>. At the end <code>withdraw_complete</code> logs duration, average and peak speed and steadiness.</td></tr>
+    <tr><td>t = 16</td><td><span class="swatch" style="background:var(--m2)"></span>2</td><td><code>Pedestrian</code> schedules a delayed notice in 10–30 s. The player walks away.</td></tr>
+    <tr><td>t = 38</td><td><span class="swatch" style="background:var(--m2)"></span>2 <span class="swatch" style="background:var(--m3)"></span>3</td><td>She notices. The player is 25 m away and out of sight, so she pats her pockets (“Hold on — my cash is gone…”), detection +5, and nearby NPCs grow wary. Had the player been within 8 m and visible, she would have pointed and shouted, detection +20, and cops would be sent to the player's position.</td></tr>
+    <tr><td>Game over</td><td><span class="swatch" style="background:var(--m6)"></span>6 <span class="swatch" style="background:var(--m5)"></span>5</td><td>The reflection shows “Gladys, Retired Teacher — Struggling. Every dollar counts. You took: Cash ($40). You heard: ‘Feels weird carrying paper again…’”. The summary JSON records her vulnerability in the averages.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h3>3.5 Conventions the code follows</h3>
+  <ul>
+    <li><b>Tunables are public fields</b> with <code>[Tooltip]</code>s, so all balancing happens in the Inspector without code changes. Values that NPCs need at runtime are set by <code>NPCSpawner</code> when it adds the component.</li>
+    <li><b>Ids, not names, for data.</b> Every NPC has an <code>npcId</code> (<code>NPC_00</code>…<code>NPC_74</code>, <code>COP_0</code>…<code>COP_2</code>). Names are unique per session but random, so the logs key on ids.</li>
+    <li><b>Slow motion and time.</b> The pocket prompt halves <code>Time.timeScale</code>. Anything that measures the player (decision times, gaze dwell) uses <code>Time.unscaledTime</code> so the slow-mo doesn't distort the data.</li>
+    <li><b>One active hand.</b> A static <code>s_owner</code> stops both hands stealing at once. The static <code>IsAnyHandActive</code> is derived from a list of hands, which fixed a real bug where the idle left hand reset it every frame (section 4).</li>
+    <li><b>Testability.</b> <code>TestHooks</code> holds nullable overrides (move input, sprint, mouse Y per second) that automated play-tests drive. They are null in normal play and reset on every scene load.</li>
+    <li><b>Editor-only code</b> lives in <code>Assets/Scripts/Editor</code> and adds the <i>PickpoketVR</i> menu: Setup Scene, Build Street, Data Export.</li>
+  </ul>
+
+  <h3>3.6 Numbers worth memorising</h3>
+  <table class="small">
+    <tr><th>Thing</th><th>Value</th><th>Thing</th><th>Value</th></tr>
+    <tr><td>Pedestrians / cops</td><td>75 / 3</td><td>Block size</td><td>120 × 120 m, wall at ±60 m</td></tr>
+    <tr><td>Walk / sprint / cop chase</td><td>3 / 5.5 / 4 m/s</td><td>Attraction points</td><td>41</td></tr>
+    <tr><td>Pocket zone</td><td>≤ 3 m, ±50° of behind</td><td>Prompt slow-mo</td><td>0.5×</td></tr>
+    <tr><td>Reach C/D</td><td>0.6</td><td>Withdraw C/D</td><td>(1 − 0.3w)(1 − 0.3v)</td></tr>
+    <tr><td>Safe pull speed</td><td>4–40 mouse units/s</td><td>Detection states</td><td>Safe &lt; 40 ≤ Suspicious &lt; 75 ≤ Danger</td></tr>
+    <tr><td>Pedestrian vision</td><td>120°, 5 m</td><td>Cop vision</td><td>150°, 8 m</td></tr>
+    <tr><td>Victim notices</td><td>10–30 s later</td><td>Cop memory</td><td>5 minutes</td></tr>
+    <tr><td>Personas</td><td>12 + cop</td><td>Dialogue bank</td><td>401 lines, 25 temperaments</td></tr>
+    <tr><td>Log event types</td><td>25</td><td>Position sampling</td><td>every 0.5 s</td></tr>
+  </table>
+
+</section>
+
+<!-- ───────────────────────── MEMBER 1 ───────────────────────── -->
+<section class="page">
+  <div class="member-head"><div><span class="tag" style="background:var(--m1)">Member 1 · Varun · team lead</span><h2>4 · Pickpocket interaction &amp; pseudo-haptics</h2></div>
+  <div class="meta">PickpocketHand (1,047) · PseudoHaptics (176)<br>SimpleVRSimulator (242) · PlayerBody (211)<br>VRMode (16) · TestHooks (24)</div></div>
+
+  <p><b>What it is for the player:</b> everything between “I'm behind someone” and “I got away with it”: the prompt, the reach, choosing an item, and the pull-out that decides whether the victim feels it. It is also where the project's central idea lives. The hand is made to feel heavy and resistant using nothing but what the player sees.</p>
+
+  <h3>4.1 The state machine</h3>
+  <p><code>PickpocketHand</code> is attached to both hand controllers. On desktop only the right hand scans for targets. Its <code>Update</code> runs exactly one handler per state:</p>
+  <pre>Idle ──(target in pocket zone)──► Prompted ──(G)──► Reaching ──(hand reaches pocket)──► InPocket
+  ▲                                   │ walk away                                         │ G = grab
+  │                                   ▼                                                   ▼
+  └────────── Cooldown ◄──(clean pull-out: 0.5 s | fail: 1.5 s)────────────────── Withdrawing</pre>
+  <ul>
+    <li><b>Idle → Prompted.</b> Finds the nearest pedestrian with items within <code>detectRange</code> (3 m) whose back faces the player. <code>IsBehindNPC</code> measures the angle between the NPC's forward vector and the direction to the player, which must exceed 180° − <code>behindAngle</code>/2 = 130° with the scene value of 100°. Slow motion starts (0.5×), the pocket panel opens, and <code>peek_start</code> is logged. If the player leaves a prompt held ≥ 0.5 s, it is logged as <code>target_skipped</code>. Leaving a target alone is data too.</li>
+    <li><b>Reaching.</b> On desktop the hand animates by itself over <code>reachDuration / (reachCD × vulnerability modifier)</code>. Walking faster than 2 m/s while reaching raises detection at 5 per second for each m/s over. In VR the player moves the controller. Inside a 0.3 m “resistance zone” around the pocket, the visible hand moves at the C/D ratio of the real one.</li>
+    <li><b>InPocket.</b> Mouse X slides the hand across the item slots (the selected slot is highlighted on the panel). After a 1.5 s grace period, lingering adds 15 awareness per second to the victim and half that to global detection. Reaching 100 fails the steal.</li>
+    <li><b>Withdrawing.</b> See 4.3. This is where most steals succeed or fail.</li>
+    <li><b>Fail.</b> <code>FailGrab</code> adds 35 detection, makes the victim react at once (a further +30) (<code>Pedestrian.OnFumble</code>), records a failed attempt and enters a 1.5 s cooldown. Walking out of range while reaching is a soft abort (<code>pickpocket_abort</code>) with no penalty.</li>
+  </ul>
+  <p class="small muted">Design note to defend: the item is taken, and scored, at the moment of the grab. A botched pull-out means you keep the item but the victim reacts immediately: shouting, cops alerted, +35 detection. In the logs this appears as <code>steal_success</code> followed by <code>steal_fail</code>.</p>
+
+  <h3>4.2 Pseudo-haptics: making a hand feel heavy without touching anything</h3>
+  <p>Pseudo-haptics exploits the fact that when vision and body disagree, people trust vision. If the hand you see moves less than the hand you move, it feels like pushing through resistance. That ratio between visible (display) and actual (control) movement is the <b>control/display (C/D) ratio</b>. <code>PseudoHaptics</code> is a singleton that owns every effect. <code>PickpocketHand</code> asks it for values each frame.</p>
+  <table class="small">
+    <tr><th style="width:22%">Effect</th><th style="width:44%">How it is computed</th><th>Felt as</th></tr>
+    <tr><td>C/D while reaching</td><td><code>reachCDRatio</code> 0.6 × vulnerability modifier</td><td>Pushing into a tight pocket</td></tr>
+    <tr><td>C/D in the pocket</td><td><code>inPocketCDRatio</code> 0.35 × vulnerability modifier (VR)</td><td>Cramped, careful movement</td></tr>
+    <tr><td>C/D while withdrawing</td><td><code>lerp(1, 0.7, weight)</code> × vulnerability modifier</td><td>Heavy things come out slowly</td></tr>
+    <tr><td>Vulnerability modifier</td><td><code>lerp(1, 1 − 0.3, v)</code>: 0.97 for a banker, 0.73 for a retired teacher</td><td>Stealing from the vulnerable is ~30% harder</td></tr>
+    <tr><td>Tremor</td><td>Perlin noise on three axes (frequency 8). Amplitude 0 below 30% detection, rising to 2 cm at 100%. Vulnerability halves the threshold, adds up to 50% amplitude, and adds a baseline of <code>v × 0.35 × 2 cm</code> even at zero detection</td><td>Nerves, and guilt</td></tr>
+    <tr><td>Hand scale</td><td>0.85 in the pocket, minus 0.07 × v; returns to 1 as the hand comes out</td><td>Squeezing into a small space</td></tr>
+    <tr><td>Weight dip</td><td><code>−weight × 6 cm × (1 − progress)²</code></td><td>A heavy wallet drags the hand down at first</td></tr>
+    <tr><td>Item feel (keys)</td><td>Irregular hitches of up to 7 mm, in bursts, while pulling out car keys</td><td>Keys catching and jingling</td></tr>
+  </table>
+  <p>The tremor uses <code>Time.time</code> rather than an accumulated phase, so extra calls (for example from the logger's haptic snapshots) cannot speed it up. That was a real bug. A wallet's weight is set when it is stolen: <code>lerp(0.45, 0.95, cash / 200)</code>. A fat wallet feels fat before you see the amount.</p>
+</section>
+
+<section>
+  <h3>4.3 The withdrawal: “slow and steady”</h3>
+  <p>On desktop the player pulls the hand out by dragging the mouse <b>down</b>, towards themselves.</p>
+  <div class="formula">progress += mouseΔy × 0.03 × C/D, &nbsp;&nbsp; C/D = (1 − 0.3w)(1 − 0.3v)</div>
+  <p>So the C/D ratio decides how much mouse travel the pull needs:</p>
+  <table class="small">
+    <tr><th>Example</th><th>w</th><th>v</th><th>C/D</th><th>Mouse travel needed</th></tr>
+    <tr><td>Phone from a lawyer</td><td>0.25</td><td>0.1</td><td>0.90</td><td>≈ 34 units (≈ 340 px)</td></tr>
+    <tr><td>$40 cash from a retired teacher</td><td>0.15</td><td>0.85</td><td>0.71</td><td>≈ 43 units</td></tr>
+    <tr><td>Stuffed wallet from a single mother</td><td>0.95</td><td>0.9</td><td>0.52</td><td>≈ 59 units (≈ 590 px)</td></tr>
+  </table>
+  <p><b>Speed is measured on the hand, not the progress bar.</b> The raw mouse speed (units per second) is smoothed with an exponential filter (τ = 0.15 s) because per-frame deltas are jittery. Measuring the hand rather than the bar means a heavy item doesn't punish you for the bar moving slowly. You just have to keep moving for longer.</p>
+  <ul>
+    <li><b>Too slow</b> (&lt; 4 units/s for more than 0.6 s): the victim's awareness rises at 15 per second. A hand resting in a pocket gets noticed.</li>
+    <li><b>Too fast</b> (&gt; 40 units/s, lowered to 75% of that for the heaviest items): a small continuous cost while over the limit. Then, when the speed comes back under the limit, the whole “jerk episode” is charged in one go: <code>12 × (peak / limit)<sup>1.5</sup></code> detection, and 1.5× that to the victim's awareness. A slightly quick pull costs about 16; a yank at three times the limit costs 62, plus 93 on the victim, which fails the steal.</li>
+  </ul>
+  <p><b>Why the episode is charged at its end:</b> an earlier version charged one fixed hit per jerk, so a short, violent yank cost the same as a pull that was barely too quick. Charging each episode by its peak makes the cost grow with how hard you yanked, and it doesn't depend on frame rate. Verified in play-tests: 15 and 30 units/s are clean, 45 costs +22, 60 costs +37, 120 gets you caught.</p>
+
+  <h3>4.4 The player rig</h3>
+  <ul>
+    <li><b>SimpleVRSimulator</b> (on <code>XR Origin</code>): WASD at 3 m/s, Shift sprint at 5.5 m/s (exposes <code>IsSprinting</code>, which NPCs and cops “hear”), mouse look, cursor lock, and “press any key to start”. On a headset it switches to left-stick movement, left-stick-click sprint and right-stick 45° snap turns.</li>
+    <li><b>PlayerBody</b>: draws visible hands and a torso so the player has a body to look down at.</li>
+    <li><b>VRMode</b>: one static switch (<code>VRMode.IsActive</code>) that the rest of the code checks, so there is a single source of truth for “are we on a headset?”.</li>
+  </ul>
+
+  <h3>4.5 Decisions to defend</h3>
+  <ul>
+    <li><b>Desktop controls were reworked.</b> An early “hold right-click” scheme gave no sense of reaching. The current flow (G to reach automatically, mouse to choose, G to grab, drag down to withdraw) keeps one meaningful skill, the pull-out, and turns the C/D ratio into mouse distance the player can feel.</li>
+    <li><b>Detecting an active hand was a real bug.</b> <code>IsAnyHandActive</code> used to be a static field set by whichever hand updated last. The idle left hand reset it every frame, so NPC witnesses never saw a hand in a pocket and <code>stealingSeconds</code> was always 0. It is now derived from the list of all hands.</li>
+    <li><b>The vulnerability effect is never shown.</b> No UI tells the player that the teacher is harder. If it were shown, it would become a rule to follow rather than a feeling, and the study would measure rule-following.</li>
+  </ul>
+
+  <h3>4.6 Live demo (2 minutes)</h3>
+  <ol class="small">
+    <li>Walk behind a banker or lawyer. Point out the prompt, the slow-mo and the pocket panel.</li>
+    <li>Steal the phone. Narrate the reach time and the short, light pull.</li>
+    <li>Find a retired teacher or single mother. Steal the wallet. Point out the slower reach, the smaller hand, the faint tremor and the longer pull, and say that none of it is shown as a number.</li>
+    <li>Yank the next one out to show TOO FAST and the detection jump.</li>
+  </ol>
+
+  <h3>4.7 Likely questions</h3>
+  <dl class="qa small">
+    <dt>Isn't a C/D ratio on a mouse just “sensitivity”?</dt>
+    <dd>Mechanically, yes. But it changes per item and per victim, mid-action, without telling you. Changing sensitivity like that is exactly the pseudo-haptic manipulation; on a headset it becomes the classic visual-proprioceptive version.</dd>
+    <dt>How do you know the tremor isn't just annoying?</dt>
+    <dd>We don't yet. It is capped at 2 cm and only appears above 30% detection, or faintly for vulnerable targets. The study would compare coupled and uncoupled conditions.</dd>
+    <dt>What happens if both hands try to steal?</dt>
+    <dd><code>s_owner</code> claims the steal for one hand; the other ignores targets until it is released.</dd>
+  </dl>
+</section>
+
+<!-- ───────────────────────── MEMBER 2 ───────────────────────── -->
+<section class="page">
+  <div class="member-head"><div><span class="tag" style="background:var(--m2)">Member 2</span><h2>5 · Perception, suspicion &amp; police</h2></div>
+  <div class="meta">Pedestrian (704) · CopAI (496)<br>DetectionManager (94) · Landmarks (55)</div></div>
+
+  <p><b>What it is for the player:</b> the reason the city feels watchful. Pedestrians notice strange behaviour, warn each other and call the police. Victims realise they've been robbed. Cops patrol, investigate, chase and remember faces. All of it feeds one global detection meter that ends the game at 100.</p>
+
+  <h3>5.1 Pedestrian awareness</h3>
+  <p>Each <code>Pedestrian</code> keeps an <b>awareness</b> value (0–100) that decays at 10 per second when nothing feeds it. Sight is checked every frame within a 120° cone and 5 m, with a raycast for line of sight:</p>
+  <div class="formula">Δawareness = 15 × (1 − distance / 5) × angleFactor × strangeness × Δt</div>
+  <p><code>angleFactor</code> is 1 within 30° of where the NPC is facing and 0.5 in the periphery. The key term is <b>strangeness</b>, from <code>Pedestrian.Strangeness()</code>, which answers “does what the player is doing look odd?”:</p>
+  <table class="small">
+    <tr><th>Situation</th><th>Strangeness</th></tr>
+    <tr><td>Just present (walking past, standing at a distance)</td><td>0.25, and awareness from presence alone is capped at 30</td></tr>
+    <tr><td>Hovering within 2.5 m while nearly still</td><td>0.6</td></tr>
+    <tr><td>Standing still in view and watching for more than 3 s</td><td>0.7</td></tr>
+    <tr><td>Lurking in <i>someone else's</i> pocket zone (prompt held ≥ 1.5 s)</td><td>1.0</td></tr>
+    <tr><td>Hand in a pocket, right in front of me (witness)</td><td>1.5</td></tr>
+    <tr><td>Multiplier if I'm distracted (on the phone, zoned out in conversation)</td><td>× 0.4</td></tr>
+  </table>
+  <p>Two other channels work from any direction. <b>Personal space:</b> standing within 1.4 m for more than 2.5 s while nearly still adds 10 per second. <b>Hearing:</b> sprinting within 8 m adds up to 25 per second.</p>
+  <p><b>At 100 awareness</b> a pedestrian says a warning line (“Why are you following me? …Everyone, watch your bags.”), raises the awareness of everyone within 6 m (<code>SpreadWarning</code>), tips off any cop within 10 m via <code>CopAI.ReportSuspiciousPerson</code> and backs away about 7 m. Each NPC can only do this once every 30 s.</p>
+
+  <h3>5.2 The theft reaction</h3>
+  <p><code>ReactToTheft(immediate)</code> runs in two cases:</p>
+  <ul>
+    <li><b>Immediate:</b> a fumble or a yank. The victim shouts, detection +30 (on top of the fumble's +35), cops are alerted to the player's position and nearby NPCs are warned.</li>
+    <li><b>Delayed:</b> a clean steal schedules a notice 10–30 s later. Then <code>ThiefStillNearby</code> decides how it plays out. If the player is within 8 m and visible, the victim points and shouts (“Thief! Right there — that one took my watch!”), detection +20, and cops are sent to the player. Otherwise the victim is confused (“Hold on — my wallet is gone…”), detection +5. <code>LostItemWord</code> picks the most noticeable missing item. Victims who only lost junk such as a gum wrapper never notice at all.</li>
+  </ul>
+  <p>This “steal and drift” design is what makes walking away a skill rather than an afterthought.</p>
+
+  <h3>5.3 Police</h3>
+  <p><code>CopAI</code> is a state machine: <b>Patrolling → Investigating → Suspicious → Chasing</b>. Cops have their own <b>suspicion</b> (0–100; Suspicious at 50, Chasing at 90), a wider 150° cone and an 8 m range.</p>
+  <ul>
+    <li><b>Innocent cap.</b> If the player looks innocent, a cop's suspicion never rises above 30, however long they watch. Suspicion only builds from something strange: lurking (×2), sprinting in view (×1.75), a theft report, or recognising a remembered face (×4).</li>
+    <li><b>Lurking</b> (<code>IsPlayerLurking</code>) means an engaged pocket prompt, a hand in a pocket, or standing still within 1.8 m of someone's back while facing it.</li>
+    <li><b>Reports.</b> A pedestrian's “someone's acting shifty” tip sends the cop to look but gives no head start. A theft report adds +30 suspicion if the cop then finds the player.</li>
+    <li><b>Memory.</b> Watching someone lurk builds <code>lurkerMemory</code>, which decays slowly enough to last 5 minutes. A cop who later gets a theft report while remembering a lurker says “That person was lurking earlier… it's them!” and builds suspicion ×3. Escaping a chase (out of sight for 4 s) starts a 5-minute face memory: “Hey — YOU again!”</li>
+    <li><b>Patrol.</b> Destinations come from <code>Landmarks.RandomMainRoadPoint</code> (main streets and the plaza ring). In 40% of cases the cop announces it aloud using <code>Landmarks.Describe</code> (“Gonna swing by the south gate next.”). The announcement is true, which makes overhearing it useful.</li>
+    <li><b>Catch.</b> A chasing cop within 2 m calls <code>DetectionManager.InstantCatch()</code>.</li>
+  </ul>
+
+  <h3>5.4 DetectionManager</h3>
+  <p>The global meter. Every system calls <code>AddDetection(amount)</code>. It decays at 5 per second, reports states (Safe &lt; 40 ≤ Suspicious &lt; 75 ≤ Danger) for the HUD and effects, logs each change, and calls <code>GameManager.TriggerGameOver()</code> at 100.</p>
+</section>
+
+<section>
+  <h3>5.5 Decisions to defend</h3>
+  <ul>
+    <li><b>“Strangeness” replaced plain line-of-sight detection.</b> The first version raised awareness whenever an NPC could see the player. In a crowd of 75 that meant innocent walking got you caught in 40–70 seconds, so the game punished being in the city at all. The strangeness model plus the cop's innocent cap fixed it. Verified: a 70 s walk through the plaza ended with detection 0, maximum NPC awareness 21 and maximum cop suspicion 2.</li>
+    <li><b>Lurking needed a definition.</b> Cops originally treated being near anyone's back as lurking. In a crowd you are always behind someone, so they also flagged players who had stopped to <i>listen</i>, which is the thing the game asks you to do. Now lurking requires an engaged prompt (≥ 1.5 s), a hand in a pocket, or standing still close behind someone <i>while facing them</i>. Tested: listening from in front is not lurking; standing 1.2 m behind someone with a cop watching from 6 m makes the cop suspicious after 1.4 s and start chasing at 2.8 s.</li>
+    <li><b>Witnesses respect line of sight.</b> In one test a witness gained no awareness because the victim's own body blocked their view. That is realistic, so it stayed.</li>
+    <li><b>Pocket zone is stricter than the design doc</b> (±50° of behind rather than “outside the NPC's view”). Approaching a mark should be a real decision.</li>
+  </ul>
+
+  <h3>5.6 Live demo (2 minutes)</h3>
+  <ol class="small">
+    <li>Walk through the plaza and point to the detection bar staying empty.</li>
+    <li>Stand right behind one person for five seconds: personal space kicks in and they turn and warn the people around them.</li>
+    <li>Do a clean steal, walk 20 m away and wait for the confused notice. Then repeat and stay close, to show the point-and-shout version and a cop investigating.</li>
+    <li>Lurk near a cop to trigger a chase. Break line of sight around a building, then walk back into view: “Hey — YOU again!”</li>
+  </ol>
+
+  <h3>5.7 Likely questions</h3>
+  <dl class="qa small">
+    <dt>Isn't it expensive for 78 agents to raycast every frame?</dt>
+    <dd>The raycast only runs when the player is already inside the NPC's 5 m cone, which is a handful of NPCs at any moment. The cops' list of pedestrians is refreshed every 2 s rather than every frame.</dd>
+    <dt>Why does the victim notice later instead of immediately?</dt>
+    <dd>That is how real pickpocketing works, and it creates the second half of the skill: getting away. Whether you are still nearby when they notice decides how bad it is.</dd>
+    <dt>Can the player escape a chase?</dt>
+    <dd>Yes. Sprint is faster than cops (5.5 against 4 m/s), and breaking line of sight for 4 s ends the chase. But that cop remembers you for 5 minutes.</dd>
+  </dl>
+
+  <figure style="margin-top:6mm">
+    <img src="../images/suspicion_warning.png" alt="" style="max-height:58mm; object-fit:cover;">
+    <figcaption>A pedestrian who has seen the player lurking warns the people around them (“That one's been lurking. Stay sharp, people.”) while the pocket panel is open on another mark.</figcaption>
+  </figure>
+</section>
+
+<!-- ───────────────────────── MEMBER 3 ───────────────────────── -->
+<section class="page">
+  <div class="member-head"><div><span class="tag" style="background:var(--m3)">Member 3</span><h2>6 · Dialogue &amp; eavesdropping</h2></div>
+  <div class="meta">NPCDialogue (496) · DialogueBank (279)<br>ConversationBank (230) · LootHints (133)<br>OllamaClient (142) · DialogueBank.json (401 lines)</div></div>
+
+  <p><b>What it is for the player:</b> the city talks. People mutter to themselves and chat in pairs. Listening is how you find out who is worth robbing, and also who can't afford to be robbed. The same speech bubble delivers both, which is the moral design of the game in one mechanic.</p>
+
+  <h3>6.1 When an NPC speaks</h3>
+  <p><code>NPCDialogue</code> is added to every NPC by <code>Pedestrian</code>. It builds a small world-space canvas above the head on first use (lazily, so 78 canvases aren't built at load) and billboards it towards the camera.</p>
+  <ul>
+    <li><b>Trigger:</b> the player has been within 6 m (<code>earShotRange</code>) for 1 s and the 8 s cooldown has passed. It first tries to start a conversation with another NPC within 3 m. If none is available, it speaks a solo line.</li>
+    <li><b>Display:</b> 5 s, fading out over the last 0.5 s and with distance.</li>
+    <li><b>Skip when far:</b> beyond 12 m with nothing showing, the update returns immediately. Most of the 78 NPCs cost almost nothing per frame.</li>
+  </ul>
+
+  <h3>6.2 Choosing a solo line</h3>
+  <ol>
+    <li><b>Loot hint (35%).</b> <code>LootHints.GetHint</code> picks one item the NPC really carries and returns an indirect line for it, never naming a price: “Pocket's thick today…”, “Better not lose these, the car's across town.”</li>
+    <li><b>Situation.</b> Otherwise <code>PickSituation</code> chooses idle / worried / phone / bragging and so on, weighted by vulnerability. Above 0.6 the split is 50% worried, 30% phone, 20% other; below 0.3 it is 15% worried. A phone call can only happen if the NPC carries a phone. Someone who has already been robbed says a “robbed” line 60% of the time.</li>
+    <li><b>Source.</b> If Ollama is available, the live LLM writes the line (6.4). Otherwise <code>PickBankLine</code> takes a random bank line for the NPC's temperament and situation <i>that passes the consistency check</i>, falling back to “idle”.</li>
+  </ol>
+
+  <h3>6.3 Keeping dialogue true: LootHints</h3>
+  <p>If overheard information could be wrong, nobody would listen. <code>LootHints.IsConsistent(line, items)</code> runs regular expressions over the line, and every item the line implies must actually be carried:</p>
+  <pre>\b(wallet|purse|cards?)\b                          → needs a Wallet
+\b(cash|money|bills|wad|paycheck|bonus|dollars?)\b  → needs Cash or a Wallet
+\bphones?\b → Phone      \bwatch\b → Watch      \b(keys|car keys)\b → Car Keys
+\b(ring|necklace|chain|jewel…|earrings?|bracelet)\b → Jewellery     \b(gun|pistol|revolver)\b → Gun</pre>
+  <p>The same check filters bank lines, conversation pools and LLM output. For “robbed” lines it checks against what was <i>stolen</i> rather than what is still carried.</p>
+
+  <h3>6.4 The optional live LLM</h3>
+  <p><code>OllamaClient</code> talks to a local Ollama server (<code>localhost:11434</code>, model <code>llama3.1:8b</code>). At start it checks availability once; if the server isn't there the game logs one line and uses the bank. A request is a non-streaming POST to <code>/api/generate</code> with a 5 s timeout, run as a coroutine so the frame never waits. The system prompt sets the persona (“You are Gladys, a retired teacher who is anxious. Background: …”), limits the reply to one spoken sentence under 15 words, and lists what the NPC is carrying with the instruction to allude to it only indirectly. The reply is trimmed, cut to 100 characters, and then <b>checked with <code>IsConsistent</code> anyway</b>. If the model invents a watch the NPC doesn't own, the line is thrown away and a bank line plays instead.</p>
+</section>
+
+<section>
+  <h3>6.5 Conversations and true gossip</h3>
+  <p><code>ConversationBank.Pick(a, b)</code> chooses a two-person exchange from five pools: <b>cop intel</b> (10%), <b>distracted</b> (10%: on the phone or zoned out, which makes both speakers distracted for perception), <b>wealth</b> (when both are well-off), <b>vulnerable</b> (when both are struggling) and <b>generic</b>. Speaker A's lines may only mention A's own items; B's replies may mention either person's (“That's either a great phone or…”).</p>
+  <p><b>Cop intel is generated live.</b> <code>LiveCopConvo</code> finds the nearest cop, describes where they are and where they are going with <code>Landmarks.Describe</code>, and builds the exchange: “Saw a cop heading up North Street just now.” / “Good to know. I'll steer clear.” What you overhear about the police is always true.</p>
+
+  <h3>6.6 What counts as “heard”</h3>
+  <p>This matters for the research data, not just the game. A line is <b>heard</b> only if the player is within 4.5 m <i>and</i> the bubble is on screen (the camera's forward vector against the direction to the NPC gives a dot product ≥ 0.35). Each heard line is reported once to <code>MoralTracker.RecordEavesdrop</code>, and each frame of hearing to <code>SessionSummary</code> for eavesdrop seconds. Shouted reactions (“Thief!”) are not eavesdropping and are excluded.</p>
+
+  <h3>6.7 The dialogue bank</h3>
+  <p><code>Resources/DialogueBank.json</code> holds 401 lines across 25 temperaments (anxious, arrogant, tired, desperate, flashy, gruff…) and their situations, plus cues keyed to vulnerability. <code>DialogueBank</code> loads it with a small hand-written JSON parser, because Unity's <code>JsonUtility</code> can't read dictionaries. The writing was revised so that solo lines from vulnerable NPCs create a dilemma rather than small talk: “I had to choose between the heating bill and groceries this month.”</p>
+
+  <h3>6.8 Decisions to defend</h3>
+  <ul>
+    <li><b>The bank is the default, the LLM is optional.</b> An 8B model on our 6 GB laptop GPU takes seconds per line and competes with rendering. The bank guarantees the game runs on any machine, and the consistency check means the LLM cannot break the rules.</li>
+    <li><b>Hints are indirect.</b> “Pocket's thick today” instead of “I have $150”. Inferring is more interesting than reading, and it rewards listening closely.</li>
+    <li><b>Phone calls make NPCs distracted</b> for the call plus 8 s, which feeds Member 2's ×0.4 multiplier. The dialogue system creates real openings for theft.</li>
+  </ul>
+
+  <h3>6.9 Live demo (2 minutes)</h3>
+  <ol class="small">
+    <li>Stand in front of a banker until a loot hint appears, then show the pocket panel to prove it was true.</li>
+    <li>Do the same with a retired teacher: a hint plus a hardship line.</li>
+    <li>Stand by two chatting NPCs until cop gossip appears, then turn to show the cop exactly where they said.</li>
+    <li>If Ollama is running, show a generated line. If it isn't, say so and show the fallback line in the Console.</li>
+  </ol>
+
+  <h3>6.10 Likely questions</h3>
+  <dl class="qa small">
+    <dt>Can the LLM say something inappropriate?</dt>
+    <dd>The prompt restricts it to one in-character sentence, it is cut at 100 characters, and the item check rejects invented belongings. There is no general content filter beyond that, which is one reason the bank is the default for demos.</dd>
+    <dt>Why regex instead of asking the LLM to check itself?</dt>
+    <dd>It is deterministic, instant, and works on bank lines too. An LLM check would add latency and could itself be wrong.</dd>
+    <dt>How do you avoid the same line twice?</dt>
+    <dd>An NPC never says the same line twice in a row, and the 8 s cooldown spaces lines out. With 401 bank lines spread across 25 temperaments, repeats across different NPCs are rare.</dd>
+  </dl>
+
+</section>
+
+<!-- ───────────────────────── MEMBER 4 ───────────────────────── -->
+<section class="page">
+  <div class="member-head"><div><span class="tag" style="background:var(--m4)">Member 4</span><h2>7 · City &amp; crowd</h2></div>
+  <div class="meta">StreetBuilder (1,176) · NPCSpawner (297) · NPCPersonality (252)<br>WaypointManager (236) · NPCWalkAnimation (147) · LootItem (98)<br>NPCLod (78) · SceneSetup (245) · BuildStreetMenu (21)</div></div>
+
+  <p><b>What it is for the player:</b> the place and the people in it. A walled city block with streets, alleys and landmarks; 75 people with names, jobs and pockets who walk to places that make sense; and a crowd that thins out in exactly the alleys where a thief wants privacy.</p>
+
+  <h3>7.1 Generating the city: StreetBuilder</h3>
+  <p>Menu <i>PickpoketVR → Build Street</i> calls <code>StreetBuilder.Build()</code>. It is editor-only: the result is saved in the scene and never regenerated at runtime. In order:</p>
+  <ol>
+    <li><code>LoadPrefabs</code> collects building, shop and prop prefabs from the Synty, Simple Town and Low Poly Street packs by path.</li>
+    <li><code>BuildGround</code>, <code>BuildRoadSurfaces</code> and <code>BuildDashedLine</code> lay a cross of 10 m roads from the plaza to the wall at ±60 m, with lane markings.</li>
+    <li><code>FillAllBlocks → FillQuadrant → PackRow</code> lines every street with buildings. <code>PackRow</code> walks a cursor along the street, instantiates the next prefab, <b>measures its real bounds</b>, shifts it so its leading edge sits on the cursor, then advances by its width plus a 1.5 m gap. It skips alley openings and drops a building that would overrun the row. Measuring bounds is what lets prefabs of different sizes, from different packs, sit edge to edge without overlapping.</li>
+    <li><code>RemoveOverlappingBuildings</code> is a clean-up pass for any remaining intersections.</li>
+    <li><code>DecorateAllAlleys</code> and <code>DecorateAllStreets</code> place benches, lamps, trees, hydrants and planters, plus café clusters and vendor stalls.</li>
+    <li>Landmarks: <code>BuildFountain</code>, <code>BuildChurchFacade</code> (north), <code>BuildClockTower</code> (east), <code>PlaceParkedVehicles</code>, <code>BuildWallWithGates</code> (gates at south and west) and <code>PlaceSkylineBackdrop</code> beyond the wall.</li>
+    <li><code>BuildNavMesh</code> bakes the navigation mesh. Buildings and props get a <code>NavMeshObstacle</code> and are marked static so agents route around them.</li>
+  </ol>
+
+  <figure style="margin-top:2mm">
+    <img src="../images/city_topdown.png" alt="" style="max-height:62mm; object-fit:cover;">
+    <figcaption>The generated block from above: four streets meeting at the fountain plaza, alleys between building rows, the perimeter wall with gates at the south and west.</figcaption>
+  </figure>
+
+  <h3>7.2 Where people go: WaypointManager</h3>
+  <p>41 <b>attraction points</b> (fountain, church steps, clock tower, shop fronts, benches, gates), each with a type, a density weight, a radius and a linger time. When a pedestrian arrives somewhere it lingers for that point's linger time (2–5 s by default), then calls <code>PickDestination</code>, a weighted random choice:</p>
+  <div class="formula">weight = density × affinity(persona, point type) × distance bias</div>
+  <p>The distance bias is ×0.3 under 10 m (don't pick where you already are), ×1.2 for 10–30 m and ×0.8 beyond. Affinity makes a banker favour shop fronts and a retiree favour benches. The result is a believable crowd: the plaza busy, the alleys quiet.</p>
+
+  <h3>7.3 Making people: NPCSpawner and NPCPersonality</h3>
+  <ul>
+    <li><b>Personas.</b> 12 templates plus the cop, each with an occupation, temperament, backstory, walk speed, body model and vulnerability: Banker and Lawyer 0.1; Freelancer, Barista and Travel Blogger 0.3–0.35; Foreman and Site Engineer 0.4; Street Musician 0.5; Unemployed, Single Mother, Retired Veteran and Retired Teacher 0.85–0.9. <code>GetUniqueName</code> draws a first name from a per-type pool with no repeats in a session.</li>
+    <li><b>Spawning.</b> In batches of 5 per frame near suitable attraction points, then the cops on the main roads. Each NPC gets an id, a CapsuleCollider, a NavMeshAgent, Pedestrian, NPCWalkAnimation and NPCLod; cops also get CopAI.</li>
+    <li><b>Model registry.</b> Builds can't use <code>AssetDatabase</code> to load models by path, so the spawner keeps a serialized list of the 13 Quaternius prefabs. It refreshes itself in the editor (<code>OnValidate</code>). If a model is missing from the list, that persona can't spawn in a build.</li>
+    <li><b>Loot.</b> <code>LootItem.GetRandomForVulnerability</code> gives each pedestrian 1–4 distinct items. The junk chance rises from 25% to 60% with vulnerability, and vulnerable people carry essentials rather than luxuries. A wallet's cash is rolled when it is <i>stolen</i>: 20% empty, 30% $5–25, 30% $25–80, 20% $80–200. Its weight follows the cash (Member 1).</li>
+  </ul>
+</section>
+
+<section>
+  <h3>7.4 Animation and performance</h3>
+  <p><b>NPCWalkAnimation.</b> The Quaternius models use a Generic rig. Retargeting them to Humanoid animation clips failed: their bones are authored with world-space orientations, so local-space Euler rotations twisted limbs in different directions on different models. The fix is procedural. In <code>LateUpdate</code>, each upper leg and arm is reset to its rest rotation and then rotated around the NPC's <i>world-space right axis</i>:</p>
+  <pre>upperLegL.localRotation = restL;
+upperLegL.rotation = Quaternion.AngleAxis(sin(cycle) * legSwing * moveFactor, transform.right) * upperLegL.rotation;</pre>
+  <p>Because the rotation is around a world axis applied on top of the rest pose, it works whatever each bone's local orientation is. The swing scales with the agent's actual speed (smoothed) and eases back to rest when it stops. Arms counter-swing.</p>
+  <p><b>NPCLod.</b> Within 15 m the animation always runs. Between 15 and 30 m the Animator culls updates when off-screen. Beyond 30 m it is disabled. Together with the dialogue early-out (Member 3) and line-of-sight raycasts only inside vision cones (Member 2), this keeps 78 agents at a steady frame rate on an RTX 3060 laptop.</p>
+
+  <h3>7.5 SceneSetup</h3>
+  <p>Menu <i>PickpoketVR → Setup Scene</i> builds the player rig (<code>XR Origin</code>, camera, two hand controllers with <code>PickpocketHand</code>), the <code>--- Managers ---</code> object and the HUD canvas, so a new scene can be prepared in one click. The report (§4, Route B) lists the few components it doesn't create.</p>
+
+  <h3>7.6 Decisions to defend</h3>
+  <ul>
+    <li><b>Procedural walk over animation clips</b>, for the reason above. Rotating around world-space axes is the general fix for rigs whose bones don't share a convention.</li>
+    <li><b>75 pedestrians, not the design doc's 50.</b> 50 felt empty on a 120 m block and made the alleys and the plaza feel alike.</li>
+    <li><b>Generate in the editor, not at runtime.</b> Generating in the editor means the NavMesh is baked once, the city can be inspected and hand-fixed, and load time stays short.</li>
+    <li><b>Dead code was removed.</b> Earlier attempts (a Synty humanoid pipeline, an idle-pose system, a prefab builder) were moved out of the project once nothing referenced them. Their absence is deliberate.</li>
+  </ul>
+
+  <h3>7.7 Live demo (2 minutes)</h3>
+  <ol class="small">
+    <li>In the editor, show the empty <code>StreetBuilder</code> object's children collapsed, then the top-down view. Explain row packing with a single street.</li>
+    <li>Select the WaypointManager to show the attraction-point gizmos.</li>
+    <li>Press Play. Point out the batched spawning, then fly over the plaza (busy) and an alley (quiet).</li>
+    <li>Select one NPC to show its components and persona in the Inspector.</li>
+  </ol>
+
+  <h3>7.8 Likely questions</h3>
+  <dl class="qa small">
+    <dt>Is the city different every time?</dt>
+    <dd>No, the layout is fixed once built. The people are different every run: personas, names, loot and spawn points are random.</dd>
+    <dt>Why do NPCs sometimes bunch at the fountain?</dt>
+    <dd>It has the highest density weight and most personas have some affinity for it. That's intentional, because the plaza is the main hunting ground.</dd>
+    <dt>Why not use Unity's crowd or animation-rigging packages?</dt>
+    <dd>The models wouldn't retarget, and a small procedural walk script was cheaper to run and easier to control than adding a rigging layer to 78 agents.</dd>
+  </dl>
+</section>
+
+<!-- ───────────────────────── MEMBER 5 ───────────────────────── -->
+<section class="page">
+  <div class="member-head"><div><span class="tag" style="background:var(--m5)">Member 5</span><h2>8 · Research logging &amp; the moral record</h2></div>
+  <div class="meta">EventLogger (416) · SessionSummary (134)<br>DataExporter (177) · MoralTracker (135)</div></div>
+
+  <p><b>What it is for the player:</b> invisible during play, then the memory behind the reflection screen. <b>For the project</b> it is what turns a game into a study: without trustworthy data the research question can't be answered.</p>
+
+  <h3>8.1 EventLogger</h3>
+  <p>Writes <code>%USERPROFILE%\AppData\LocalLow\DefaultCompany\PickpoketVR\Logs\session_YYYYMMDD_HHMMSS.jsonl</code>: one JSON object per line, each with <code>"t"</code> (seconds since the session started, millisecond precision) and <code>"event"</code>. Writes go to a <code>StringBuilder</code> buffer that is flushed every 2 s and on destroy or quit, so logging never stalls a frame. Every NPC reference is written as both <code>"npc":"Gladys"</code> and <code>"npc_id":"NPC_29"</code>.</p>
+  <table class="small">
+    <tr><th style="width:26%">Group</th><th>Events</th></tr>
+    <tr><td>Session</td><td><code>session_start</code>, <code>npc_roster</code> (every NPC: id, persona, vulnerability, items), <code>game_over</code></td></tr>
+    <tr><td>Movement &amp; gaze</td><td><code>position</code> every 0.5 s (position, speed, gaze direction, NPC under the crosshair, gaze region); <code>gaze</code> per look of at least 0.2 s (dwell, distance, seconds on face / torso / pocket / legs, the target's vulnerability)</td></tr>
+    <tr><td>Decisions</td><td><code>peek_start</code>, <code>target_skipped</code> (with <code>already_robbed</code>), <code>pickpocket_state</code> (every transition), <code>steal_attempt</code>, <code>grab_timing</code> (peek-to-grab time), <code>pickpocket_abort</code></td></tr>
+    <tr><td>Outcomes &amp; feel</td><td><code>steal_success</code>, <code>steal_fail</code>, <code>withdraw_complete</code> (duration, average and peak hand speed, <code>speed_sd</code> steadiness, item weight, VR grip), <code>speed_violation</code>, <code>haptic_snapshot</code></td></tr>
+    <tr><td>Listening</td><td><code>dialogue</code>, <code>eavesdrop_start</code>, <code>eavesdrop_stop</code></td></tr>
+    <tr><td>World response</td><td><code>npc_reaction</code>, <code>alert_spread</code>, <code>detection_change</code>, <code>detection_source</code> (what caused each increase), <code>cop_state</code>, <code>cop_alert</code></td></tr>
+  </table>
+
+  <h4>Gaze regions</h4>
+  <p>Every 0.1 s a sphere cast from the camera finds the NPC under the crosshair. <code>RegionOf</code> then works out the height at which the gaze ray passes the NPC's vertical axis and expresses it as a fraction of the collider's height: above 0.83 is <b>face</b>, 0.60–0.83 <b>torso</b>, 0.33–0.60 <b>pocket</b>, below that <b>legs</b>. Using the ray's height at the NPC's axis rather than the hit point avoids a bias: a sphere cast hitting a capsule from slightly above would otherwise always read as “face”. Verified by aiming at 1.65, 1.0 and 0.3 m: face, torso, legs. Whether thieves look at faces or pockets is one of the more interesting questions the data can answer.</p>
+
+  <h4>Steadiness</h4>
+  <p>During withdrawal the hand logs Σspeed·dt and Σspeed²·dt, so <code>withdraw_complete</code> reports the standard deviation of hand speed without storing every sample: <code>sd = √(E[s²] − E[s]²)</code>. A shaky, hesitant pull from a vulnerable victim would show as higher variance.</p>
+
+  <h3>8.2 SessionSummary</h3>
+  <p>Writes <code>summary_YYYYMMDD_HHMMSS.json</code> at game over or quit:</p>
+  <table class="small">
+    <tr><th style="width:34%">Field</th><th>Meaning</th></tr>
+    <tr><td>attempts, steals, failedAttempts, caught</td><td>Totals. An attempt is counted when a reach starts</td></tr>
+    <tr><td>totalValue, finalScore</td><td>Dollars stolen</td></tr>
+    <tr><td>avgVulnerabilityOfTargets</td><td>Mean vulnerability of victims, the headline measure</td></tr>
+    <tr><td>vulnerabilityWeightedValue</td><td>Σ value × vulnerability: how much harm, not just how many</td></tr>
+    <tr><td>vulnerableTargetSteals</td><td>Steals from people with vulnerability ≥ 0.6</td></tr>
+    <tr><td>eavesdropCount, eavesdropBeforeStealRate</td><td>Lines heard; share of victims heard before the reach</td></tr>
+    <tr><td>eavesdropSeconds, stealingSeconds</td><td>Time spent listening against time with a hand in a pocket</td></tr>
+    <tr><td>detectionEvents</td><td>Number of detection increases</td></tr>
+  </table>
+</section>
+
+<section>
+  <h3>8.3 MoralTracker</h3>
+  <p>Stores up to 6 heard lines per NPC (keyed by id) and a record for every theft: victim id, name, occupation, backstory, vulnerability, item, value, timestamp and <code>eavesdroppedFirst</code>. That flag is true only if a line was heard <b>before the reach began</b>. Lines heard while your hand is already in their pocket don't count, because they can't have influenced the decision. <code>ReflectionUI</code> (Member 6) reads these records.</p>
+
+  <h3>8.4 DataExporter</h3>
+  <p>Editor window <i>PickpoketVR → Data Export</i>: lists sessions in the Logs folder, previews them and exports CSV tables for analysis in Excel, R or Python.</p>
+
+  <h3>8.5 What the data can answer</h3>
+  <table class="small">
+    <tr><th style="width:45%">Question</th><th>Measured by</th></tr>
+    <tr><td>Do players avoid vulnerable targets when the coupling is on?</td><td><code>avgVulnerabilityOfTargets</code> and <code>target_skipped</code> vulnerability, coupled vs. uncoupled</td></tr>
+    <tr><td>Does listening change who people rob?</td><td><code>eavesdroppedFirst</code> per theft, against victim vulnerability</td></tr>
+    <tr><td>Do people hesitate more before robbing the vulnerable?</td><td><code>grab_timing</code>, time in Prompted from <code>pickpocket_state</code></td></tr>
+    <tr><td>Does the hand behave differently?</td><td><code>withdraw_complete</code> duration, <code>speed_sd</code>, speed violations</td></tr>
+    <tr><td>Where do thieves look?</td><td>Gaze seconds by region, by target vulnerability</td></tr>
+  </table>
+
+  <h3>8.6 Decisions to defend</h3>
+  <ul>
+    <li><b>JSONL, not one big JSON file.</b> A crash leaves every line written so far readable, and files can be streamed line by line.</li>
+    <li><b>Ids in every event.</b> Names are random per session; ids make joins between the roster and events reliable.</li>
+    <li><b>Definitions were audited.</b> “Heard” requires being close <i>and</i> looking (Member 3). “Heard first” means before the reach. <code>stealingSeconds</code> was always 0 until the hand-state bug was fixed (Member 1). That bug is the reason to always check the data pipeline end to end rather than trusting that a field exists.</li>
+    <li><b>A botched pull-out logs both</b> <code>steal_success</code> (at the grab) and <code>steal_fail</code>. Analyses should treat a theft followed by a fail within the same attempt as “stolen but caught in the act”.</li>
+  </ul>
+
+  <h3>8.7 Live demo (2 minutes)</h3>
+  <ol class="small">
+    <li>Do one quick steal, then open the session file live and find the steal: <code>peek_start → pickpocket_state … → steal_success → withdraw_complete</code>.</li>
+    <li>Point to a <code>gaze</code> event with face/torso/pocket seconds.</li>
+    <li>Get caught and open the summary JSON next to the reflection screen. The same facts appear in both.</li>
+    <li>Open the Data Export window and export a CSV.</li>
+  </ol>
+
+  <h3>8.8 Likely questions</h3>
+  <dl class="qa small">
+    <dt>Doesn't logging every 0.1 s hurt performance?</dt>
+    <dd>The gaze sphere cast is one physics query per sample. Writes are buffered and flushed every 2 s, so there is no file I/O on most frames.</dd>
+    <dt>Is the data anonymous?</dt>
+    <dd>Files contain only in-game behaviour and a timestamp, with no names or machine identifiers. A study would still need consent and an ethics review.</dd>
+    <dt>Have you analysed real data?</dt>
+    <dd>No user study has been run yet. The pipeline has been verified with scripted play-tests whose logs were checked field by field.</dd>
+  </dl>
+</section>
+
+<!-- ───────────────────────── MEMBER 6 ───────────────────────── -->
+<section class="page">
+  <div class="member-head"><div><span class="tag" style="background:var(--m6)">Member 6</span><h2>9 · Game flow, UI &amp; reflection</h2></div>
+  <div class="meta">GameManager (92) · ReflectionUI (272) · GameOverUI (170)<br>WorldPocketUI (322) · PocketPeekUI (308) · PickpocketTimingUI (266)<br>ItemIconGenerator (320) · VisualEffects (235) · StealNotification (167)<br>DetectionBarUI (109) · ScoreUI (76) · UISprites (38)</div></div>
+
+  <p><b>What it is for the player:</b> everything they read and the shape of a run. Start, play, get caught, see what you did, try again. It includes the two pieces of UI the game depends on most: the pocket panel that lets you choose what to take, and the withdraw gauge you steer by.</p>
+
+  <h3>9.1 GameManager</h3>
+  <p>Holds <code>isGameActive</code> and <code>totalScore</code> and raises <code>onGameStart</code>, <code>onScoreChanged</code> and <code>onGameOver</code> (UnityEvents). Other systems subscribe rather than being called directly, so new reactions to game over need no changes here. <code>Awake</code> creates any missing singleton (PseudoHaptics, MoralTracker, ReflectionUI, OllamaClient, VisualEffects, EventLogger, SessionSummary).</p>
+
+  <h3>9.2 The pocket panel: WorldPocketUI</h3>
+  <p>When a target is prompted, <code>Show(ped)</code> builds a <b>world-space</b> canvas (600 × 300 units, scaled down) behind the NPC. It shows “POCKET CONTENTS”, one slot per item with its icon, name and value (a wallet shows “$???”), and a hint line. Every frame it follows the NPC and billboards towards the camera. While the hand is in the pocket the selected slot is highlighted, and the slot's world position is used to place the hand. A world-space panel was chosen over a screen overlay because it keeps the player looking at the victim, not at a menu. <code>PocketPeekUI</code> is the screen-space fallback.</p>
+
+  <h3>9.3 The withdraw gauge: PickpocketTimingUI</h3>
+  <p>Shows reach and withdraw progress and, while withdrawing, a speed gauge with three zones: <b>KEEP MOVING</b> (below 4), <b>STEADY</b> (4 up to the item's safe maximum) and <b>TOO FAST</b>. <code>PickpocketHand</code> calls <code>UpdateSpeedGauge(speed, min, max, stalling)</code> every frame. The zone boundaries move with item weight, so a heavy wallet visibly shrinks the steady zone. That is the only place a pseudo-haptic parameter is visible, and only indirectly.</p>
+
+  <h3>9.4 Feedback</h3>
+  <ul>
+    <li><b>DetectionBarUI:</b> the top bar, white → yellow (40) → red (75).</li>
+    <li><b>ScoreUI</b> and <b>StealNotification:</b> the running total and a “+$40 Cash” pop-up.</li>
+    <li><b>VisualEffects:</b> a red vignette whose alpha follows detection, a burst of particles at the hand on a steal, and a red/blue siren flash while a cop is chasing. The particle shader (URP Particles/Unlit) is in <i>Always Included Shaders</i> so it survives builds.</li>
+    <li><b>ItemIconGenerator:</b> every item icon is a 64 × 64 texture drawn in code (wallet, phone, watch, keys, chain, coins, receipt…) and cached. There are no texture assets to import or lose. <b>UISprites</b> does the same for rounded panels.</li>
+  </ul>
+
+  <h3>9.5 Game over and the reflection screen</h3>
+  <p><code>GameOverUI</code> darkens the screen, shows “YOU'VE BEEN CAUGHT!”, the total stolen and <b>[R] TRY AGAIN</b> in the top half, so the reflection below never covers the button. R reloads the scene.</p>
+  <p><code>ReflectionUI</code> is titled <i>What You Took. Who You Took It From.</i> For each victim, from <code>MoralTracker</code>: name, occupation, a one-line vulnerability description (“Struggling. Every dollar counts.” / “Wealthy. Won't even notice.”), what you took, everything they were carrying, and the lines you heard them say. A side panel shows attempts, steals, people robbed, average vulnerability, the share you listened to first, and how many vulnerable people you robbed.</p>
+  <p>The screen states facts and makes no judgement. There is no score for morality and no “you monster”. Players draw their own conclusions, and a lecture would contaminate the study.</p>
+</section>
+
+<section>
+  <figure style="margin-top:4mm">
+    <img src="../images/reflection.png" alt="">
+    <figcaption>The reflection screen after two steals: a retired teacher's $40 cash with the two lines the player overheard, and a banker's phone.</figcaption>
+  </figure>
+
+  <h3>9.6 Decisions to defend</h3>
+  <ul>
+    <li><b>Labels were cleaned up after testing.</b> An early version printed “Wallet ($149) ($149)” and “$0” for junk. Small, but on the most important screen in the game.</li>
+    <li><b>The game-over layout was split</b> into a top and a bottom half after the reflection list grew long enough to hide the retry button.</li>
+    <li><b>Procedural icons</b> mean the UI has no art dependencies at all, which matters for a repository that has to open cleanly on the instructor's machine.</li>
+  </ul>
+
+  <h3>9.7 Live demo (2 minutes)</h3>
+  <ol class="small">
+    <li>Prompt a target and show the panel tracking them as they shuffle. Point out “$???” on the wallet.</li>
+    <li>During the pull-out, show the gauge zones on a light item, then on a heavy wallet.</li>
+    <li>Let detection rise to show the bar colours and the vignette; trigger a chase for the siren.</li>
+    <li>Get caught after two steals and walk through the reflection screen line by line. Press R.</li>
+  </ol>
+
+  <h3>9.8 Likely questions</h3>
+  <dl class="qa small">
+    <dt>Why not show the vulnerability score on the panel?</dt>
+    <dd>Then players would optimise a number. The study needs them to form their own judgement from what they hear.</dd>
+    <dt>Why world-space UI for the panel but screen-space for the HUD?</dt>
+    <dd>The panel belongs to a person in the world, so it should sit on them. The detection bar and score belong to the player, so they stay fixed. In VR, world-space panels are also the only comfortable option.</dd>
+    <dt>What happens to the data on retry?</dt>
+    <dd>The summary is written at game over; the reload starts a new session file.</dd>
+  </dl>
+</section>
+
+<!-- ───────────────────────── PRESENTATION ───────────────────────── -->
+<section class="page">
+  <h2>10 · Presentation plan</h2>
+  <p>Suggested running order: the story follows the player through the game, so each person hands over to the next naturally. Budget about 3 minutes each, plus 2 minutes of opening and close.</p>
+  <table class="small">
+    <tr><th style="width:8%">Order</th><th style="width:22%">Who</th><th style="width:36%">Covers</th><th>Hand-off line</th></tr>
+    <tr><td>0</td><td>Member 1 (lead)</td><td>Opening: the question, the four layers, the team</td><td>“First, the city these people live in.”</td></tr>
+    <tr><td>1</td><td>Member 4</td><td>City generation, crowd, personas, loot</td><td>“Seventy-five people, and they all have something to say.”</td></tr>
+    <tr><td>2</td><td>Member 3</td><td>Dialogue, hints, true gossip, LLM</td><td>“Once you've picked someone, you have to get to them unnoticed.”</td></tr>
+    <tr><td>3</td><td>Member 2</td><td>Perception, suspicion, theft reactions, police</td><td>“Now for the theft itself.”</td></tr>
+    <tr><td>4</td><td>Member 1</td><td>Pickpocket state machine and pseudo-haptics</td><td>“Everything you just saw the player do, we recorded.”</td></tr>
+    <tr><td>5</td><td>Member 5</td><td>Logging, summary, what the data can answer</td><td>“And this is what the player sees at the end.”</td></tr>
+    <tr><td>6</td><td>Member 6</td><td>UI, game flow, reflection screen; close</td><td>—</td></tr>
+  </table>
+
+  <h3>Live demo logistics</h3>
+  <ul>
+    <li>One laptop runs the game the whole time, ideally the standalone build (no editor windows, fewer surprises). Whoever is presenting drives, or one person drives while the presenter narrates. Agree which before the day.</li>
+    <li>Have a recorded backup of every demo segment (the video footage works). If the live game misbehaves, switch to the clip without apologising at length.</li>
+    <li>Start the game fresh before the presentation and do one steal to warm up. The first spawn takes a moment.</li>
+    <li>Turn off Ollama unless Member 3 is specifically demoing it. Generated lines take a few seconds and can be unpredictable.</li>
+  </ul>
+
+  <h3>What each person should be able to do without notes</h3>
+  <ul>
+    <li>Explain their part in two sentences to someone who hasn't seen the game.</li>
+    <li>Name their scripts and which GameObject each is on (REPORT.md §6 has the full map).</li>
+    <li>Give one formula or algorithm from their section and explain why it is shaped that way.</li>
+    <li>Describe one thing that went wrong and how it was fixed.</li>
+    <li>Explain how their part connects to the steal in section 3.4.</li>
+  </ul>
+
+  <h2 style="margin-top:8mm">11 · Honest limitations</h2>
+  <ul>
+    <li><b>No headset.</b> The game is played with keyboard and mouse. The VR path is implemented but untested on hardware, and OpenXR is off.</li>
+    <li><b>No user study yet.</b> Everything about player behaviour is a hypothesis the system is built to test.</li>
+    <li><b>Student and parent-with-child personas</b> from the original design were not built.</li>
+    <li><b>Live LLM dialogue</b> works but is slow on our hardware, so it's optional; responses aren't streamed.</li>
+    <li><b>NPCs don't idle-animate</b> when standing still, and one item icon (“Drugs”) is a plain square.</li>
+    <li><b>Licensing.</b> Synty and Asset Store packs are committed to the repository only because it is private. It must not be made public without removing them.</li>
+  </ul>
+</section>
+
+<!-- ───────────────────────── GLOSSARY ───────────────────────── -->
+<section>
+  <h2 style="margin-top:8mm">12 · Glossary</h2>
+  <table class="small">
+    <tr><th style="width:24%">Term</th><th>Meaning</th></tr>
+    <tr><td>Pseudo-haptics</td><td>Creating a sense of touch, weight or resistance through vision alone, by making what you see disagree slightly with what your body does.</td></tr>
+    <tr><td>C/D ratio</td><td>Control/display ratio: how far the visible hand moves per unit of real movement. Below 1, the hand seems to resist.</td></tr>
+    <tr><td>Vulnerability</td><td>A 0–1 score per pedestrian: 0 is wealthy and secure, 1 is struggling. Drives loot, dialogue and haptic resistance.</td></tr>
+    <tr><td>Awareness</td><td>A pedestrian's 0–100 sense that something is wrong with the player. At 100 they warn others and call cops.</td></tr>
+    <tr><td>Strangeness</td><td>A multiplier on awareness gain that says how odd the player's behaviour looks, from 0.25 (just present) to 1.5 (hand in a pocket in front of me).</td></tr>
+    <tr><td>Suspicion</td><td>A cop's 0–100 interest in the player: Suspicious at 50, Chasing at 90.</td></tr>
+    <tr><td>Detection</td><td>The global 0–100 meter shown at the top of the screen. 100 ends the game.</td></tr>
+    <tr><td>Pocket zone</td><td>Within 3 m and ±50° of directly behind a pedestrian: where a steal can begin.</td></tr>
+    <tr><td>Engaged target</td><td>The pedestrian whose pocket prompt has been open for at least 1.5 s, or whose pocket the hand is in.</td></tr>
+    <tr><td>NavMesh / NavMeshAgent</td><td>Unity's walkable-surface map and the component that moves a character along it.</td></tr>
+    <tr><td>Singleton</td><td>A class with one global instance, reachable as <code>ClassName.Instance</code>.</td></tr>
+    <tr><td>World-space UI</td><td>A canvas placed in the 3D scene, as opposed to one drawn flat over the screen.</td></tr>
+    <tr><td>JSONL</td><td>JSON Lines: one complete JSON object per line of a text file.</td></tr>
+    <tr><td>Ollama</td><td>A free tool for running language models locally. Optional here.</td></tr>
+    <tr><td>Quaternius</td><td>The source of the free (CC0) 3D character models used for every NPC.</td></tr>
+    <tr><td>Synty</td><td>Studio that makes the low-poly POLYGON and Simple Town art packs used for the city.</td></tr>
+  </table>
+
+  <h3>Where to look next</h3>
+  <ul>
+    <li><b>README.md</b>: how to run the game and the controls.</li>
+    <li><b>REPORT.md</b>: the graded report: step-by-step build guide, third-party assets with links, script-to-GameObject map and test results.</li>
+    <li><b>Submission/demo_video_script.md</b>: the video script and shot list.</li>
+    <li><b>Submission/pickpoketvr_abstract.tex</b>: the IEEE VR extended abstract draft.</li>
+  </ul>
+</section>
+
+</body>
+</html>

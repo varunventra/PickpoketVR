@@ -52,3 +52,12 @@ crashlytics-build.properties
 
 # AI Game Dev temp
 .ai-game-dev/
+*.slnx
+
+# Local play-test screenshots
+Screenshots/
+
+# Local secrets / per-user Claude Code state (never commit)
+.mcp.json
+.claude/settings.local.json
+.claude/projects/

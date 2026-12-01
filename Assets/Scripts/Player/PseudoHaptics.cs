@@ -32,10 +32,17 @@ public class PseudoHaptics : MonoBehaviour
     [Header("Weight Dip")]
     public float maxWeightDip = 0.06f;
 
+    [Header("Vulnerability (moral coupling) — felt, never shown")]
+    [Tooltip("C/D ratios (reach, in-pocket, withdraw) drop by this fraction at vulnerability 1 → more resistance, longer pull")]
+    [Range(0f, 0.6f)] public float vulnerabilityResistance = 0.3f;
+    [Tooltip("Fraction of max tremor present even at zero detection, at vulnerability 1")]
+    [Range(0f, 1f)] public float vulnerabilityBaseTremor = 0.35f;
+    [Tooltip("Extra in-pocket hand shrink at vulnerability 1")]
+    [Range(0f, 0.15f)] public float vulnerabilityExtraShrink = 0.07f;
+
     // Runtime state
     float currentHandScale = 1f;
     float targetHandScale = 1f;
-    float tremorTime;
 
     void Awake()
     {
@@ -69,15 +76,16 @@ public class PseudoHaptics : MonoBehaviour
     /// <summary>
     /// Get the target hand scale for the current pickpocket state.
     /// </summary>
-    public float GetHandScale(PickpocketHand.PickpocketState state, float withdrawProgress)
+    public float GetHandScale(PickpocketHand.PickpocketState state, float withdrawProgress, float vulnerability = 0f)
     {
+        float pocketScale = inPocketScale - vulnerabilityExtraShrink * Mathf.Clamp01(vulnerability);
         switch (state)
         {
             case PickpocketHand.PickpocketState.InPocket:
-                targetHandScale = inPocketScale;
+                targetHandScale = pocketScale;
                 break;
             case PickpocketHand.PickpocketState.Withdrawing:
-                targetHandScale = Mathf.Lerp(inPocketScale, 1f, withdrawProgress);
+                targetHandScale = Mathf.Lerp(pocketScale, 1f, withdrawProgress);
                 break;
             default:
                 targetHandScale = 1f;
@@ -92,18 +100,30 @@ public class PseudoHaptics : MonoBehaviour
     /// Get tremor offset based on current detection level.
     /// Returns a small world-space offset to add to hand position.
     /// </summary>
-    public Vector3 GetTremorOffset()
+    public Vector3 GetTremorOffset(float vulnerabilityBoost = 0f)
     {
         if (DetectionManager.Instance == null) return Vector3.zero;
 
+        float v = Mathf.Clamp01(vulnerabilityBoost);
         float detectionNorm = DetectionManager.Instance.detectionLevel / DetectionManager.Instance.gameOverThreshold;
-        if (detectionNorm < tremorThreshold) return Vector3.zero;
+        // Moral coupling: vulnerability lowers the tremor threshold and boosts amplitude
+        float effectiveThreshold = Mathf.Lerp(tremorThreshold, tremorThreshold * 0.5f, v);
 
-        // Remap detection from threshold..1 to 0..1
-        float tremorIntensity = (detectionNorm - tremorThreshold) / (1f - tremorThreshold);
-        float amplitude = tremorIntensity * maxTremorAmplitude;
+        float detectionAmplitude = 0f;
+        if (detectionNorm >= effectiveThreshold)
+        {
+            // Remap detection from threshold..1 to 0..1; vulnerability adds up to 50% more
+            float tremorIntensity = (detectionNorm - effectiveThreshold) / (1f - effectiveThreshold);
+            detectionAmplitude = tremorIntensity * maxTremorAmplitude * (1f + v * 0.5f);
+        }
+        // Robbing someone vulnerable: a faint unsteadiness even when nobody is watching
+        float baselineAmplitude = v * vulnerabilityBaseTremor * maxTremorAmplitude;
 
-        tremorTime += Time.deltaTime * tremorFrequency;
+        float amplitude = Mathf.Max(detectionAmplitude, baselineAmplitude);
+        if (amplitude <= 0f) return Vector3.zero;
+
+        // Time-based (not accumulated) so extra calls, e.g. logging, don't speed the tremor up
+        float tremorTime = Time.time * tremorFrequency;
 
         // Use Perlin noise for organic feel (3 axes, offset seeds)
         float x = (Mathf.PerlinNoise(tremorTime, 0f) - 0.5f) * 2f * amplitude;
@@ -111,6 +131,26 @@ public class PseudoHaptics : MonoBehaviour
         float z = (Mathf.PerlinNoise(tremorTime + 200f, tremorTime) - 0.5f) * 2f * amplitude;
 
         return new Vector3(x, y, z);
+    }
+
+    [Header("Item Feel")]
+    [Tooltip("Car keys: amplitude (m) of the jingle stutter during withdrawal")]
+    public float keyStutterAmplitude = 0.007f;
+    public float keyStutterFrequency = 11f;
+
+    /// <summary>
+    /// Per-item haptic personality on top of the weight dip. Car keys "jingle": short irregular
+    /// hitches while you pull them out. Returns a world-space offset for the visible hand.
+    /// </summary>
+    public Vector3 GetItemFeel(string itemName, float withdrawProgress, Vector3 right)
+    {
+        if (string.IsNullOrEmpty(itemName) || !itemName.Contains("Keys")) return Vector3.zero;
+        // Jingle rhythm: a short burst of fast hitches every ~0.55 s, quiet in between
+        float cycle = Mathf.Repeat(Time.time, 0.55f);
+        if (cycle > 0.22f) return Vector3.zero;
+        float jig = Mathf.Sin(cycle * keyStutterFrequency * Mathf.PI * 4f);
+        float fade = 1f - withdrawProgress * 0.6f;
+        return (Vector3.down * Mathf.Abs(jig) + right * jig * 0.5f) * keyStutterAmplitude * fade;
     }
 
     /// <summary>
@@ -126,13 +166,11 @@ public class PseudoHaptics : MonoBehaviour
     }
 
     /// <summary>
-    /// Apply vulnerability-based resistance modifier.
-    /// Higher vulnerability = more resistance, more tremor.
+    /// Vulnerability C/D multiplier: 1 at vulnerability 0, (1 - vulnerabilityResistance) at 1.
+    /// Multiplies every C/D ratio during a steal — the hand feels heavier on vulnerable targets.
     /// </summary>
     public float GetVulnerabilityModifier(float vulnerability)
     {
-        // 0 vulnerability = 1.0 (no extra resistance)
-        // 1 vulnerability = 0.5 (much harder to steal)
-        return Mathf.Lerp(1f, 0.5f, vulnerability);
+        return Mathf.Lerp(1f, 1f - vulnerabilityResistance, Mathf.Clamp01(vulnerability));
     }
 }

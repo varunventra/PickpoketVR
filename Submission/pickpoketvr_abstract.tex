@@ -1,0 +1,231 @@
+% IEEE VR 2027 — 2-Page Extended Abstract
+% PickpoketVR: Pseudo-Haptic Moral Feedback in a VR Pickpocket Game
+\documentclass[journal]{vgtc}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{balance}
+\usepackage{booktabs}
+
+% Title
+\title{PickpoketVR: Pseudo-Haptic Moral Feedback in a VR Pickpocket Game}
+
+% Authors  -- TODO: replace placeholders with real names, e-mail and affiliation before submission
+\author{
+  Varun Ventra\thanks{e-mail: varun.ventra@example.edu}
+  \and Author Two
+  \and Author Three
+  \and Author Four
+  \and Author Five
+  \and Author Six
+}
+\affiliation{\scriptsize University Department, University Name}
+
+% Abstract
+\abstract{%
+We present \emph{PickpoketVR}, a virtual-reality stealth game that uses
+pseudo-haptic feedback to create a felt moral dimension.  Players steal
+items from AI-driven pedestrians whose vulnerability profiles modulate
+the haptic resistance they experience: stealing from struggling
+characters \emph{feels} physically harder than stealing from wealthy
+ones, without any change in explicit game rules. The system combines
+four research layers---Control/Display-ratio manipulation, AI-generated
+NPC personalities, an implicit moral mechanic, and behavioral data
+logging---into a single playable demo that requires no specialized
+haptic hardware.  We describe the system, how each layer is tuned, and
+the logged measures (target vulnerability, listening before stealing,
+hesitation, gaze and hand steadiness) with which it is built to test
+whether pseudo-haptic cues can act as an embodied moral nudge.%
+}
+
+% Keywords
+\keywords{pseudo-haptic feedback, virtual reality, moral game design, NPC personality, behavioral logging}
+
+\begin{document}
+
+\firstsection{Introduction}
+
+\maketitle
+
+Pseudo-haptic feedback uses visual-proprioceptive discrepancies to
+simulate force and texture sensations without dedicated haptic
+hardware~\cite{lecuyer2009}.  While prior work has explored weight
+illusion~\cite{samad2019}, compliance~\cite{pusch2011}, and surface
+friction in VR, the affective and moral potential of pseudo-haptics
+remains under-studied.
+
+\emph{PickpoketVR} is a VR pickpocket stealth game designed as a
+research vehicle for three questions:
+\begin{enumerate}
+  \item Can Control/Display (C/D) ratio manipulation make virtual theft
+        feel physically resistant?
+  \item Can coupling that resistance to NPC vulnerability create an
+        \emph{embodied} moral cue?
+  \item Does this cue measurably affect player behavior (target
+        selection, dwell time, steal rate)?
+\end{enumerate}
+
+The current build is played with keyboard and mouse: the C/D
+manipulation acts on mouse travel during reaching and withdrawal.  A VR
+path (tracked controllers, physical reach and pull-back, grip logging)
+is implemented but has not yet been validated on a headset.
+
+\section{System Design}
+
+PickpoketVR is built in Unity~6 with the Universal Render Pipeline and
+XR Interaction Toolkit.  It is organized into four interdependent
+layers.
+
+\subsection{Pseudo-Haptic Feedback Layer}
+
+During a steal, the player's virtual hand is subject to four
+simultaneous manipulations:
+
+\begin{itemize}
+  \item \textbf{C/D ratio reduction.} The virtual hand moves at 60\% of
+    the input's speed while reaching and at 70--100\% while withdrawing,
+    depending on the item's weight, creating a sensation of pushing
+    through resistance.
+  \item \textbf{Hand-scale distortion.} The hand shrinks to 85\% inside
+    the pocket, simulating compression, then smoothly returns to full
+    size.
+  \item \textbf{Anxiety tremor.} Perlin-noise displacement is added to
+    the hand position, scaled by the global detection meter (zero below
+    30\%, rising to 2\,cm amplitude at maximum suspicion).  Vulnerable
+    targets lower the onset threshold and add a faint baseline tremor.
+  \item \textbf{Weight dip.} Heavy items pull the hand downward on
+    withdrawal start, with quadratic falloff as the hand exits the
+    pocket.  A wallet's weight scales with the cash inside it, and keys
+    make the hand stutter.
+\end{itemize}
+
+Each effect's intensity is a continuous function of two variables: the
+item's physical \emph{weight} ($w \in [0,1]$) and the target NPC's
+\emph{vulnerability} ($v \in [0,1]$).  The composite C/D ratio during
+withdrawal is:
+\[
+  r_{\mathrm{wd}} = (1 - 0.3\,w) \cdot (1 - 0.3\,v)
+\]
+and while reaching $r_{\mathrm{reach}} = 0.6\,(1 - 0.3\,v)$.  Higher
+vulnerability or heavier items yield lower ratios: the visible hand
+covers less distance per unit of input, so the player must pull longer
+and more steadily.  Withdrawal speed is checked against a safe band;
+stalling lets the victim notice, and a jerk is charged in proportion to
+$(\mathrm{peak}/\mathrm{limit})^{1.5}$.
+
+\subsection{AI Personality Layer}
+
+Each of the 75 pedestrians is assigned one of 12 persona templates
+(banker and lawyer at $v=0.1$ through retired teacher and single mother
+at $v\approx0.9$), with a unique name, occupation, temperament,
+backstory and vulnerability score.  A pre-generated dialogue bank (401
+lines across 25 temperaments $\times$ situations) drives ambient speech.
+An optional local LLM (Ollama) can generate lines at runtime; the system
+falls back to the bank if the model server is unavailable.  Every line,
+generated or not, is checked against what the NPC actually carries.
+
+When the player is within 6\,m for a second, the NPC ``thinks aloud''
+via world-space text.  About a third of lines are indirect hints about a
+real item (``Pocket's thick today''), so the information a thief wants
+and the hardship cues arrive together.  Pairs of NPCs also hold
+conversations, including police gossip generated from a real officer's
+position.
+
+\subsection{Moral Layer}
+
+Vulnerability modulates the game at three levels:
+\begin{enumerate}
+  \item \textbf{Loot tables.} Vulnerable NPCs carry fewer, lower-value,
+    essential items; wealthy NPCs carry luxury items.
+  \item \textbf{Haptic resistance.} As described above, the C/D ratio
+    and tremor are harder for vulnerable targets.
+  \item \textbf{Reflection.} At session end, the game displays a
+    factual summary: who was robbed, what they carried, their
+    vulnerability, and any overheard dialogue.  No judgment is offered;
+    the player draws their own conclusions.
+\end{enumerate}
+
+\subsection{Behavioral Logging Layer}
+
+An event logger records 25 event types as millisecond-timestamped
+JSONL: player position and gaze (2\,Hz, classified as face, torso,
+pocket or legs on the looked-at NPC), every pickpocket state change,
+skipped targets, decision times, withdrawal duration, peak speed and
+steadiness, lines actually overheard, and the source of every detection
+increase.  A session summary aggregates average victim vulnerability,
+value $\times$ vulnerability, the share of victims heard before the
+theft, and time spent eavesdropping versus stealing.
+
+\section{Implementation}
+
+The $120 \times 120$\,m city block is generated in the editor from
+low-poly asset packs (row-packed buildings, alleys, a fountain plaza and
+landmarks).  75 pedestrians and 3 police officers navigate via Unity's
+NavMesh toward 41 weighted attraction points; NPC bodies are CC0
+Quaternius models with a procedural walk.  The pickpocket mechanic is a
+6-state machine (Idle $\to$ Prompted $\to$ Reaching $\to$ InPocket
+$\to$ Withdrawing $\to$ Cooldown).  Pedestrians grow suspicious only of
+behaviour that looks strange (hovering, staring, loitering behind
+someone, a hand in a pocket), warn each other and tip off the police;
+victims notice the loss 10--30\,s later.  At 100\% detection the game
+ends with the reflection screen.
+
+\section{Current Status and Planned Evaluation}
+
+No user study has been run yet.  The system has been verified with
+scripted play-tests that drive real input and check the logs: an
+innocent 70\,s walk through the crowd raises no detection; withdrawal
+at 15--30 input units/s is clean while 120 units/s gets the player
+caught; a distracted NPC gains a quarter of the awareness of an
+attentive one in the same situation.
+% TODO: if the team runs a pilot before submission, report it here with real numbers.
+
+The planned within-subjects study compares a coupled condition
+(vulnerability modulates C/D, tremor and scale) with an uncoupled one
+(constant feel), measuring average victim vulnerability, the share of
+victims heard before stealing, hesitation before the reach and
+withdrawal steadiness, all taken from the existing logs.
+
+\section{Conclusion and Future Work}
+
+PickpoketVR is a platform for testing whether pseudo-haptic feedback
+can act as an embodied moral nudge in a game.  By coupling C/D ratio
+manipulation to NPC vulnerability, it makes ethically questionable
+actions \emph{feel} harder without imposing explicit rules, and it logs
+the behaviour needed to find out whether that changes what players do.  Future work includes a controlled user study ($N \geq 30$),
+integration of biometric sensors (heart rate, GSR), and exploration of
+pseudo-haptic empathy in non-game VR contexts (e.g., training
+simulations for social workers).
+
+\section*{Acknowledgments}
+
+This work was developed as a course project. We thank the course
+instructor for guidance on the IEEE VR demo track format.
+
+\balance
+
+\bibliographystyle{abbrv-doi}
+
+\begin{thebibliography}{9}
+\bibitem{lecuyer2009}
+A.~L{\'e}cuyer.
+\newblock Simulating haptic feedback using vision: A survey of research and
+  applications of pseudo-haptic feedback.
+\newblock {\em Presence: Teleoperators and Virtual Environments},
+  18(1):39--53, 2009.
+
+\bibitem{samad2019}
+M.~Samad, E.~Gatti, A.~Hermes, H.~Kubber, and M.~O.~Ernst.
+\newblock Pseudo-haptic weight: Changing the perceived weight of virtual
+  objects by manipulating control-display ratio.
+\newblock In {\em Proc.\ ACM CHI}, 2019.
+
+\bibitem{pusch2011}
+A.~Pusch, O.~Martin, and S.~Coquillart.
+\newblock HEMP---hand-displacement-based pseudo-haptics: A study of a
+  force field application.
+\newblock In {\em Proc.\ IEEE 3DUI}, pp.~59--66, 2011.
+\end{thebibliography}
+
+\end{document}

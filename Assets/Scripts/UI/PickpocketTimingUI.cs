@@ -16,6 +16,11 @@ public class PickpocketTimingUI : MonoBehaviour
     Text instructionText;
     CanvasGroup canvasGroup;
 
+    // Desktop withdraw speed gauge:  [ too slow | SAFE | too fast ]  with a moving needle
+    GameObject gaugeRoot;
+    RectTransform slowZone, safeZone, fastZone, needle;
+    Text gaugeLabel;
+
     void Awake()
     {
         if (Instance != null && Instance != this)
@@ -47,8 +52,10 @@ public class PickpocketTimingUI : MonoBehaviour
         panel = new GameObject("PickpocketPanel");
         panel.transform.SetParent(canvas.transform, false);
         var rt = panel.AddComponent<RectTransform>();
-        rt.anchorMin = new Vector2(0.3f, 0.45f);
-        rt.anchorMax = new Vector2(0.7f, 0.55f);
+        // Top of the screen (under the detection bar): the world-space POCKET CONTENTS panel
+        // sits mid-screen, and this used to print right over its title
+        rt.anchorMin = new Vector2(0.3f, 0.70f);
+        rt.anchorMax = new Vector2(0.7f, 0.90f);
         rt.offsetMin = Vector2.zero;
         rt.offsetMax = Vector2.zero;
 
@@ -60,8 +67,8 @@ public class PickpocketTimingUI : MonoBehaviour
         var bgGo = new GameObject("BarBG");
         bgGo.transform.SetParent(panel.transform, false);
         var bgRT = bgGo.AddComponent<RectTransform>();
-        bgRT.anchorMin = new Vector2(0.05f, 0.3f);
-        bgRT.anchorMax = new Vector2(0.95f, 0.55f);
+        bgRT.anchorMin = new Vector2(0.05f, 0.56f);
+        bgRT.anchorMax = new Vector2(0.95f, 0.70f);
         bgRT.offsetMin = Vector2.zero;
         bgRT.offsetMax = Vector2.zero;
         progressBg = bgGo.AddComponent<Image>();
@@ -76,8 +83,7 @@ public class PickpocketTimingUI : MonoBehaviour
         fillRT.offsetMin = Vector2.zero;
         fillRT.offsetMax = Vector2.zero;
         progressFill = fillGo.AddComponent<Image>();
-        progressFill.type = Image.Type.Filled;
-        progressFill.fillMethod = Image.FillMethod.Horizontal;
+        UISprites.EnsureFillable(progressFill); // sprite required or fillAmount is ignored
         progressFill.fillAmount = 0f;
         progressFill.color = Color.white;
 
@@ -85,7 +91,7 @@ public class PickpocketTimingUI : MonoBehaviour
         var statusGO = new GameObject("Status");
         statusGO.transform.SetParent(panel.transform, false);
         var statusRT = statusGO.AddComponent<RectTransform>();
-        statusRT.anchorMin = new Vector2(0f, 0.6f);
+        statusRT.anchorMin = new Vector2(0f, 0.72f);
         statusRT.anchorMax = new Vector2(1f, 1f);
         statusRT.offsetMin = Vector2.zero;
         statusRT.offsetMax = Vector2.zero;
@@ -95,25 +101,117 @@ public class PickpocketTimingUI : MonoBehaviour
         statusText.alignment = TextAnchor.MiddleCenter;
         statusText.color = Color.white;
         statusText.fontStyle = FontStyle.Bold;
+        statusText.resizeTextForBestFit = true; statusText.resizeTextMinSize = 12; statusText.resizeTextMaxSize = 40; // scale with screen size
 
         // Instruction text (below bar)
         var instrGO = new GameObject("Instruction");
         instrGO.transform.SetParent(panel.transform, false);
         var instrRT = instrGO.AddComponent<RectTransform>();
-        instrRT.anchorMin = new Vector2(0f, 0f);
-        instrRT.anchorMax = new Vector2(1f, 0.3f);
+        instrRT.anchorMin = new Vector2(0f, 0.38f);
+        instrRT.anchorMax = new Vector2(1f, 0.55f);
         instrRT.offsetMin = Vector2.zero;
         instrRT.offsetMax = Vector2.zero;
         instructionText = instrGO.AddComponent<Text>();
         instructionText.font = Font.CreateDynamicFontFromOSFont("Arial", 14);
         instructionText.fontSize = 14;
         instructionText.alignment = TextAnchor.MiddleCenter;
-        instructionText.color = new Color(1f, 1f, 1f, 0.5f);
+        instructionText.color = new Color(1f, 1f, 1f, 0.9f);
+        instructionText.resizeTextForBestFit = true; instructionText.resizeTextMinSize = 11; instructionText.resizeTextMaxSize = 30; // scale with screen size
+
+        BuildSpeedGauge(panel.transform);
+    }
+
+    void BuildSpeedGauge(Transform parent)
+    {
+        gaugeRoot = new GameObject("SpeedGauge");
+        gaugeRoot.transform.SetParent(parent, false);
+        var rootRT = gaugeRoot.AddComponent<RectTransform>();
+        rootRT.anchorMin = new Vector2(0.2f, 0f);
+        rootRT.anchorMax = new Vector2(0.8f, 0.36f);
+        rootRT.offsetMin = Vector2.zero;
+        rootRT.offsetMax = Vector2.zero;
+
+        var labelGO = new GameObject("GaugeLabel");
+        labelGO.transform.SetParent(gaugeRoot.transform, false);
+        var labelRT = labelGO.AddComponent<RectTransform>();
+        labelRT.anchorMin = new Vector2(0f, 0.5f);
+        labelRT.anchorMax = new Vector2(1f, 1f);
+        labelRT.offsetMin = Vector2.zero;
+        labelRT.offsetMax = Vector2.zero;
+        gaugeLabel = labelGO.AddComponent<Text>();
+        gaugeLabel.font = Font.CreateDynamicFontFromOSFont("Arial", 14);
+        gaugeLabel.fontSize = 14;
+        gaugeLabel.fontStyle = FontStyle.Bold;
+        gaugeLabel.resizeTextForBestFit = true; gaugeLabel.resizeTextMinSize = 11; gaugeLabel.resizeTextMaxSize = 30; // scale with screen size
+        gaugeLabel.alignment = TextAnchor.MiddleCenter;
+
+        var barGO = new GameObject("GaugeBar");
+        barGO.transform.SetParent(gaugeRoot.transform, false);
+        var barRT = barGO.AddComponent<RectTransform>();
+        barRT.anchorMin = new Vector2(0f, 0.08f);
+        barRT.anchorMax = new Vector2(1f, 0.45f);
+        barRT.offsetMin = Vector2.zero;
+        barRT.offsetMax = Vector2.zero;
+
+        slowZone = MakeZone(barGO.transform, "Slow", new Color(0.45f, 0.45f, 0.5f, 0.8f));
+        safeZone = MakeZone(barGO.transform, "Safe", new Color(0.25f, 0.75f, 0.35f, 0.9f));
+        fastZone = MakeZone(barGO.transform, "Fast", new Color(0.85f, 0.2f, 0.15f, 0.9f));
+
+        var needleGO = new GameObject("Needle");
+        needleGO.transform.SetParent(barGO.transform, false);
+        needle = needleGO.AddComponent<RectTransform>();
+        needle.anchorMin = new Vector2(0f, -0.35f);
+        needle.anchorMax = new Vector2(0f, 1.35f);
+        needle.sizeDelta = new Vector2(4f, 0f);
+        needle.anchoredPosition = Vector2.zero;
+        needleGO.AddComponent<Image>().color = Color.white;
+
+        gaugeRoot.SetActive(false);
+    }
+
+    static RectTransform MakeZone(Transform parent, string name, Color c)
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        var rt = go.AddComponent<RectTransform>();
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+        go.AddComponent<Image>().color = c;
+        return rt;
+    }
+
+    /// <summary>Desktop withdraw: show where the current hand speed sits relative to the safe band.</summary>
+    public void UpdateSpeedGauge(float speed, float minSafe, float maxSafe, bool stalling)
+    {
+        if (gaugeRoot == null || !gaugeRoot.activeSelf) return;
+        float range = Mathf.Max(maxSafe * 1.6f, 0.001f);
+        float a = Mathf.Clamp01(minSafe / range), b = Mathf.Clamp01(maxSafe / range);
+        SetZone(slowZone, 0f, a);
+        SetZone(safeZone, a, b);
+        SetZone(fastZone, b, 1f);
+
+        float x = Mathf.Clamp01(speed / range);
+        needle.anchorMin = new Vector2(x, needle.anchorMin.y);
+        needle.anchorMax = new Vector2(x, needle.anchorMax.y);
+
+        if (speed > maxSafe)      { gaugeLabel.text = "TOO FAST";  gaugeLabel.color = new Color(1f, 0.35f, 0.25f); }
+        else if (speed >= minSafe) { gaugeLabel.text = "STEADY";    gaugeLabel.color = new Color(0.45f, 1f, 0.5f); }
+        else if (stalling)         { gaugeLabel.text = "KEEP MOVING"; gaugeLabel.color = new Color(1f, 0.8f, 0.3f); }
+        else                       { gaugeLabel.text = "PULL DOWN"; gaugeLabel.color = new Color(1f, 1f, 1f, 0.8f); }
+    }
+
+    static void SetZone(RectTransform rt, float from, float to)
+    {
+        rt.anchorMin = new Vector2(from, 0f);
+        rt.anchorMax = new Vector2(to, 1f);
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
     }
 
     public void ShowReaching()
     {
         if (canvasGroup != null) canvasGroup.alpha = 1f;
+        if (gaugeRoot != null) gaugeRoot.SetActive(false);
         if (statusText != null) statusText.text = "REACHING...";
         if (instructionText != null) instructionText.text = "Hand moving to pocket";
         if (progressFill != null) { progressFill.fillAmount = 0f; progressFill.color = new Color(0.4f, 0.7f, 1f); }
@@ -135,10 +233,16 @@ public class PickpocketTimingUI : MonoBehaviour
         if (progressFill != null) { progressFill.fillAmount = 1f; progressFill.color = new Color(0.3f, 0.9f, 0.4f); }
     }
 
-    public void ShowWithdrawing()
+    public void ShowWithdrawing(bool mouseControlled = false)
     {
         if (statusText != null) statusText.text = "WITHDRAWING...";
-        if (instructionText != null) instructionText.text = "Don't move too fast!";
+        if (instructionText != null)
+            instructionText.text = mouseControlled ? "Drag the mouse DOWN — slow and steady" : "Don't move too fast!";
+        if (gaugeRoot != null)
+        {
+            gaugeRoot.SetActive(mouseControlled);
+            if (mouseControlled) UpdateSpeedGauge(0f, 1f, 2f, false); // lay out zones before first frame
+        }
         if (progressFill != null) { progressFill.fillAmount = 0f; progressFill.color = new Color(1f, 0.8f, 0.2f); }
     }
 
@@ -156,12 +260,7 @@ public class PickpocketTimingUI : MonoBehaviour
     public void HideTiming()
     {
         if (canvasGroup != null) canvasGroup.alpha = 0f;
+        if (gaugeRoot != null) gaugeRoot.SetActive(false);
     }
 
-    // Legacy compatibility
-    public void ShowGrabbing() => ShowReaching();
-    public void ShowHolding() => ShowWithdrawing();
-    public void UpdateGrabProgress(float p) => UpdateReachProgress(p);
-    public void ShowTiming() => ShowReaching();
-    public void UpdateTiming(float p, float s, float e) => UpdateReachProgress(p);
 }

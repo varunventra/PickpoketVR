@@ -104,6 +104,16 @@ public static class DialogueBank
         return null;
     }
 
+    /// <summary>All lines for a temperament × situation (no fallback). Empty if none.</summary>
+    public static string[] GetLines(string temperament, string situation)
+    {
+        EnsureLoaded();
+        if (temperament != null && dialogueCache.TryGetValue(temperament, out var situations)
+            && situations.TryGetValue(situation, out var lines))
+            return lines;
+        return new string[0];
+    }
+
     /// <summary>
     /// Get a vulnerability cue based on vulnerability level.
     /// </summary>

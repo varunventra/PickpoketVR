@@ -72,6 +72,10 @@ public class SceneSetup
         peekUIGo.transform.SetParent(managersGo.transform);
         peekUIGo.AddComponent<PocketPeekUI>();
 
+        var moralGo = new GameObject("MoralTracker");
+        moralGo.transform.SetParent(managersGo.transform);
+        moralGo.AddComponent<MoralTracker>();
+
         // ===== 4. STREET BUILDER =====
         var streetGo = new GameObject("StreetBuilder");
         Undo.RegisterCreatedObjectUndo(streetGo, "Create StreetBuilder");
@@ -208,6 +212,11 @@ public class SceneSetup
         fsTMP.fontSize = 36;
         fsTMP.color = Color.white;
         fsTMP.alignment = TMPro.TextAlignmentOptions.Center;
+
+        // Reflection UI (moral dimension)
+        var reflectGo = new GameObject("ReflectionUI");
+        reflectGo.transform.SetParent(canvasGo.transform, false);
+        reflectGo.AddComponent<ReflectionUI>();
 
         var gameOverUI = goPanel.AddComponent<GameOverUI>();
         var panelField = typeof(GameOverUI).GetField("gameOverPanel", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);

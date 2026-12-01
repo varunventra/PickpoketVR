@@ -21,6 +21,12 @@
       "worried": [
         "If this deal falls through, heads will roll. Starting with mine.",
         "The market's been... unpredictable. Not that I'd admit that publicly."
+      ],
+      "robbed": [
+        "Do you have ANY idea what was in that wallet? I'm calling my lawyer.",
+        "Someone is going to pay for this. Literally.",
+        "My platinum card was in there. The replacement process alone will ruin my day.",
+        "I can't believe this. This city is falling apart."
       ]
     },
     "anxious": {
@@ -39,11 +45,19 @@
       "worried": [
         "What if I fail this semester? I can't afford to retake it.",
         "I haven't checked my bank balance in three days. I'm scared to.",
-        "Everyone else seems to have it figured out. Why can't I?"
+        "Everyone else seems to have it figured out. Why can't I?",
+        "I keep doing the math and it never works out. Something always comes up.",
+        "I'm one bad day away from having to drop out."
       ],
       "arguing": [
         "I'm sorry, I really am. I just can't cover your half this month.",
         "No, I didn't forget. I literally don't have it right now."
+      ],
+      "robbed": [
+        "No... no no no. That was my rent money. That was all of it.",
+        "I can't... I can't afford to lose that. I literally can't.",
+        "My student ID was in there. My bus pass. Everything.",
+        "Who would do this? I had nothing worth taking..."
       ]
     },
     "kind": {
@@ -62,7 +76,15 @@
       "worried": [
         "I do worry about the neighborhood sometimes. It's changed so much.",
         "The pension doesn't stretch like it used to. But we make do.",
-        "I hope the library doesn't cut hours again. Those children need it."
+        "I hope the library doesn't cut hours again. Those children need it.",
+        "Arthur's ring is all I have left of him. I hold my purse a little tighter these days.",
+        "I had to choose between the heating bill and groceries this month."
+      ],
+      "robbed": [
+        "Oh... oh dear. That had Arthur's photograph in it.",
+        "The grandchildren's birthday money was in my purse... I'd been saving for months.",
+        "I don't understand. Why would someone do this to an old woman?",
+        "My prescription money... I needed that for my medicine this week."
       ]
     },
     "tired": {
@@ -81,7 +103,15 @@
       "worried": [
         "What happens if I get sick? I don't have insurance.",
         "The boss keeps cutting hours. How am I supposed to live?",
-        "Sometimes I wonder if it was worth coming here."
+        "Sometimes I wonder if it was worth coming here.",
+        "I'm sending less money home each month. They're depending on me.",
+        "I haven't had a day off in three weeks. I don't remember what rest feels like."
+      ],
+      "robbed": [
+        "That was my tips from the whole week. The whole week.",
+        "I worked a double for that money. Sixteen hours on my feet.",
+        "I was going to send that home to my family... they're counting on it.",
+        "I don't even have enough for the bus now. I'll have to walk."
       ]
     },
     "smooth": {
@@ -100,6 +130,12 @@
       "bragging": [
         "Top seller three months running. The board's a little intimidated.",
         "Just upgraded the car. You have to look the part."
+      ],
+      "robbed": [
+        "My business cards, my contacts list... this is going to cost me clients.",
+        "Great. Just great. I had a closing tomorrow and my ID is gone.",
+        "Whoever took that is going to be very disappointed by my credit limit.",
+        "I need to cancel everything. This is a nightmare."
       ]
     },
     "exhausted": {
@@ -117,7 +153,15 @@
       ],
       "worried": [
         "What if I miss something because I'm too tired to think straight?",
-        "Student loans are $200,000. I won't pay them off until I'm fifty."
+        "Student loans are $200,000. I won't pay them off until I'm fifty.",
+        "I saved a life today and I can barely afford my apartment. Something's broken.",
+        "I keep telling myself it gets easier. It doesn't."
+      ],
+      "robbed": [
+        "My hospital badge was in there. I need that to get into the building.",
+        "I just finished a thirty-hour shift and now this. I can't even process it.",
+        "That had my last twenty dollars until payday. I was going to eat actual food tonight.",
+        "I don't have the energy to deal with this. I literally don't."
       ]
     },
     "gruff": {
@@ -135,7 +179,15 @@
       ],
       "worried": [
         "If this project runs over budget, they'll cut the whole crew.",
-        "College costs more every year. I don't know how other parents do it."
+        "College costs more every year. I don't know how other parents do it.",
+        "My daughter needs braces. That's another two thousand I don't have.",
+        "The union's talking about cuts. After everything we built."
+      ],
+      "robbed": [
+        "My daughter's school photo was in that wallet. You can keep the cash, but that photo...",
+        "Twenty years I've walked these streets and never had a problem until today.",
+        "That was the crew's lunch money. Now I gotta explain why there's nothing.",
+        "I had a check in there for my daughter's tuition. If that's gone..."
       ]
     },
     "vain": {
@@ -154,6 +206,12 @@
       "bragging": [
         "Got invited to the VIP section last night. Again.",
         "My skin care routine costs more than some people's groceries."
+      ],
+      "robbed": [
+        "My PHONE. My entire life is on that phone. Every photo, every DM...",
+        "This is content. This is definitely going to be content. But also... my wallet.",
+        "The aesthetic of being robbed is NOT it.",
+        "I need to post about this immediately. Wait — they took my phone."
       ]
     },
     "quiet": {
@@ -171,7 +229,15 @@
       ],
       "worried": [
         "Sometimes the memories come back when I don't expect them.",
-        "I should eat more. She'd be upset if she saw how thin I've gotten."
+        "I should eat more. She'd be upset if she saw how thin I've gotten.",
+        "The VA keeps pushing back my appointment. I'm running out of pills.",
+        "Some nights I just sit in the dark. It's easier than turning on the lights in an empty house."
+      ],
+      "robbed": [
+        "My wife's locket was in my pocket. It's the only thing I had left of her.",
+        "I'm an old man. What could I possibly have that's worth taking?",
+        "That had my VA card and my bus pass. How do I get to my appointment now?",
+        "She gave me that watch before I shipped out. Fifty years I kept it safe."
       ]
     },
     "dreamy": {
@@ -189,7 +255,15 @@
       ],
       "worried": [
         "What if I'm not good enough? What if nobody ever sees my work?",
-        "Rent's due in a week and I sold nothing this month."
+        "Rent's due in a week and I sold nothing this month.",
+        "My sketchbook is worth more to me than anything I own. It's irreplaceable.",
+        "I could get a real job. But then when would I paint?"
+      ],
+      "robbed": [
+        "My sketchbook... ten months of work was in there. You can't put a price on that.",
+        "That was my supply money for the whole month. I guess I'm drawing in the dirt now.",
+        "They took the only thirty dollars I had. I was going to buy cadmium red.",
+        "The portfolio I was going to show the gallery was in my bag..."
       ]
     },
     "impatient": {
@@ -208,6 +282,12 @@
       "bragging": [
         "Net worth went up twelve percent this quarter. In a down market.",
         "The yacht needs a new something. I don't even know what. Just fix it."
+      ],
+      "robbed": [
+        "I will find whoever did this. I have resources. I have LAWYERS.",
+        "That card has no limit. Cancel it. Cancel all of them. NOW.",
+        "This is a waste of my time. The money's nothing — it's the principle.",
+        "Security in this city is a joke. An absolute joke."
       ]
     },
     "determined": {
@@ -225,7 +305,16 @@
       ],
       "worried": [
         "What if something happens to me? Who takes care of them?",
-        "The car made that noise again. I can't afford a repair right now."
+        "The car made that noise again. I can't afford a repair right now.",
+        "I counted the grocery money three times. It's not enough for the whole week.",
+        "My youngest asked why we never eat out. I changed the subject.",
+        "The school called about the lunch balance again. I said I'd pay Friday. I don't know how."
+      ],
+      "robbed": [
+        "That was the grocery money. That was food for my kids this week.",
+        "Please... I have three children. That was everything I had on me.",
+        "I worked two jobs for that money. Two jobs. And it's just gone.",
+        "My kids are waiting at home for dinner and now I have nothing. Nothing."
       ]
     },
     "worried": {
@@ -240,6 +329,12 @@
         "No, don't order more inventory. We need to sell what we have first.",
         "The loan officer called again. Tell them I'll call back tomorrow.",
         "If the holiday rush doesn't come through, I don't know what we'll do."
+      ],
+      "robbed": [
+        "The deposit... the store deposit was in that envelope. That's the rent for the shop.",
+        "I can't file a police report. I don't have time. The store's unattended.",
+        "That was the supplier payment. If I miss it, they cut me off. Then it's over.",
+        "My father's pocket watch was in there. He wore it every day for forty years."
       ]
     },
     "flashy": {
@@ -258,6 +353,12 @@
       "bragging": [
         "Got the VIP upgrade last night. Well, I knew the bouncer.",
         "These sunglasses cost more than — actually, let's not talk about it."
+      ],
+      "robbed": [
+        "My chain! That was... okay, it was fake, but still.",
+        "The rental car key was in my pocket. That deposit is not refundable.",
+        "My whole image just got stolen. Literally. My phone, my sunglasses, everything.",
+        "I can't tell anyone about this. My reputation would be done."
       ]
     },
     "compassionate": {
@@ -275,7 +376,15 @@
       ],
       "worried": [
         "Sometimes I wonder if I make enough of a difference.",
-        "Rent went up again. How do they expect us to live on this salary?"
+        "Rent went up again. How do they expect us to live on this salary?",
+        "I gave Mrs. Chen my lunch today. She needed it more. But now I'm starving.",
+        "They're cutting staff again. Same patients, fewer hands."
+      ],
+      "robbed": [
+        "That had Mrs. Chen's medication in it. I was picking it up for her.",
+        "I'm not even angry. I'm just... sad. I hope whoever took it needed it.",
+        "My work badge, my keys... my patients are waiting and I can't get in.",
+        "I had a card from a patient's family in there. They wrote 'thank you for everything.' That's gone now."
       ]
     },
     "nervous": {
@@ -294,6 +403,12 @@
       "worried": [
         "One bad day and everything I've built evaporates.",
         "My hands are shaking again. That can't be normal."
+      ],
+      "robbed": [
+        "My phone — all my trading apps — if someone accesses my accounts...",
+        "I'm going to have a panic attack. I can feel it. This is not happening.",
+        "That wallet had every card I own. Every single one.",
+        "I need to freeze everything. Right now. Where's a phone? WHERE IS A PHONE?"
       ]
     },
     "distracted": {
@@ -312,6 +427,201 @@
       "bragging": [
         "Forbes wants an interview. Again.",
         "My net worth updates every six seconds on Bloomberg."
+      ],
+      "robbed": [
+        "Wait, what? When did... I didn't even notice. How long ago was this?",
+        "My laptop was in my bag. The ENTIRE codebase is on that laptop.",
+        "I just lost my phone and I have a board call in twenty minutes.",
+        "This is fine. I'll just... buy new everything. Actually, can someone call my assistant?"
+      ]
+    },
+    "relaxed": {
+      "idle": [
+        "No meetings, no deadlines. Just vibes today.",
+        "I could sit here all day and not care.",
+        "My earbuds are in but nothing's playing. Just zoning out.",
+        "Phone's on silent. If it's important they'll text."
+      ],
+      "phone": [
+        "Yeah I'll get to it eventually. No rush.",
+        "Client wants it by Friday? Cool, it's only Tuesday.",
+        "I left my laptop at the cafe. Again. I'll grab it later.",
+        "Nah, I'm just walking around. Got nowhere to be."
+      ],
+      "bragging": [
+        "Freelance life — I set my own hours. Which is never before noon.",
+        "Made enough last month to coast for a while."
+      ],
+      "worried": [
+        "Should probably check my bank account soon. Maybe tomorrow.",
+        "I keep forgetting where I put my wallet. Classic me."
+      ],
+      "robbed": [
+        "Huh. That's... actually really inconvenient. I had my cafe loyalty card in there.",
+        "Well that ruins the vibe. I had like forty bucks in there too.",
+        "My laptop was in my bag. All my client work. I should probably panic but... yeah, I'm panicking.",
+        "I didn't even feel it happen. That's almost impressive."
+      ]
+    },
+    "friendly": {
+      "idle": [
+        "Love this neighborhood. Everyone's got a story.",
+        "I should bring my friend here. She'd love this spot.",
+        "Just got my tips from yesterday. Not bad!",
+        "Smiling at strangers is free. More people should try it."
+      ],
+      "phone": [
+        "Girl, you need to come downtown. The energy is amazing today.",
+        "My shift starts in an hour. Gonna grab coffee first.",
+        "Mom, I'm fine! The city is safe. Mostly. Love you!",
+        "If you see a lost wallet, it's probably mine. I'm so clumsy."
+      ],
+      "worried": [
+        "Tips have been slow. Rent's coming up. I'll figure it out.",
+        "I keep leaving my phone on the counter. One day someone's gonna grab it.",
+        "I try to stay positive but some weeks it's really hard to make ends meet.",
+        "My roommate moved out. I can't cover the full rent alone."
+      ],
+      "robbed": [
+        "I thought this neighborhood was safe... I always tell people it's safe.",
+        "My tips from yesterday were in there. That was supposed to be groceries.",
+        "Why would someone... I literally smile at everyone. I trusted people here.",
+        "Mom's gonna freak out. She always said the city wasn't safe."
+      ]
+    },
+    "focused": {
+      "idle": [
+        "Site inspection at two. Gotta stay sharp.",
+        "Safety gear costs money but broken bones cost more.",
+        "First day without an incident in three weeks. Keeping it going.",
+        "I read every blueprint twice. Can't afford mistakes."
+      ],
+      "phone": [
+        "Tell the crew I want hard hats on. No exceptions.",
+        "The concrete delivery is late. Push it to tomorrow.",
+        "Yeah, I carry my tools everywhere. Force of habit.",
+        "Meeting the foreman after this. Need to review the schedule."
+      ],
+      "worried": [
+        "If we miss this deadline the whole project's at risk.",
+        "They keep cutting the safety budget. Someone's gonna get hurt.",
+        "One accident on site and the whole crew loses their jobs. The pressure never stops.",
+        "I haven't told my wife the contract might not get renewed."
+      ],
+      "robbed": [
+        "My site access badge was in my wallet. I can't work without it.",
+        "The crew's supply money was in that pocket. I'm responsible for it.",
+        "I had my safety certification card in there. Takes months to replace.",
+        "I can't believe I let my guard down. I know better than this."
+      ]
+    },
+    "rebellious": {
+      "idle": [
+        "Rules are just suggestions people are too scared to ignore.",
+        "This city's got soul if you know where to look.",
+        "Busking made me sixty bucks yesterday. Not bad for 'not a real job.'",
+        "Society wants you in a box. I burned the box."
+      ],
+      "phone": [
+        "Nah, I'm not coming to dinner. Your friends are boring.",
+        "The gig at the bar fell through. Whatever. I'll play on the corner.",
+        "Money's tight but at least I'm free. That's worth more.",
+        "Tell mom I'm not getting a 'real job.' This IS my real job."
+      ],
+      "bragging": [
+        "Some guy gave me a fifty for playing one song. Said it changed his day.",
+        "I've got more talent in my pinky than those corporate drones have in their whole body."
+      ],
+      "worried": [
+        "Strings are expensive. Might have to pawn something.",
+        "It's cold out here. Wish I had a thicker jacket.",
+        "Freedom doesn't pay the bills. But I'd rather be broke and free than rich and dead inside.",
+        "I haven't eaten since yesterday. But I played my best set ever, so there's that."
+      ],
+      "robbed": [
+        "They took my busking money. Every coin from today. That was dinner.",
+        "My picks and capo were in that pocket. Those are my TOOLS. That's my livelihood.",
+        "I don't even have enough to buy new strings now. How am I supposed to play?",
+        "Ironic. The one day I actually had cash, someone takes it."
+      ]
+    },
+    "bold": {
+      "idle": [
+        "Forty countries and counting. This city's just a pit stop.",
+        "My backpack has everything I own. And honestly? That's enough.",
+        "Best meal I ever had was street food in Bangkok for two dollars.",
+        "People plan too much. Just go. Figure it out when you get there."
+      ],
+      "phone": [
+        "Dude, the content from today is gonna be insane.",
+        "I need a new camera. Mine got sand in it. Again.",
+        "My passport has more stamps than pages left.",
+        "Just discovered this hidden alley. The viewers are gonna love it."
+      ],
+      "bragging": [
+        "Slept on a mountain last week. Woke up above the clouds.",
+        "My travel blog hit a million views. Wild."
+      ],
+      "worried": [
+        "Running low on funds. Might need to find work for a week.",
+        "Lost my phone charger somewhere between here and the hostel."
+      ],
+      "robbed": [
+        "My passport was in there. I'm stranded in this city without it.",
+        "All my travel money. Everything. I'm stuck here now.",
+        "The camera had photos from twelve countries on it. Irreplaceable.",
+        "I've traveled the whole world and never been robbed until right here."
+      ]
+    },
+    "desperate": {
+      "idle": [
+        "Six months since the layoff. Nobody's calling back.",
+        "I used to have a savings account. Now I have a countdown.",
+        "If I could just get one break. Just one.",
+        "Sat on this bench because standing takes too much energy on an empty stomach."
+      ],
+      "phone": [
+        "Any word on the application? ...I see. Thanks anyway.",
+        "I know the rent's late. I'm trying. I swear I'm trying.",
+        "Mom, don't send money. You need it more than I do.",
+        "The shelter's full tonight. I'll figure something out."
+      ],
+      "worried": [
+        "What am I gonna do? What am I gonna do?",
+        "Everything I have left is in my pockets right now.",
+        "I skipped breakfast and lunch. I might skip dinner too.",
+        "The last interview said they'd call. That was two weeks ago.",
+        "I used to have a life. A real life. With a couch and a fridge and a door that locked."
+      ],
+      "robbed": [
+        "That was... that was everything. Every last cent I had in this world.",
+        "I have nothing now. Literally nothing. What do I even do?",
+        "The shelter voucher was in my pocket. Without that I sleep outside tonight.",
+        "You just robbed someone who has nothing. I hope that feels good."
+      ]
+    },
+    "authoritative": {
+      "idle": [
+        "Keep it moving, folks. Nothing to see here.",
+        "These streets don't patrol themselves.",
+        "I've seen a few shady characters today. Staying alert.",
+        "Ten years on the force. You develop instincts."
+      ],
+      "phone": [
+        "Dispatch, sector seven is quiet. Continuing patrol.",
+        "Tell the sergeant I'll file the report after my shift.",
+        "Copy that. Moving to the east side now.",
+        "Saw someone suspicious near the shops. Keeping an eye on it."
+      ],
+      "worried": [
+        "Something doesn't feel right today. Can't put my finger on it.",
+        "Had a report of pickpocketing last week. Increasing patrols."
+      ],
+      "robbed": [
+        "Someone just pickpocketed a COP? Bold. Very bold. And very stupid.",
+        "All units, I've been targeted. Suspect is in the immediate area.",
+        "My badge was in that wallet. This just became very personal.",
+        "I'm going to find whoever did this. That's not a threat, it's a promise."
       ]
     },
     "cold": {
@@ -326,6 +636,12 @@
         "Tell opposing counsel their settlement offer is insulting.",
         "My win rate is ninety-two percent. I don't take cases I can't win.",
         "Dinner? I'll be at the office. As usual."
+      ],
+      "robbed": [
+        "I know exactly how to prosecute this. And I will.",
+        "That wallet had a client's retainer check. This is now a felony.",
+        "I'm going to sue whoever did this into the ground. Pro bono, for the satisfaction.",
+        "Interesting. Someone just gave me my next case."
       ]
     }
   },
