@@ -13,7 +13,7 @@ import pymupdf
 # ---- fill these in -------------------------------------------------------------------------
 COURSE = ""        # course name; leave empty to leave it off the cover
 TEAM = ["Varun Ventrapragada (team lead)", "CJ Pranav", "Parthiv Cheeti", "Gowtham Killi", "Vineela", "G Sai Siddharth"]
-VIDEO = ""          # YouTube link; leave empty to print "link to be added"
+VIDEO = "https://youtu.be/lrvEiKaKjJE"          # YouTube link; leave empty to print "link to be added"
 DATE = "December 2026"
 REPO = "https://github.com/varunventra/PickpoketVR"
 # --------------------------------------------------------------------------------------------

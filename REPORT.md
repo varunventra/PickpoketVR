@@ -6,7 +6,7 @@ Unity 6000.5.8f1 · Universal Render Pipeline 17.5 · Windows · keyboard + mous
 | | |
 |---|---|
 | GitHub repository | https://github.com/varunventra/PickpoketVR |
-| Explainer video | *add the YouTube link here* |
+| Explainer video | [https://youtu.be/lrvEiKaKjJE](https://youtu.be/lrvEiKaKjJE) |
 | Team | Varun Ventrapragada (lead), CJ Pranav, Parthiv Cheeti, Gowtham Killi, Vineela, G Sai Siddharth. The work split is in §10 and in `Docs/PickpoketVR_Team_Guide.pdf` |
 
 ![The fountain plaza at street level](Docs/images/plaza_crowd.png)

@@ -4,7 +4,7 @@ A first-person pickpocketing game about who you steal from. You work a crowded c
 
 Built in Unity 6000.5.8f1 (URP 17.5) as a research prototype for the IEEE VR 2027 demo track. It combines **pseudo-haptic feedback**, **NPCs with personalities**, a **moral layer** and **research-grade behaviour logging**.
 
-**Explainer video:** *add the YouTube link here* · **Project report:** [REPORT.md](REPORT.md) (PDF: [Submission/PickpoketVR_Project_Report.pdf](Submission/PickpoketVR_Project_Report.pdf)), which also rebuilds the project from an empty Unity scene, step by step.
+**Explainer video:** [https://youtu.be/lrvEiKaKjJE](https://youtu.be/lrvEiKaKjJE) · **Project report:** [REPORT.md](REPORT.md) (PDF: [Submission/PickpoketVR_Project_Report.pdf](Submission/PickpoketVR_Project_Report.pdf)), which also rebuilds the project from an empty Unity scene, step by step.
 
 ![The fountain plaza at street level](Docs/images/plaza_crowd.png)
 
