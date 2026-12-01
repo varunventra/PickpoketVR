@@ -1,4 +1,25 @@
-# Handoff — Session 2026-12-01 (Session 12)
+# Handoff — Session 2026-12-01 (Session 13)
+
+## State right now
+Deliverables pass against the course brief is done and **pushed (0ae6286)**. Only `Docs/PickpoketVR_Team_Guide.pdf` is left modified: someone edited it outside this session (Varun's name removed from the cover). Ask Varun if it should be committed; if yes, update `Docs/src/team_guide.html` to match. Ollama work comes next, after asking.
+
+## Done this session
+- **GitHub cleanup** (609d0ef): 155 junk files removed from the repo, kept locally in `../PickpoketVR_cleanup_backup`. Play-tested afterwards: no effect on the game.
+- **REPORT.md restructured to the brief**: §1 third-party assets first (links); §2 goal → four layers → six phases; §3 build diary; §4 Route A (open) / Route B (rebuild from an empty project, Steps 1–9 with "You should see"); §5 script → GameObject (editor / runtime / static); §6–10. PDF: `Submission/PickpoketVR_Project_Report.pdf`, built by `python Docs/src/build_report.py`, then headless Edge.
+- **SceneSetup fixed** so Route B really works. Before, it threw on stale TMP code and had no GameOverUI/retry. It now builds the same scene as SampleScene: CharacterController, SimpleVRSimulator, PlayerBody, TrackedPoseDrivers, XR Interaction Manager, all managers, WaypointManager, self-building UI hosts, filled NPC model registry. The blocking dialog was replaced by a Console line. **Verified:** new empty scene → Setup Scene → Build Street (seconds) → Play gives 75 + 3 NPCs, steal ($120), game over, reflection, retry, 0 exceptions. Test scene deleted.
+- **Video script** rewritten as a scene-by-scene SCREEN / DO / SAY shooting script: half 1 rebuilds the project (0:00–7:00), half 2 is the demo (7:00–11:45).
+- **Presentation**: Slides artifact https://claude.ai/artifact/HyGvWrNnwRDgKwMBQ7Axg2 (21 slides, speaker notes, private). `Submission/presentation_guide.md`: slides + live demo, not the report; order, timing for 15/20-min slots, rehearsal, demo plan, Q&A, checklist.
+
+## Open items
+- Fill the `[Member N]` / `[Course name]` placeholders in the deck, report §10 and Team Guide. Add the YouTube link to the top of REPORT.md and README.md once uploaded.
+- `Assets/Shaders/NPCBodyParts.shader` is unused (not in any scene, material or script): offer to move it to the backup.
+- Rotate the MCP bearer token (still in old git history). Repo must stay private.
+- Ask the instructor for the presentation slot length.
+
+---
+
+# Previous: Session 12
+
 
 ## State right now
 Varun's task chain: (1) doc audit + play-test → (2) clean up the project folder → (3) deliverables + git push. **All three done; pushed as d304d6a.** The moved junk files were deliberately left in the repo (their deletions are unstaged locally, by Varun's choice). `.mcp.json`, `.claude/settings.local.json` and `.claude/projects/` are now git-ignored. Ollama work is next.
