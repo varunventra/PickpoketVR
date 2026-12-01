@@ -1,7 +1,7 @@
 # Handoff — Session 2026-12-01 (Session 12)
 
 ## State right now
-Varun's task chain: (1) doc audit + play-test → (2) clean up the project folder → (3) deliverables + git push. **1 and 2 are done; 3 is written but NOT committed or pushed** (waiting for Varun's go-ahead). Ollama work is deferred until after the push.
+Varun's task chain: (1) doc audit + play-test → (2) clean up the project folder → (3) deliverables + git push. **All three done; pushed as d304d6a.** The moved junk files were deliberately left in the repo (their deletions are unstaged locally, by Varun's choice). `.mcp.json`, `.claude/settings.local.json` and `.claude/projects/` are now git-ignored. Ollama work is next.
 
 ## Done this session
 - **Cleanup** (moved, not deleted, to `C:\Users\varun\OneDrive\Desktop\PickpoketVR_cleanup_backup\`): Screenshots/ (131 dev shots), _Recovery, TutorialInfo, Readme.asset, _npcs.png, args.json, Assets/Prefabs, Assets/Materials, dead scripts (NPCPrefabBuilder, AddPeekUI, FixColliders, NPCAnimationBuilder, NPCAnimator, CopBob, NPCVisualSetup, NPCAnimatorDriver, NPCIdlePose), old Animations (NPC_Controller, NPC_Idle, NPC_Walk). Verified unreferenced; compiles; 0 missing scripts. `.gitignore` += `*.slnx`, `Screenshots/`.
@@ -10,7 +10,7 @@ Varun's task chain: (1) doc audit + play-test → (2) clean up the project folde
 - **Deliverables written:** REPORT.md (full rewrite), README.md (rewrite), `Docs/PickpoketVR_Team_Guide.pdf` (25 pages: work split ordered by complexity, whole-project technical section incl. a one-steal trace, per-member deep dives with demo + Q&A, presentation plan; source `Docs/src/team_guide.html`, rendered with headless Edge), `Submission/demo_video_script.md` (10-min course cut + 90 s IEEE cut, shot list), abstract corrected (fabricated "6 participants" playtest removed, numbers fixed, TODO for author names), STORYBOARD, CLAUDE.md notes.
 
 ## Open items / decisions for Varun
-- **Push**: the commit includes deletions of the moved tracked files. Repo must stay **private** (Synty/Asset Store packs are committed).
+- Repo must stay **private** (Synty/Asset Store packs are committed). The MCP bearer token is still in old git history: rotate it.
 - **Botched pull-out keeps the item**: the item is taken and scored at the grab; a failed withdrawal leaves it with the player (victim reacts immediately). Documented as a design note; change only if Varun wants.
 - POLYGON Generic isn't in the Asset Store account, so its source is unconfirmed (REPORT links the Synty Store).
 - Team names: placeholders "Member 2–6" in the Team Guide and REPORT.
