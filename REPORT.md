@@ -7,7 +7,7 @@ Unity 6000.5.8f1 · Universal Render Pipeline 17.5 · Windows · keyboard + mous
 |---|---|
 | GitHub repository | https://github.com/varunventra/PickpoketVR |
 | Explainer video | *add the YouTube link here* |
-| Team | 6 members. The work split is in §10 and in `Docs/PickpoketVR_Team_Guide.pdf` |
+| Team | Varun Ventrapragada (lead), CJ Pranav, Parthiv Cheeti, Gowtham Killi, Vineela, G Sai Siddharth. The work split is in §10 and in `Docs/PickpoketVR_Team_Guide.pdf` |
 
 ![The fountain plaza at street level](Docs/images/plaza_crowd.png)
 
@@ -582,12 +582,12 @@ The full work split, ordered by technical complexity and with a technical deep-d
 
 | Member | Area | Main scripts |
 |---|---|---|
-| Member 1 (team lead) | Pickpocket interaction and pseudo-haptics | `PickpocketHand`, `PseudoHaptics`, `SimpleVRSimulator`, `PlayerBody`, `VRMode`, `TestHooks` |
-| Member 2 | NPC perception, suspicion and police AI | `Pedestrian`, `CopAI`, `DetectionManager`, `Landmarks` |
-| Member 3 | Dialogue, eavesdropping and the LLM | `NPCDialogue`, `DialogueBank`, `ConversationBank`, `LootHints`, `OllamaClient` |
-| Member 4 | City generation and crowd simulation | `StreetBuilder`, `WaypointManager`, `NPCSpawner`, `NPCPersonality`, `LootItem`, `NPCWalkAnimation`, `NPCLod`, `Editor/SceneSetup`, `Editor/BuildStreetMenu` |
-| Member 5 | Research logging and moral record | `EventLogger`, `SessionSummary`, `DataExporter`, `MoralTracker` |
-| Member 6 | Game flow, UI and the reflection screen | `GameManager`, `ReflectionUI`, `GameOverUI`, `WorldPocketUI`, `PocketPeekUI`, `PickpocketTimingUI`, `DetectionBarUI`, `ScoreUI`, `StealNotification`, `VisualEffects`, `ItemIconGenerator`, `UISprites` |
+| Varun Ventrapragada (Member 1, team lead) | Pickpocket interaction and pseudo-haptics | `PickpocketHand`, `PseudoHaptics`, `SimpleVRSimulator`, `PlayerBody`, `VRMode`, `TestHooks` |
+| CJ Pranav (Member 2) | NPC perception, suspicion and police AI | `Pedestrian`, `CopAI`, `DetectionManager`, `Landmarks` |
+| Parthiv Cheeti (Member 3) | Dialogue, eavesdropping and the LLM | `NPCDialogue`, `DialogueBank`, `ConversationBank`, `LootHints`, `OllamaClient` |
+| Gowtham Killi (Member 4) | City generation and crowd simulation | `StreetBuilder`, `WaypointManager`, `NPCSpawner`, `NPCPersonality`, `LootItem`, `NPCWalkAnimation`, `NPCLod`, `Editor/SceneSetup`, `Editor/BuildStreetMenu` |
+| Vineela (Member 5) | Research logging and moral record | `EventLogger`, `SessionSummary`, `DataExporter`, `MoralTracker` |
+| G Sai Siddharth (Member 6) | Game flow, UI and the reflection screen | `GameManager`, `ReflectionUI`, `GameOverUI`, `WorldPocketUI`, `PocketPeekUI`, `PickpocketTimingUI`, `DetectionBarUI`, `ScoreUI`, `StealNotification`, `VisualEffects`, `ItemIconGenerator`, `UISprites` |
 
 ---
 

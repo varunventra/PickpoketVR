@@ -123,4 +123,4 @@ URP 17.5.0 · AI Navigation 2.0.14 · Input System 1.20.0 · XR Interaction Tool
 
 ## Team
 
-Six members; see `Docs/PickpoketVR_Team_Guide.pdf` for who owns which system. Academic project, not for commercial use.
+Varun Ventrapragada (lead: pickpocketing and pseudo-haptics), CJ Pranav (perception, suspicion and police), Parthiv Cheeti (dialogue and eavesdropping), Gowtham Killi (city and crowd), Vineela (research logging and the moral record) and G Sai Siddharth (game flow, UI and the reflection screen). `Docs/PickpoketVR_Team_Guide.pdf` has the full work split. Academic project, not for commercial use.

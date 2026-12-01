@@ -23,16 +23,16 @@ We don't know the exact slot length yet. **Ask the instructor**, then use the co
 
 | Part | Slides | Who | 15-min slot | 20-min slot |
 |---|---|---|---|---|
-| Opening: the question, the loop, four layers, team | 1–5 | Member 1 (lead) | 1:30 | 2:00 |
-| City and crowd | 6–7 | Member 4 | 2:00 | 2:45 |
-| Dialogue and eavesdropping | 8–9 | Member 3 | 2:00 | 2:45 |
-| Perception, suspicion and police | 10–11 | Member 2 | 2:00 | 2:45 |
-| Pickpocketing and pseudo-haptics | 12–14 | Member 1 (lead) | 2:00 | 2:45 |
-| Logging and what the data can answer | 15–16 | Member 5 | 1:45 | 2:15 |
-| UI, reflection, live demo, limits | 17–20 | Member 6 | 3:00 | 4:00 |
+| Opening: the question, the loop, four layers, team | 1–5 | Varun Ventrapragada (Member 1, lead) | 1:30 | 2:00 |
+| City and crowd | 6–7 | Gowtham Killi (Member 4) | 2:00 | 2:45 |
+| Dialogue and eavesdropping | 8–9 | Parthiv Cheeti (Member 3) | 2:00 | 2:45 |
+| Perception, suspicion and police | 10–11 | CJ Pranav (Member 2) | 2:00 | 2:45 |
+| Pickpocketing and pseudo-haptics | 12–14 | Varun Ventrapragada (Member 1, lead) | 2:00 | 2:45 |
+| Logging and what the data can answer | 15–16 | Vineela (Member 5) | 1:45 | 2:15 |
+| UI, reflection, live demo, limits | 17–20 | G Sai Siddharth (Member 6) | 3:00 | 4:00 |
 | Questions | 21 | Everyone | rest | rest |
 
-**Member 1 speaks twice** (the opening and their own part), so their own part must stay within its slot.
+**Varun speaks twice** (the opening and their own part), so their own part must stay within its slot.
 
 ---
 
@@ -47,7 +47,7 @@ We don't know the exact slot length yet. **Ask the instructor**, then use the co
    - explain one formula or rule from your part and why it is shaped that way;
    - tell the story of one thing that went wrong and how it was fixed (each speaker note has a "Decision to defend");
    - say where your part fits in a single steal.
-5. **Replace the `[Member N]` placeholders** on slides 1, 5 and each slide footer with real names. Click a text in the deck to edit it.
+5. **Check the names** on slide 1 (cover), slide 5 (team) and each slide footer are right.
 
 **Practise your hand-off line.** Each section ends with a sentence that introduces the next person. That makes the talk feel like one story instead of six.
 
@@ -67,7 +67,7 @@ We don't know the exact slot length yet. **Ask the instructor**, then use the co
 ## The live demo (slide 19, about 3 minutes)
 
 **Who:**
-- One person plays and Member 6 narrates.
+- One person plays and Siddharth narrates.
 - Decide who plays before the day. It should be whoever is calmest with the controls.
 
 **Setup:**
@@ -91,14 +91,14 @@ We don't know the exact slot length yet. **Ask the instructor**, then use the co
 
 | Question | Who answers | Short answer |
 |---|---|---|
-| Does making it harder actually change behaviour? | Member 1 / 5 | We haven't run the study yet. The game is built to test it: the coupled vs uncoupled comparison uses measures already in the logs |
-| Why isn't it in VR if it's called PickpoketVR? | Member 1 | The VR code path exists (tracked hands, physical reach and pull-out), but we had no headset to test on, so the evaluated build uses keyboard and mouse. The pseudo-haptics work on mouse travel the same way |
-| How do you stop the LLM saying something wrong? | Member 3 | Every line, generated or from the bank, is checked against the NPC's real items before it is shown; if it fails, the bank is used |
-| Why a procedural walk instead of animations? | Member 4 | The free character rigs broke when retargeted to Unity's humanoid animations, so we rotate the limbs in world space instead, which works whatever the bone orientation |
-| What stops the player just being noticed for walking near people? | Member 2 | The strangeness model: presence alone counts 0.25 and is capped. Only strange behaviour builds suspicion. A 70 s innocent walk ends with detection 0 |
-| How do you know "listened first" is accurate? | Member 5 | A line counts only if the player was within 4.5 m with the bubble on screen, and only if it was heard before the hand went in. Lines heard during the reach don't count |
+| Does making it harder actually change behaviour? | Varun / Vineela | We haven't run the study yet. The game is built to test it: the coupled vs uncoupled comparison uses measures already in the logs |
+| Why isn't it in VR if it's called PickpoketVR? | Varun | The VR code path exists (tracked hands, physical reach and pull-out), but we had no headset to test on, so the evaluated build uses keyboard and mouse. The pseudo-haptics work on mouse travel the same way |
+| How do you stop the LLM saying something wrong? | Parthiv | Every line, generated or from the bank, is checked against the NPC's real items before it is shown; if it fails, the bank is used |
+| Why a procedural walk instead of animations? | Gowtham | The free character rigs broke when retargeted to Unity's humanoid animations, so we rotate the limbs in world space instead, which works whatever the bone orientation |
+| What stops the player just being noticed for walking near people? | Pranav | The strangeness model: presence alone counts 0.25 and is capped. Only strange behaviour builds suspicion. A 70 s innocent walk ends with detection 0 |
+| How do you know "listened first" is accurate? | Vineela | A line counts only if the player was within 4.5 m with the bubble on screen, and only if it was heard before the hand went in. Lines heard during the reach don't count |
 | How long did it take / what was hardest? | Anyone | Have one honest sentence ready for your own part |
-| Can I run it myself? | Member 1 | Yes. Clone the GitHub repository and open it in Unity 6000.5.8f1: every asset is already included, so you just open `SampleScene` and press Play (README). The report also rebuilds it from an empty project, step by step |
+| Can I run it myself? | Varun | Yes. Clone the GitHub repository and open it in Unity 6000.5.8f1: every asset is already included, so you just open `SampleScene` and press Play (README). The report also rebuilds it from an empty project, step by step |
 
 **Rule for everyone:** never say the game "shows" or "proves" anything about players. Say it is "built to test" it.
 

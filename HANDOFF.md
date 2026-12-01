@@ -25,7 +25,7 @@ A reviewer agent cross-checked all docs against each other and the code. Fixed: 
 **layout_schematic.md:** rewritten per Varun: built for VR, but KBM for now (current KBM table + target VR booth).
 Committed and pushed with the 8 setup screenshots.
 ## Still open for Varun
-- Team names: the deck now has real names (cover + team slide). Should they go into the report §10, Team Guide and `build_report_pdf.py` constants? (He removed his own name from the Team Guide cover, so ask.) Course name + YouTube link still placeholders.
+- Team names DONE everywhere (report, PDF cover, README, Team Guide, deck, presentation guide, abstract authors): M1 Varun Ventrapragada (pickpocket, lead), M2 CJ Pranav (perception/police), M3 Parthiv Cheeti (dialogue), M4 Gowtham Killi (city/crowd), M5 Vineela (logging), M6 G Sai Siddharth (UI/reflection). No course name (Varun: not needed). YouTube link: Varun will send it; add to README line 7, REPORT header, VIDEO in build_report_pdf.py, then rebuild the PDF. Abstract still needs a contact e-mail + affiliation.
 - Rotate the MCP bearer token (in old git history; repo is public). Urgent.
 - OK to move the unused `Assets/Animations/Quaternius_Controller.controller` + `Assets/Shaders/NPCBodyParts.shader` to `../PickpoketVR_cleanup_backup`?
 - The shipped SampleScene has an inactive `PersonaLineup` dev object and the URP `Global Volume` (not made by Setup Scene). Ask before deleting PersonaLineup.

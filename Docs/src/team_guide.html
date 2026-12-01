@@ -67,15 +67,15 @@
   </div>
   <div>
     <table class="small">
-      <tr><th style="width:30%">Role</th><th>Area</th></tr>
-      <tr><td><span class="swatch" style="background:var(--m1)"></span>Member 1</td><td>Pickpocket interaction and pseudo-haptics</td></tr>
-      <tr><td><span class="swatch" style="background:var(--m2)"></span>Member 2</td><td>NPC perception, suspicion and police AI</td></tr>
-      <tr><td><span class="swatch" style="background:var(--m3)"></span>Member 3</td><td>Dialogue, eavesdropping and the LLM</td></tr>
-      <tr><td><span class="swatch" style="background:var(--m4)"></span>Member 4</td><td>City generation and crowd simulation</td></tr>
-      <tr><td><span class="swatch" style="background:var(--m5)"></span>Member 5</td><td>Research logging and the moral record</td></tr>
-      <tr><td><span class="swatch" style="background:var(--m6)"></span>Member 6</td><td>Game flow, UI and the reflection screen</td></tr>
+      <tr><th style="width:42%">Role</th><th>Area</th></tr>
+      <tr><td><span class="swatch" style="background:var(--m1)"></span>Member 1 · Varun Ventrapragada</td><td>Pickpocket interaction and pseudo-haptics (team lead)</td></tr>
+      <tr><td><span class="swatch" style="background:var(--m2)"></span>Member 2 · CJ Pranav</td><td>NPC perception, suspicion and police AI</td></tr>
+      <tr><td><span class="swatch" style="background:var(--m3)"></span>Member 3 · Parthiv Cheeti</td><td>Dialogue, eavesdropping and the LLM</td></tr>
+      <tr><td><span class="swatch" style="background:var(--m4)"></span>Member 4 · Gowtham Killi</td><td>City generation and crowd simulation</td></tr>
+      <tr><td><span class="swatch" style="background:var(--m5)"></span>Member 5 · Vineela</td><td>Research logging and the moral record</td></tr>
+      <tr><td><span class="swatch" style="background:var(--m6)"></span>Member 6 · G Sai Siddharth</td><td>Game flow, UI and the reflection screen</td></tr>
     </table>
-    <p class="small muted">Unity 6000.5.8f1 · URP 17.5 · 40 C# scripts, about 10,100 lines · 401-line dialogue bank · repository: github.com/varunventra/PickpoketVR. Replace “Member 2–6” with names before handing this in.</p>
+    <p class="small muted">Unity 6000.5.8f1 · URP 17.5 · 40 C# scripts, about 10,100 lines · 401-line dialogue bank · repository: github.com/varunventra/PickpoketVR.</p>
   </div>
 </section>
 
@@ -92,12 +92,12 @@
     <div style="padding-left:4mm">3.4 One steal, through every system</div>
     <div style="padding-left:4mm">3.5 Conventions the code follows</div>
     <div style="padding-left:4mm">3.6 Numbers worth memorising</div>
-    <div><b>4</b> Member 1: Pickpocket interaction and pseudo-haptics</div>
-    <div><b>5</b> Member 2: Perception, suspicion and police</div>
-    <div><b>6</b> Member 3: Dialogue and eavesdropping</div>
-    <div><b>7</b> Member 4: City and crowd</div>
-    <div><b>8</b> Member 5: Research logging and the moral record</div>
-    <div><b>9</b> Member 6: Game flow, UI and reflection</div>
+    <div><b>4</b> Member 1 · Varun Ventrapragada: Pickpocket interaction and pseudo-haptics</div>
+    <div><b>5</b> Member 2 · CJ Pranav: Perception, suspicion and police</div>
+    <div><b>6</b> Member 3 · Parthiv Cheeti: Dialogue and eavesdropping</div>
+    <div><b>7</b> Member 4 · Gowtham Killi: City and crowd</div>
+    <div><b>8</b> Member 5 · Vineela: Research logging and the moral record</div>
+    <div><b>9</b> Member 6 · G Sai Siddharth: Game flow, UI and reflection</div>
     <div><b>10</b> Presentation plan</div>
     <div><b>11</b> Honest limitations</div>
     <div><b>12</b> Glossary</div>
@@ -122,22 +122,22 @@
 
   <table>
     <tr><th style="width:4%">#</th><th style="width:22%">Part</th><th style="width:27%">Scripts</th><th style="width:8%">Lines</th><th>What makes it hard</th></tr>
-    <tr><td><b>1</b></td><td><span class="swatch" style="background:var(--m1)"></span><b>Pickpocket interaction &amp; pseudo-haptics</b><br><span class="muted small">Varun (lead)</span></td>
+    <tr><td><b>1</b></td><td><span class="swatch" style="background:var(--m1)"></span><b>Pickpocket interaction &amp; pseudo-haptics</b><br><span class="muted small">Varun Ventrapragada (lead)</span></td>
       <td class="small">PickpocketHand, PseudoHaptics, SimpleVRSimulator, PlayerBody, VRMode, TestHooks</td><td>1,716</td>
       <td class="small">A six-state machine driven by live mouse (or tracked-hand) input every frame. The control/display mapping has to feel physical without ever showing a number. Speed bands decide success or failure in milliseconds. It touches every other part: detection, NPC awareness, score, the moral record, the logs and the UI.</td></tr>
-    <tr><td><b>2</b></td><td><span class="swatch" style="background:var(--m2)"></span><b>Perception, suspicion &amp; police</b></td>
+    <tr><td><b>2</b></td><td><span class="swatch" style="background:var(--m2)"></span><b>Perception, suspicion &amp; police</b><br><span class="muted small">CJ Pranav</span></td>
       <td class="small">Pedestrian, CopAI, DetectionManager, Landmarks</td><td>1,349</td>
       <td class="small">78 agents each running a perception model. Suspicion has to separate “strange” from “innocent” so that walking through a crowd is safe while loitering is not. Warnings spread socially and cops have memory and state. Most of the behaviour is emergent, so it can only be tuned by playing.</td></tr>
-    <tr><td><b>3</b></td><td><span class="swatch" style="background:var(--m3)"></span><b>Dialogue &amp; eavesdropping</b></td>
+    <tr><td><b>3</b></td><td><span class="swatch" style="background:var(--m3)"></span><b>Dialogue &amp; eavesdropping</b><br><span class="muted small">Parthiv Cheeti</span></td>
       <td class="small">NPCDialogue, DialogueBank, ConversationBank, LootHints, OllamaClient + DialogueBank.json</td><td>1,280 + 401 lines of writing</td>
       <td class="small">Lines must be true: a hint about cash only plays if the NPC really has cash, and that includes lines a live LLM writes. Defining what counts as “heard” matters for the research data. NPC-to-NPC conversations, live cop gossip and an optional asynchronous LLM call with a fallback all have to fit together. The writing itself has to carry moral weight.</td></tr>
-    <tr><td><b>4</b></td><td><span class="swatch" style="background:var(--m4)"></span><b>City &amp; crowd</b></td>
+    <tr><td><b>4</b></td><td><span class="swatch" style="background:var(--m4)"></span><b>City &amp; crowd</b><br><span class="muted small">Gowtham Killi</span></td>
       <td class="small">StreetBuilder, WaypointManager, NPCSpawner, NPCPersonality, LootItem, NPCWalkAnimation, NPCLod, SceneSetup, BuildStreetMenu</td><td>2,482</td>
       <td class="small">Procedural layout from mismatched third-party packs, a NavMesh bake, and a crowd that gathers in believable places. The 12 personas and the loot economy live here too. Animating models that would not retarget forced a procedural walk.</td></tr>
-    <tr><td><b>5</b></td><td><span class="swatch" style="background:var(--m5)"></span><b>Research logging &amp; moral record</b></td>
+    <tr><td><b>5</b></td><td><span class="swatch" style="background:var(--m5)"></span><b>Research logging &amp; moral record</b><br><span class="muted small">Vineela</span></td>
       <td class="small">EventLogger, SessionSummary, DataExporter, MoralTracker</td><td>862</td>
       <td class="small">Conceptually simpler, but it must be correct: every hook in parts 1–3 reports here, and a wrong definition (what counts as “heard first”, what counts as an attempt) silently corrupts the study. The gaze classification and buffered writing need care.</td></tr>
-    <tr><td><b>6</b></td><td><span class="swatch" style="background:var(--m6)"></span><b>Game flow, UI &amp; reflection</b></td>
+    <tr><td><b>6</b></td><td><span class="swatch" style="background:var(--m6)"></span><b>Game flow, UI &amp; reflection</b><br><span class="muted small">G Sai Siddharth</span></td>
       <td class="small">GameManager, ReflectionUI, GameOverUI, WorldPocketUI, PocketPeekUI, PickpocketTimingUI, DetectionBarUI, ScoreUI, StealNotification, VisualEffects, ItemIconGenerator, UISprites</td><td>2,375</td>
       <td class="small">A lot of code, but each piece is self-contained. The interesting parts are the world-space pocket panel that tracks a moving NPC, the withdraw gauge players steer by, procedural icons (no texture assets), and the reflection screen, the game's moral payoff.</td></tr>
   </table>
@@ -298,7 +298,7 @@
 
 <!-- ───────────────────────── MEMBER 1 ───────────────────────── -->
 <section class="page">
-  <div class="member-head"><div><span class="tag" style="background:var(--m1)">Member 1 · Varun · team lead</span><h2>4 · Pickpocket interaction &amp; pseudo-haptics</h2></div>
+  <div class="member-head"><div><span class="tag" style="background:var(--m1)">Member 1 · Varun Ventrapragada · team lead</span><h2>4 · Pickpocket interaction &amp; pseudo-haptics</h2></div>
   <div class="meta">PickpocketHand (1,047) · PseudoHaptics (176)<br>SimpleVRSimulator (242) · PlayerBody (211)<br>VRMode (16) · TestHooks (24)</div></div>
 
   <p><b>What it is for the player:</b> everything between “I'm behind someone” and “I got away with it”: the prompt, the reach, choosing an item, and the pull-out that decides whether the victim feels it. It is also where the project's central idea lives. The hand is made to feel heavy and resistant using nothing but what the player sees.</p>
@@ -387,7 +387,7 @@
 
 <!-- ───────────────────────── MEMBER 2 ───────────────────────── -->
 <section class="page">
-  <div class="member-head"><div><span class="tag" style="background:var(--m2)">Member 2</span><h2>5 · Perception, suspicion &amp; police</h2></div>
+  <div class="member-head"><div><span class="tag" style="background:var(--m2)">Member 2 · CJ Pranav</span><h2>5 · Perception, suspicion &amp; police</h2></div>
   <div class="meta">Pedestrian (704) · CopAI (496)<br>DetectionManager (94) · Landmarks (55)</div></div>
 
   <p><b>What it is for the player:</b> the reason the city feels watchful. Pedestrians notice strange behaviour, warn each other and call the police. Victims realise they've been robbed. Cops patrol, investigate, chase and remember faces. All of it feeds one global detection meter that ends the game at 100.</p>
@@ -466,7 +466,7 @@
 
 <!-- ───────────────────────── MEMBER 3 ───────────────────────── -->
 <section class="page">
-  <div class="member-head"><div><span class="tag" style="background:var(--m3)">Member 3</span><h2>6 · Dialogue &amp; eavesdropping</h2></div>
+  <div class="member-head"><div><span class="tag" style="background:var(--m3)">Member 3 · Parthiv Cheeti</span><h2>6 · Dialogue &amp; eavesdropping</h2></div>
   <div class="meta">NPCDialogue (496) · DialogueBank (279)<br>ConversationBank (230) · LootHints (133)<br>OllamaClient (142) · DialogueBank.json (401 lines)</div></div>
 
   <p><b>What it is for the player:</b> the city talks. People mutter to themselves and chat in pairs. Listening is how you find out who is worth robbing, and also who can't afford to be robbed. The same speech bubble delivers both, which is the moral design of the game in one mechanic.</p>
@@ -538,7 +538,7 @@
 
 <!-- ───────────────────────── MEMBER 4 ───────────────────────── -->
 <section class="page">
-  <div class="member-head"><div><span class="tag" style="background:var(--m4)">Member 4</span><h2>7 · City &amp; crowd</h2></div>
+  <div class="member-head"><div><span class="tag" style="background:var(--m4)">Member 4 · Gowtham Killi</span><h2>7 · City &amp; crowd</h2></div>
   <div class="meta">StreetBuilder (1,176) · NPCSpawner (297) · NPCPersonality (252)<br>WaypointManager (236) · NPCWalkAnimation (147) · LootItem (98)<br>NPCLod (78) · SceneSetup (177) · BuildStreetMenu (21)</div></div>
 
   <p><b>What it is for the player:</b> the place and the people in it. A walled city block with streets, alleys and landmarks; 75 people with names, jobs and pockets who walk to places that make sense; and a crowd that thins out in exactly the alleys where a thief wants privacy.</p>
@@ -614,7 +614,7 @@ upperLegL.rotation = Quaternion.AngleAxis(sin(cycle) * legSwing * moveFactor, tr
 
 <!-- ───────────────────────── MEMBER 5 ───────────────────────── -->
 <section class="page">
-  <div class="member-head"><div><span class="tag" style="background:var(--m5)">Member 5</span><h2>8 · Research logging &amp; the moral record</h2></div>
+  <div class="member-head"><div><span class="tag" style="background:var(--m5)">Member 5 · Vineela</span><h2>8 · Research logging &amp; the moral record</h2></div>
   <div class="meta">EventLogger (416) · SessionSummary (134)<br>DataExporter (177) · MoralTracker (135)</div></div>
 
   <p><b>What it is for the player:</b> invisible during play, then the memory behind the reflection screen. <b>For the project</b> it is what turns a game into a study: without trustworthy data the research question can't be answered.</p>
@@ -698,7 +698,7 @@ upperLegL.rotation = Quaternion.AngleAxis(sin(cycle) * legSwing * moveFactor, tr
 
 <!-- ───────────────────────── MEMBER 6 ───────────────────────── -->
 <section class="page">
-  <div class="member-head"><div><span class="tag" style="background:var(--m6)">Member 6</span><h2>9 · Game flow, UI &amp; reflection</h2></div>
+  <div class="member-head"><div><span class="tag" style="background:var(--m6)">Member 6 · G Sai Siddharth</span><h2>9 · Game flow, UI &amp; reflection</h2></div>
   <div class="meta">GameManager (92) · ReflectionUI (272) · GameOverUI (170)<br>WorldPocketUI (322) · PocketPeekUI (308) · PickpocketTimingUI (266)<br>ItemIconGenerator (320) · VisualEffects (235) · StealNotification (167)<br>DetectionBarUI (109) · ScoreUI (76) · UISprites (38)</div></div>
 
   <p><b>What it is for the player:</b> everything they read and the shape of a run. Start, play, get caught, see what you did, try again. It includes the two pieces of UI the game depends on most: the pocket panel that lets you choose what to take, and the withdraw gauge you steer by.</p>
@@ -764,13 +764,13 @@ upperLegL.rotation = Quaternion.AngleAxis(sin(cycle) * legSwing * moveFactor, tr
   <p>Suggested running order: the story follows the player through the game, so each person hands over to the next naturally. Budget about 3 minutes each, plus 2 minutes of opening and close.</p>
   <table class="small">
     <tr><th style="width:8%">Order</th><th style="width:22%">Who</th><th style="width:36%">Covers</th><th>Hand-off line</th></tr>
-    <tr><td>0</td><td>Member 1 (lead)</td><td>Opening: the question, the four layers, the team</td><td>“First, the city these people live in.”</td></tr>
-    <tr><td>1</td><td>Member 4</td><td>City generation, crowd, personas, loot</td><td>“Seventy-five people, and they all have something to say.”</td></tr>
-    <tr><td>2</td><td>Member 3</td><td>Dialogue, hints, true gossip, LLM</td><td>“Once you've picked someone, you have to get to them unnoticed.”</td></tr>
-    <tr><td>3</td><td>Member 2</td><td>Perception, suspicion, theft reactions, police</td><td>“Now for the theft itself.”</td></tr>
-    <tr><td>4</td><td>Member 1</td><td>Pickpocket state machine and pseudo-haptics</td><td>“Everything you just saw the player do, we recorded.”</td></tr>
-    <tr><td>5</td><td>Member 5</td><td>Logging, summary, what the data can answer</td><td>“And this is what the player sees at the end.”</td></tr>
-    <tr><td>6</td><td>Member 6</td><td>UI, game flow, reflection screen; close</td><td>—</td></tr>
+    <tr><td>0</td><td>Varun Ventrapragada (Member 1, lead)</td><td>Opening: the question, the four layers, the team</td><td>“First, the city these people live in.”</td></tr>
+    <tr><td>1</td><td>Gowtham Killi (Member 4)</td><td>City generation, crowd, personas, loot</td><td>“Seventy-five people, and they all have something to say.”</td></tr>
+    <tr><td>2</td><td>Parthiv Cheeti (Member 3)</td><td>Dialogue, hints, true gossip, LLM</td><td>“Once you've picked someone, you have to get to them unnoticed.”</td></tr>
+    <tr><td>3</td><td>CJ Pranav (Member 2)</td><td>Perception, suspicion, theft reactions, police</td><td>“Now for the theft itself.”</td></tr>
+    <tr><td>4</td><td>Varun Ventrapragada (Member 1)</td><td>Pickpocket state machine and pseudo-haptics</td><td>“Everything you just saw the player do, we recorded.”</td></tr>
+    <tr><td>5</td><td>Vineela (Member 5)</td><td>Logging, summary, what the data can answer</td><td>“And this is what the player sees at the end.”</td></tr>
+    <tr><td>6</td><td>G Sai Siddharth (Member 6)</td><td>UI, game flow, reflection screen; close</td><td>—</td></tr>
   </table>
 
   <h3>Live demo logistics</h3>

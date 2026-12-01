@@ -11,8 +11,8 @@ import os, re, subprocess, html as H
 import pymupdf
 
 # ---- fill these in -------------------------------------------------------------------------
-COURSE = "[Course name]"
-TEAM = ["[Member 1] (team lead)", "[Member 2]", "[Member 3]", "[Member 4]", "[Member 5]", "[Member 6]"]
+COURSE = ""        # course name; leave empty to leave it off the cover
+TEAM = ["Varun Ventrapragada (team lead)", "CJ Pranav", "Parthiv Cheeti", "Gowtham Killi", "Vineela", "G Sai Siddharth"]
 VIDEO = ""          # YouTube link; leave empty to print "link to be added"
 DATE = "December 2026"
 REPO = "https://github.com/varunventra/PickpoketVR"
