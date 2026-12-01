@@ -10,7 +10,7 @@ using System.Collections.Generic;
 public class NPCSpawner : MonoBehaviour
 {
     [Header("Spawn Counts")]
-    public int pedestrianCount = 50;
+    public int pedestrianCount = 75;
     public int copCount = 3;
 
     [System.Serializable]

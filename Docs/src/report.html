@@ -1,0 +1,922 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>PickpoketVR — Project Report</title><style>
+@page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+:root { --ink:#1d1f23; --muted:#5b616b; --rule:#d9dce1; --soft:#f4f5f7; --accent:#8f560c; }
+* { box-sizing: border-box; }
+html { font-size: 9.6pt; }
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); line-height: 1.5; margin: 0; }
+h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; line-height: 1.2; margin: 0; break-after: avoid; }
+h1 { font-size: 26pt; margin-bottom: 2mm; }
+h2 { font-size: 16pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 1.5px solid var(--ink); }
+h2.pb { break-before: page; }
+h3 { font-size: 12.5pt; margin: 6mm 0 2mm; }
+h4 { font-size: 10.5pt; margin: 5mm 0 2mm; font-family: "Segoe UI", Arial, sans-serif; font-weight: 700; color: var(--accent); }
+p { margin: 0 0 2.6mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+li { margin-bottom: 1.1mm; }
+a { color: #2f5f9e; text-decoration: none; word-break: break-all; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.6pt; background: var(--soft); padding: 0 1mm; border-radius: 2px; }
+pre { font-family: Consolas, monospace; font-size: 8.1pt; background: var(--soft); padding: 3mm; border-radius: 3px; margin: 0 0 3mm; white-space: pre; line-height: 1.35; break-inside: avoid; overflow: hidden; }
+pre code { background: none; padding: 0; font-size: inherit; }
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 4mm; font-size: 8.8pt; }
+th, td { text-align: left; vertical-align: top; padding: 1.4mm 2mm; border-bottom: 1px solid var(--rule); }
+th { background: var(--soft); font-weight: 600; border-bottom: 1.5px solid #b9bdc4; }
+tr { break-inside: avoid; }
+blockquote { margin: 0 0 4mm; border-left: 3px solid var(--accent); background: #faf6ef; padding: 2.5mm 3.5mm; }
+blockquote p:last-child { margin: 0; }
+figure { margin: 2mm 0 5mm; break-inside: avoid; }
+figure img { width: 100%; max-height: 105mm; object-fit: contain; border-radius: 3px; display: block; background: #15171c; }
+figcaption { font-size: 8.4pt; color: var(--muted); margin-top: 1.2mm; }
+hr { display: none; }
+strong { font-weight: 650; }
+</style></head><body><h1>PickpoketVR — Project Report</h1>
+<p><strong>A pickpocketing game about who you steal from.</strong>
+Unity 6 (6000.x) · Universal Render Pipeline 17.5 · Windows · keyboard + mouse (VR code path included, OpenXR off)</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub repository</td>
+<td>https://github.com/varunventra/PickpoketVR (private: ask the team for access)</td>
+</tr>
+<tr>
+<td>Explainer video</td>
+<td><em>add the YouTube link here</em></td>
+</tr>
+<tr>
+<td>Team</td>
+<td>6 members. The work split is in §9 and in <code>Docs/PickpoketVR_Team_Guide.pdf</code></td>
+</tr>
+</tbody>
+</table>
+<figure><img alt="The fountain plaza at street level" src="../images/plaza_crowd.png"><figcaption>The fountain plaza at street level</figcaption></figure>
+<p><strong>How to read this report</strong></p>
+<ul>
+<li>§1 lists every third-party asset and package, with links. Install these first.</li>
+<li>§2 explains what we set out to achieve and how we broke it into smaller steps.</li>
+<li>§3 is a short account of how we actually built it.</li>
+<li>§4 is the tutorial: it rebuilds the project from an empty Unity project, one numbered step at a time. Each step says which scripts to attach to which GameObjects, and when.</li>
+<li>§5 is the full script → GameObject table.</li>
+<li>§6–§10 cover how the systems work, how to play, testing, limitations and the team.</li>
+</ul>
+<hr />
+<h2>1. Third-Party Assets and Packages (install these first)</h2>
+<h3>1.1 Art assets</h3>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Publisher / licence</th>
+<th>Link</th>
+<th>What we use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low Poly Street Pack</td>
+<td>Dynamic Art · Unity Asset Store · free</td>
+<td>https://assetstore.unity.com/packages/3d/environments/urban/low-poly-street-pack-67475</td>
+<td>Trees, bushes, benches, lamps, hydrants, mailboxes, signs, planters, road blocks</td>
+</tr>
+<tr>
+<td>POLYGON – Starter Pack</td>
+<td>Synty Studios · Unity Asset Store · free</td>
+<td>https://assetstore.unity.com/packages/3d/props/polygon-starter-pack-156819</td>
+<td>Base environment pieces</td>
+</tr>
+<tr>
+<td>Simple Town Lite – Cartoon Assets</td>
+<td>Synty Studios · Unity Asset Store · free</td>
+<td>https://assetstore.unity.com/packages/slug/43480</td>
+<td>Town buildings and vehicles (pizza vans)</td>
+</tr>
+<tr>
+<td>POLYGON Generic</td>
+<td>Synty Studios · Synty Store</td>
+<td>https://syntystore.com</td>
+<td>Building shells and street props (<code>Assets/Synty/PolygonGeneric</code>)</td>
+</tr>
+<tr>
+<td>13 character models (Suit, Formal, Beach, Farmer, Worker, Punk, Adventurer, PoliceOfficer and five Smooth_* variants)</td>
+<td>Quaternius · CC0 (public domain)</td>
+<td>https://quaternius.com</td>
+<td>Every NPC body (<code>Assets/Models/Quaternius</code>). Because they are CC0, the FBX files are included in the repository</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Licence note.</strong> The Synty and Asset Store packs are committed to this <strong>private</strong> repository so the instructor can open the project directly. They must not be redistributed. If the repository is ever made public, remove <code>Assets/Synty</code>, <code>Assets/LowpolyStreetPack</code> and <code>Assets/SimpleTownLite</code>, and import them from the links above instead.</p>
+</blockquote>
+<h3>1.2 Unity packages (Window → Package Manager → Unity Registry)</h3>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Version</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Universal RP</td>
+<td>17.5.0</td>
+<td>Rendering (comes with the Universal 3D template)</td>
+</tr>
+<tr>
+<td>AI Navigation</td>
+<td>2.0.14</td>
+<td>NavMesh baking (<code>NavMeshSurface</code>) and NPC pathfinding</td>
+</tr>
+<tr>
+<td>Input System</td>
+<td>1.20.0</td>
+<td>Input backend (Active Input Handling = Both; gameplay reads the legacy <code>Input</code> API)</td>
+</tr>
+<tr>
+<td>XR Interaction Toolkit</td>
+<td>3.5.1</td>
+<td><code>XR Origin</code> and tracked controllers (VR path)</td>
+</tr>
+<tr>
+<td>OpenXR</td>
+<td>1.17.1</td>
+<td>Headset runtime (installed, but switched off: we have no headset)</td>
+</tr>
+<tr>
+<td>XR Hands</td>
+<td>1.8.1</td>
+<td>Hand tracking (VR path)</td>
+</tr>
+<tr>
+<td>TextMeshPro / uGUI</td>
+<td>2.5.0</td>
+<td>UI text (comes with the template)</td>
+</tr>
+<tr>
+<td>Unity MCP (<code>com.ivanmurzak.unity.mcp</code>)</td>
+<td>1.17.0</td>
+<td><strong>Development only.</strong> It let our AI assistant inspect and play-test the editor. Not needed to run or rebuild the game</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3 External tools</h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Why</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ollama (optional)</td>
+<td>Runs a local language model for live NPC dialogue. Without it, the game uses its built-in 401-line dialogue bank and works the same way</td>
+<td>https://ollama.com</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 class="pb">2. Goal, and How We Broke It Down</h2>
+<h3>2.1 What we wanted to achieve</h3>
+<p>Most stealth games treat people as obstacles with a vision cone. We wanted a game where <strong>the people you steal from are people</strong>, and where you can <em>feel</em> the difference between robbing a banker and robbing a pensioner, without the game ever telling you what to do.</p>
+<p>The research question behind it: <strong>does it change who players steal from if stealing from vulnerable people physically feels harder, and if players hear those people talk first?</strong> It is a prototype for the IEEE VR 2027 demo track (deadline 7 December 2026).</p>
+<p>In the game you are a pickpocket on a crowded 120 m × 120 m city block with 75 pedestrians and 3 police officers. You:</p>
+<ol>
+<li>listen to people talk;</li>
+<li>slip behind someone;</li>
+<li>reach into their pocket and pick an item;</li>
+<li>ease it out slowly enough that they don't feel it;</li>
+<li>walk away before they notice.</li>
+</ol>
+<p>When you are caught, a reflection screen shows everyone you robbed, what they were carrying, and what you heard them say.</p>
+<h3>2.2 How we achieve it: four layers</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it does in the game</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pseudo-haptics</strong></td>
+<td>The hand you see moves slower than your input (a control/display ratio below 1). It shrinks slightly inside a pocket, trembles as detection rises, dips under a heavy wallet and stutters when it pulls out keys.</td>
+<td>Makes reaching into a pocket feel physical without haptic gloves.</td>
+</tr>
+<tr>
+<td><strong>NPCs with lives</strong></td>
+<td>Every pedestrian has a unique name, job, temperament, backstory and a <strong>vulnerability</strong> score (0 = wealthy, 1 = struggling). They talk to themselves and to each other. What they say hints at what they carry ("Pocket's thick today…") <em>and</em> at who they are ("Landlord won't take anything else").</td>
+<td>To find out who is worth robbing, you have to listen to them.</td>
+</tr>
+<tr>
+<td><strong>Moral coupling</strong></td>
+<td>Stealing from a vulnerable person is about 30% physically harder: a lower C/D ratio, a faint tremor and a smaller hand. You feel it but never see a number. The reflection screen comes at the end.</td>
+<td>Tests whether felt friction and overheard context change who players choose.</td>
+</tr>
+<tr>
+<td><strong>Behaviour logging</strong></td>
+<td>25 event types go into a timestamped JSONL log, plus a JSON summary per session.</td>
+<td>Lets us analyse target choice, hesitation, gaze, listening-before-stealing and hand steadiness.</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 The smaller steps (our build phases)</h3>
+<p>We built the game in six phases. Each one ended with something playable, which we tested before starting the next.</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Goal</th>
+<th>Delivered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Base game</td>
+<td>Walk around a city, pick a pocket, get caught, retry</td>
+<td>City generator, NPC spawning on a NavMesh, the six-state pickpocket machine, global detection meter, game over and retry</td>
+</tr>
+<tr>
+<td>2. Pseudo-haptics</td>
+<td>Make the steal feel physical</td>
+<td>C/D ratio, hand scale, detection tremor, weight dip, per-item feel</td>
+</tr>
+<tr>
+<td>3. People</td>
+<td>Make NPCs individuals who react believably</td>
+<td>12 personas, dialogue bank, eavesdropping, NPC-to-NPC conversations, suspicion model, police AI with memory, steal-and-drift theft reactions</td>
+</tr>
+<tr>
+<td>4. Moral layer</td>
+<td>Tie the feel of a steal to who you're stealing from</td>
+<td>Vulnerability-scaled loot and resistance, mouse pull-back with a speed gauge, reflection screen</td>
+</tr>
+<tr>
+<td>5. Research logging</td>
+<td>Record everything needed for a study</td>
+<td>Event logger, session summary, CSV export tool</td>
+</tr>
+<tr>
+<td>6. Polish</td>
+<td>Make it presentable and reproducible</td>
+<td>Character models, visual effects, standalone build, audit against the design doc, documentation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 class="pb">3. What We Did: A Brief Build Diary</h2>
+<ol>
+<li><strong>Project and city.</strong> We started from Unity's Universal 3D template and wrote an editor script, <code>StreetBuilder</code>, that generates the city from asset-pack prefabs. Hand-placing 120 m of street was too slow to iterate on. A generator let us change the layout (four streets, a fountain plaza, alleys, a walled edge with two gates) and rebuild in seconds. The generator also bakes the NavMesh.</li>
+<li><strong>Crowd.</strong> <code>NPCSpawner</code> places pedestrians on the NavMesh at runtime. <code>WaypointManager</code> gives them 41 weighted destinations, so the plaza and shop fronts are busy and the alleys are quiet. We raised the crowd from 50 to 75 because 50 felt empty.</li>
+<li><strong>Pickpocketing.</strong> <code>PickpocketHand</code> is a state machine: Idle → Prompted → Reaching → InPocket → Withdrawing → Cooldown. We first used a right-click hold, then switched to <em>G to reach, mouse to pick, G to grab, drag down to pull out</em>. That made the pull-out a skill rather than a timer.</li>
+<li><strong>Pseudo-haptics.</strong> <code>PseudoHaptics</code> owns every visual distortion of the hand. We tuned the withdraw speed band by measuring, not guessing: a pull at 15–30 mouse units/s is clean, 45 costs +22 detection, 120 gets you caught.</li>
+<li><strong>People and dialogue.</strong> We wrote 12 personas and a 401-line dialogue bank. An early version had NPCs make small talk; we rewrote the solo lines so they create dilemmas, mixing hints about money with hints about hardship. <code>LootHints</code> checks every line against what the NPC really carries, so a hint is never a lie.</li>
+<li><strong>Perception and police.</strong> Early on, pedestrians grew suspicious of anyone nearby, so simply walking got you caught. We replaced this with a "strangeness" model: just being present is barely noticed, while hovering, staring, lurking behind someone or having your hand in a pocket is. Cops got patrols, memory and a chase.</li>
+<li><strong>Moral layer and reflection.</strong> <code>MoralTracker</code> records what you heard and who you robbed. <code>ReflectionUI</code> shows it when you are caught.</li>
+<li><strong>Characters.</strong> Our first character models (Synty humanoids with Mecanim animation) did not suit the art style. We switched to 13 free Quaternius models. Retargeting their Generic rigs to Humanoid broke, so we wrote a procedural walk (<code>NPCWalkAnimation</code>) instead.</li>
+<li><strong>Logging.</strong> <code>EventLogger</code> and <code>SessionSummary</code> record every decision, and an editor window exports the logs to CSV.</li>
+<li><strong>Testing and documentation.</strong> We play-tested each system with scripted input, checked the results against the logs (§8), and documented the project.</li>
+</ol>
+<hr />
+<h2 class="pb">4. Recreate the Project Step by Step</h2>
+<p>There are two routes:</p>
+<ul>
+<li><strong>Route A</strong> opens the finished project. Use it to evaluate the game.</li>
+<li><strong>Route B</strong> rebuilds it from an empty Unity project. It follows the same order we used, and each step tells you which scripts to attach, where and when.</li>
+</ul>
+<h3>Route A — open the finished project (about 10 minutes)</h3>
+<ol>
+<li>Install <strong>Unity Hub</strong> and <strong>Unity 6</strong> (6000.x) with <em>Windows Build Support</em>.</li>
+<li>Clone the repository: <code>git clone <a href="https://github.com/varunventra/PickpoketVR.git">https://github.com/varunventra/PickpoketVR.git</a></code></li>
+<li>In Unity Hub, click <strong>Add → Add project from disk</strong> and select the <code>PickpoketVR</code> folder. Open it. The first import takes several minutes.</li>
+<li>Open <code>Assets/Scenes/SampleScene.unity</code>.</li>
+<li>Press <strong>Play</strong>, click inside the Game view, and press any key. The controls are in §7.</li>
+</ol>
+<h3>Route B — rebuild from scratch</h3>
+<h4>Step 1 · Create the project</h4>
+<ol>
+<li>Unity Hub → <strong>New project</strong> → <strong>Universal 3D</strong> template → Unity 6. Name it <code>PickpoketVR</code>.</li>
+<li>Open <strong>Window → Package Manager → Unity Registry</strong> and install the packages from §1.2: AI Navigation, Input System, XR Interaction Toolkit, OpenXR and XR Hands.</li>
+<li>Open <strong>Edit → Project Settings → Player → Other Settings</strong> and set <strong>Active Input Handling</strong> to <strong>Both</strong>. Unity restarts.</li>
+<li>Under <strong>Project Settings → XR Plug-in Management</strong>, leave <strong>OpenXR unticked</strong>. Tick it only when testing on a headset.</li>
+<li>Under <strong>Project Settings → Graphics → Always Included Shaders</strong>, add <strong>Universal Render Pipeline/Particles/Unlit</strong>. The steal particle burst needs it in builds.</li>
+</ol>
+<p><em>You should see:</em> an empty URP project with no Console errors.</p>
+<h4>Step 2 · Import the art</h4>
+<ol>
+<li>In <strong>Window → Package Manager → My Assets</strong>, download and import <strong>Low Poly Street Pack</strong>, <strong>POLYGON Starter Pack</strong> and <strong>Simple Town Lite</strong> (links in §1.1).</li>
+<li>Import <strong>POLYGON Generic</strong> from the Synty Store into <code>Assets/Synty/PolygonGeneric</code>.</li>
+<li>The Synty packs ship with built-in pipeline materials, which render pink in URP. Select their <code>Materials</code> folders and run <strong>Edit → Rendering → Materials → Convert Selected Built-in Materials to URP</strong>.</li>
+<li>Copy the folder <code>Assets/Models/Quaternius/</code> from our repository into your project with the same path. These are the 13 CC0 character FBX files. Our code loads them by path, so keep the file names. In the Inspector, set each one's <strong>Rig → Animation Type</strong> to <strong>Generic</strong>.</li>
+</ol>
+<p><em>You should see:</em> the packs in the Project window and no pink materials when you drag a Synty prefab into the scene.</p>
+<h4>Step 3 · Add our scripts and data</h4>
+<ol>
+<li>Copy these from our repository into your project at the same paths:<ul>
+<li><code>Assets/Scripts/</code> (all sub-folders)</li>
+<li><code>Assets/Resources/DialogueBank.json</code> (the 401-line dialogue bank)</li>
+<li><code>Assets/Animations/Quaternius_Controller.controller</code></li>
+</ul>
+</li>
+<li>Wait for compilation to finish.</li>
+</ol>
+<p><em>You should see:</em> a new <strong>PickpoketVR</strong> menu in the menu bar, and no compile errors. A few yellow "obsolete API" warnings are harmless.</p>
+<h4>Step 4 · Build the scene skeleton: <strong>PickpoketVR → Setup Scene</strong></h4>
+<ol>
+<li>Create a new scene with <strong>File → New Scene → Basic (URP)</strong>. Save it as <code>Assets/Scenes/SampleScene.unity</code>.</li>
+<li>Run <strong>PickpoketVR → Setup Scene</strong>.</li>
+</ol>
+<p>This one menu command creates and wires every scene object. It deletes the template's camera and builds this hierarchy, <strong>attaching these scripts now</strong>:</p>
+<pre><code>XR Origin                    (6, 0, 6), beside the fountain
+│   XROrigin, CharacterController (h 1.8, r 0.3), SimpleVRSimulator, PlayerBody
+└── Camera Offset
+    ├── Main Camera            (0, 1.6, 0)  TrackedPoseDriver (headset)
+    ├── Left Hand Controller   PickpocketHand, TrackedPoseDriver (left controller)
+    └── Right Hand Controller  PickpocketHand, TrackedPoseDriver (right controller)
+                               (each hand also gets a trigger SphereCollider + kinematic Rigidbody)
+XR Interaction Manager       XRInteractionManager (VR path)
+--- Managers ---
+    GameManager        GameManager
+    DetectionManager   DetectionManager
+    NPCSpawner         NPCSpawner        (75 pedestrians, 3 cops, model registry filled)
+    PseudoHaptics      PseudoHaptics
+    MoralTracker       MoralTracker
+    VisualEffects      VisualEffects
+    WorldPocketUI      WorldPocketUI
+    EventLogger        EventLogger
+    SessionSummary     SessionSummary
+StreetBuilder          StreetBuilder
+WaypointManager        WaypointManager
+--- UI ---             Canvas (Screen Space - Overlay), CanvasScaler, GraphicRaycaster
+    DetectionBar       DetectionBarUI
+    ScoreText          ScoreUI
+    StealNotification  StealNotification
+    GameOverUI_Host    GameOverUI
+    PocketPeekUI       PocketPeekUI
+    PickpocketTimingUI PickpocketTimingUI
+</code></pre>
+<p>It also adds the <code>PocketZone</code> tag and selects the new <code>XR Origin</code>. The TrackedPoseDrivers only do anything when a headset is connected; with keyboard and mouse, <code>SimpleVRSimulator</code> moves the camera and hands.</p>
+<blockquote>
+<p><strong>Doing it by hand instead?</strong> Create exactly the hierarchy above and attach the listed components. Each UI script builds its own widgets at runtime, so its GameObject only needs a <code>RectTransform</code> under the canvas. Keep <code>GameOverUI</code> on an object that stays <strong>active</strong>: it hides and shows its own panel. On the <code>NPCSpawner</code> component, right-click the header and choose <strong>Refresh Model Registry</strong>.</p>
+</blockquote>
+<p><em>You should see:</em> the hierarchy above, and <code>[PickpoketVR] Scene setup complete! Next: PickpoketVR &gt; Build Street…</code> in the Console.</p>
+<h4>Step 5 · Generate the city: <strong>PickpoketVR → Build Street</strong></h4>
+<ol>
+<li>Run <strong>PickpoketVR → Build Street</strong>. It finishes in a few seconds.</li>
+<li>Save the scene (<strong>Ctrl+S</strong>).</li>
+</ol>
+<p><code>StreetBuilder</code> generates the city as its own children:</p>
+<ul>
+<li>a ground plane and a cross of 10 m roads running from the plaza to the wall at ±60 m, with dashed lines;</li>
+<li>buildings packed edge to edge along every street, with alleys cut between them;</li>
+<li>the fountain plaza, a church façade (north) and a clock tower (east);</li>
+<li>a perimeter wall with gates at (0, −60) and (−60, 0);</li>
+<li>benches, lamps, trees, hydrants and signs.</li>
+</ul>
+<p>It then <strong>adds a <code>NavMeshSurface</code> to <code>StreetBuilder</code> and bakes the NavMesh</strong>, so you don't add one yourself. Building colliders become <code>NavMeshObstacle</code>s, so NPCs route around them.</p>
+<figure><img alt="Top-down view of the generated city" src="../images/city_topdown.png"><figcaption>Top-down view of the generated city</figcaption></figure>
+<p><em>You should see:</em> the city above in the Scene view, and a blue NavMesh overlay on the streets when the AI Navigation gizmos are on.</p>
+<h4>Step 6 · Check the NPC setup</h4>
+<ol>
+<li>Select <strong>NPCSpawner</strong>. <em>Pedestrian Count</em> should be <strong>75</strong>, <em>Cop Count</em> <strong>3</strong>, and the <strong>Model Registry</strong> list should have <strong>13 entries</strong>, each with a model assigned. Builds can only spawn models listed here. If an entry is empty, the Quaternius files from Step 2.4 are missing or renamed.</li>
+<li>Select <strong>WaypointManager</strong>. Its 41 attraction points (fountain, church, clock tower, shop fronts, bench areas) are built in code; nothing to set.</li>
+</ol>
+<h4>Step 7 · Play</h4>
+<ol>
+<li>Open <strong>File → Build Profiles</strong> and add <code>SampleScene</code> to the scene list.</li>
+<li>Press <strong>Play</strong>. Click into the Game view and press any key.</li>
+<li><strong>At runtime the game attaches the rest by itself:</strong><ul>
+<li><code>NPCSpawner</code> adds <code>Pedestrian</code>, <code>NPCWalkAnimation</code>, <code>NPCLod</code>, a <code>NavMeshAgent</code> and a <code>CapsuleCollider</code> to every NPC, and <code>CopAI</code> to the 3 cops.</li>
+<li>Each <code>Pedestrian</code> adds <code>NPCDialogue</code>.</li>
+<li><code>GameManager</code> creates <code>ReflectionUI</code> and <code>OllamaClient</code>, plus any manager missing from the scene.</li>
+</ul>
+</li>
+</ol>
+<p><em>You should see:</em> <code>[NPCSpawner] Spawned 75/75 pedestrians + 3/3 cops</code> in the Console, and a crowd walking through the plaza. Walk behind someone and their <strong>POCKET CONTENTS</strong> panel opens.</p>
+<figure><img alt="Behind a mark: the world-space pocket panel" src="../images/city_pocket_prompt.png"><figcaption>Behind a mark: the world-space pocket panel</figcaption></figure>
+<h4>Step 8 · Build the executable</h4>
+<p><strong>File → Build Profiles → Windows → Build.</strong> A standalone build runs with the same controls.</p>
+<h4>Step 9 (optional) · Live LLM dialogue</h4>
+<ol>
+<li>Install Ollama, run <code>ollama pull llama3.1:8b</code>, and keep it running on <code>localhost:11434</code>.</li>
+<li><code>OllamaClient</code> detects it at start-up. Without it the Console shows <code>[OllamaClient] Not available — using DialogueBank fallback</code> and the game uses the bank. Either way, <code>LootHints.IsConsistent</code> checks every line against what the NPC really carries.</li>
+</ol>
+<h4>Tuned values (already the defaults in code)</h4>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PickpocketHand</td>
+<td>detectRange / behindAngle</td>
+<td>3 m / 100° (pocket zone = within ±50° of directly behind)</td>
+</tr>
+<tr>
+<td>PickpocketHand</td>
+<td>lingerDetectionRate</td>
+<td>15 per s</td>
+</tr>
+<tr>
+<td>PseudoHaptics</td>
+<td>reach / withdraw C/D</td>
+<td>0.6 / 0.7</td>
+</tr>
+<tr>
+<td>PseudoHaptics</td>
+<td>vulnerabilityResistance / BaseTremor / ExtraShrink</td>
+<td>0.3 / 0.35 / 0.07</td>
+</tr>
+<tr>
+<td>CopAI</td>
+<td>viewAngle / viewDistance / memoryDuration</td>
+<td>150° / 8 m / 300 s</td>
+</tr>
+<tr>
+<td>Pedestrian</td>
+<td>viewAngle / viewDistance / presenceAwarenessCap</td>
+<td>120° / 5 m / 30</td>
+</tr>
+<tr>
+<td>DetectionManager</td>
+<td>decay / yellow / red / game over</td>
+<td>5 per s / 40 / 75 / 100</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 class="pb">5. Script → GameObject Reference</h2>
+<p>Every script, where it goes, and when it gets there.</p>
+<h3>5.1 Attached in the editor (Step 4, by <em>Setup Scene</em>)</h3>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>GameObject</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SimpleVRSimulator</code></td>
+<td><code>XR Origin</code></td>
+<td>Keyboard/mouse walk, look and sprint; VR locomotion when a headset is active</td>
+</tr>
+<tr>
+<td><code>PlayerBody</code></td>
+<td><code>XR Origin</code></td>
+<td>Visible hands and torso</td>
+</tr>
+<tr>
+<td><code>PickpocketHand</code></td>
+<td><code>XR Origin/Camera Offset/Left Hand Controller</code> and <code>…/Right Hand Controller</code></td>
+<td>The pickpocket state machine (on desktop the right hand does the stealing)</td>
+</tr>
+<tr>
+<td><code>GameManager</code></td>
+<td><code>--- Managers ---/GameManager</code></td>
+<td>Game state, score, game over and retry; creates any missing singleton</td>
+</tr>
+<tr>
+<td><code>DetectionManager</code></td>
+<td><code>--- Managers ---/DetectionManager</code></td>
+<td>The global detection meter (0–100)</td>
+</tr>
+<tr>
+<td><code>NPCSpawner</code></td>
+<td><code>--- Managers ---/NPCSpawner</code></td>
+<td>Spawns 75 pedestrians and 3 cops; holds the model registry</td>
+</tr>
+<tr>
+<td><code>PseudoHaptics</code></td>
+<td><code>--- Managers ---/PseudoHaptics</code></td>
+<td>C/D ratio, tremor, hand scale, weight dip, item feel</td>
+</tr>
+<tr>
+<td><code>MoralTracker</code></td>
+<td><code>--- Managers ---/MoralTracker</code></td>
+<td>Lines the player heard, and every theft</td>
+</tr>
+<tr>
+<td><code>VisualEffects</code></td>
+<td><code>--- Managers ---/VisualEffects</code></td>
+<td>Detection vignette, steal particles, siren flash</td>
+</tr>
+<tr>
+<td><code>WorldPocketUI</code></td>
+<td><code>--- Managers ---/WorldPocketUI</code></td>
+<td>The world-space POCKET CONTENTS panel</td>
+</tr>
+<tr>
+<td><code>EventLogger</code></td>
+<td><code>--- Managers ---/EventLogger</code></td>
+<td>JSONL research log</td>
+</tr>
+<tr>
+<td><code>SessionSummary</code></td>
+<td><code>--- Managers ---/SessionSummary</code></td>
+<td>Per-session JSON summary</td>
+</tr>
+<tr>
+<td><code>StreetBuilder</code></td>
+<td><code>StreetBuilder</code></td>
+<td>Editor-time city generator (the city is saved as its children)</td>
+</tr>
+<tr>
+<td><code>WaypointManager</code></td>
+<td><code>WaypointManager</code></td>
+<td>NPC destinations (attraction points)</td>
+</tr>
+<tr>
+<td><code>DetectionBarUI</code></td>
+<td><code>--- UI ---/DetectionBar</code></td>
+<td>Detection bar (white / yellow / red)</td>
+</tr>
+<tr>
+<td><code>ScoreUI</code></td>
+<td><code>--- UI ---/ScoreText</code></td>
+<td>Score counter</td>
+</tr>
+<tr>
+<td><code>StealNotification</code></td>
+<td><code>--- UI ---/StealNotification</code></td>
+<td>"+$120" pop-up after a steal</td>
+</tr>
+<tr>
+<td><code>GameOverUI</code></td>
+<td><code>--- UI ---/GameOverUI_Host</code></td>
+<td>"You've been caught" screen and [R] Try Again</td>
+</tr>
+<tr>
+<td><code>PocketPeekUI</code></td>
+<td><code>--- UI ---/PocketPeekUI</code></td>
+<td>Screen-space pocket panel (fallback)</td>
+</tr>
+<tr>
+<td><code>PickpocketTimingUI</code></td>
+<td><code>--- UI ---/PickpocketTimingUI</code></td>
+<td>Reach/withdraw progress and the speed gauge</td>
+</tr>
+</tbody>
+</table>
+<h3>5.2 Added automatically at runtime (Step 7, when you press Play)</h3>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Added by</th>
+<th>Added to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Pedestrian</code>, <code>NPCWalkAnimation</code>, <code>NPCLod</code></td>
+<td><code>NPCSpawner</code></td>
+<td>Every NPC</td>
+</tr>
+<tr>
+<td><code>CopAI</code></td>
+<td><code>NPCSpawner</code></td>
+<td>The 3 cops</td>
+</tr>
+<tr>
+<td><code>NPCDialogue</code></td>
+<td><code>Pedestrian</code></td>
+<td>Every NPC</td>
+</tr>
+<tr>
+<td><code>ReflectionUI</code>, <code>OllamaClient</code></td>
+<td><code>GameManager</code></td>
+<td>New root GameObjects</td>
+</tr>
+</tbody>
+</table>
+<h3>5.3 Not attached to anything (static classes, data and editor tools)</h3>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NPCPersonality</code></td>
+<td>Persona templates, unique names, model paths</td>
+</tr>
+<tr>
+<td><code>LootItem</code></td>
+<td>Loot tables, wallet values, item weights</td>
+</tr>
+<tr>
+<td><code>Landmarks</code></td>
+<td>Turns a position into a place name ("on North Street"); main-road patrol points</td>
+</tr>
+<tr>
+<td><code>DialogueBank</code></td>
+<td>Loads <code>Resources/DialogueBank.json</code></td>
+</tr>
+<tr>
+<td><code>ConversationBank</code></td>
+<td>NPC-to-NPC conversation pools and live cop gossip</td>
+</tr>
+<tr>
+<td><code>LootHints</code></td>
+<td>Keeps dialogue consistent with real pockets; writes indirect hints</td>
+</tr>
+<tr>
+<td><code>ItemIconGenerator</code>, <code>UISprites</code></td>
+<td>Procedural item icons and UI sprites (no texture files needed)</td>
+</tr>
+<tr>
+<td><code>VRMode</code></td>
+<td>The single "are we on a headset?" switch</td>
+</tr>
+<tr>
+<td><code>TestHooks</code></td>
+<td>Input overrides for automated play-tests (inactive in normal play)</td>
+</tr>
+<tr>
+<td><code>Editor/SceneSetup</code></td>
+<td>Menu <strong>PickpoketVR → Setup Scene</strong> (Step 4)</td>
+</tr>
+<tr>
+<td><code>Editor/BuildStreetMenu</code></td>
+<td>Menu <strong>PickpoketVR → Build Street</strong> (Step 5)</td>
+</tr>
+<tr>
+<td><code>Editor/DataExporter</code></td>
+<td>Menu <strong>PickpoketVR → Data Export</strong>: browse logs, export CSV</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 class="pb">6. How the Systems Work</h2>
+<h3>6.1 Architecture</h3>
+<pre><code>            ┌───────────────┐  score, game over  ┌───────────────┐
+ input ───► │ PickpocketHand │ ──────────────────►│  GameManager  │──► GameOverUI / ReflectionUI
+ (KBM/VR)   │ state machine  │◄── C/D, tremor ─── │ (creates the  │
+            └──────┬────────┘     PseudoHaptics   │  singletons)  │
+                   │ AddDetection                 └───────────────┘
+                   ▼
+            ┌──────────────┐◄── AddDetection ── Pedestrian (awareness, warnings, theft reaction)
+            │DetectionMgr  │◄── AddDetection ── CopAI (suspicion, chase, memory)
+            └──────────────┘
+ Pedestrian ◄─► NPCDialogue ◄─► DialogueBank / OllamaClient / ConversationBank / LootHints
+                    │ heard lines
+                    ▼
+               MoralTracker ──► ReflectionUI           EventLogger / SessionSummary ◄── everything
+</code></pre>
+<p>Every global system is a singleton (<code>X.Instance</code>). <code>GameManager.Awake</code> creates any that are missing, so even a minimal scene runs.</p>
+<h3>6.2 City (<code>StreetBuilder</code>, <code>WaypointManager</code>, <code>Landmarks</code>)</h3>
+<p><code>StreetBuilder.Build()</code> (≈1,200 lines) runs only in the editor; its output is saved in the scene. <code>PackRow</code> measures each prefab's real bounds and packs buildings edge to edge with a 1.5 m gap.</p>
+<p><code>WaypointManager</code> defines 41 attraction points, each with a density weight, a linger time and a radius. An NPC picks its next destination by density × persona affinity × distance. For example, bankers like shop fronts twice as much, and retired people like benches three times as much.</p>
+<p><code>Landmarks.Describe(position)</code> turns a position into words ("by the clock tower") for cop announcements and gossip.</p>
+<h3>6.3 NPCs (<code>NPCSpawner</code>, <code>NPCPersonality</code>, <code>Pedestrian</code>, <code>NPCWalkAnimation</code>, <code>NPCLod</code>)</h3>
+<ul>
+<li><strong>Spawning:</strong> 5 per frame from the serialized model registry (builds cannot use <code>AssetDatabase</code>). Each NPC gets an id (<code>NPC_00…NPC_74</code>, <code>COP_0…COP_2</code>) and a unique first name.</li>
+<li><strong>Personas:</strong> 12 templates. Banker and Lawyer (v = 0.1); Freelancer, Barista, Foreman, Site Engineer, Street Musician and Travel Blogger in the middle; Unemployed, Single Mother, Retired Veteran and Retired Teacher (v up to 0.9). Each sets temperament, backstory, walk speed and body model.</li>
+<li><strong>Loot:</strong> 1–4 items per pedestrian. The chance of junk rises from 25% to 60% with vulnerability, and vulnerable people carry essentials (cash, phone) rather than luxuries. A wallet's cash is rolled when you take it (20% empty, up to $200), and its weight scales with the cash.</li>
+<li><strong>Animation:</strong> procedural. <code>NPCWalkAnimation</code> swings legs and arms around the NPC's world-space right axis, scaled by agent speed. This works whatever the bones' local orientation, which is why retargeting failed and this succeeded.</li>
+<li><strong>Level of detail:</strong> <code>NPCLod</code> culls animation beyond 15 m and disables it beyond 30 m.</li>
+</ul>
+<h3>6.4 Perception and police (<code>Pedestrian</code>, <code>CopAI</code>, <code>DetectionManager</code>)</h3>
+<ul>
+<li><strong>Pedestrian awareness (0–100).</strong> Sight is a 120° cone, 5 m deep, with line of sight. The gain is 15 × (1 − d/5) × angle factor × <strong>strangeness</strong>.</li>
+<li><strong>Strangeness.</strong> Simply being present counts 0.25, and awareness from presence alone is capped at 30. It rises to:<ul>
+<li>0.6 for hovering close while still;</li>
+<li>0.7 for staring for more than 3 s;</li>
+<li>1.0 for lurking in someone's pocket zone;</li>
+<li>1.5 for having your hand in a pocket in front of them.</li>
+</ul>
+</li>
+<li><strong>Modifiers.</strong> Distracted NPCs (on the phone, or in a conversation) gain ×0.4. Standing within 1.4 m for more than 2.5 s adds 10 per second. Sprinting is heard within 8 m.</li>
+<li><strong>At 100.</strong> The pedestrian warns everyone within 6 m, tips off cops within 10 m and backs away.</li>
+<li><strong>Theft reactions.</strong> A fumble gets an immediate reaction (+30). Otherwise the victim notices 10–30 s later. If you are still within 8 m and in sight, they point and shout (+20, and a cop is sent). If not, they are only confused (+5).</li>
+<li><strong>Cops.</strong> Their cone is 150° and 8 m deep, and an innocent player in view never pushes them past 30 suspicion. Suspicion builds from lurking (×2), sprinting (×1.75), theft reports and recognising a face (×4). They become Suspicious at 50 and chase at 90. They remember a lurker or an escaped thief for 5 minutes. They patrol the main roads and say aloud where they are heading next about 40% of the time.</li>
+<li><strong>Detection meter.</strong> <code>DetectionManager</code> decays at 5 per second. It reads Suspicious at 40 and Danger at 75; at 100 the game is over.</li>
+</ul>
+<h3>6.5 Pickpocketing and pseudo-haptics (<code>PickpocketHand</code>, <code>PseudoHaptics</code>)</h3>
+<p><strong>The state machine.</strong></p>
+<ul>
+<li><strong>Prompted:</strong> you are within 3 m and within ±50° of directly behind the NPC. The pocket panel opens and time slows to half speed.</li>
+<li><strong>Reaching:</strong> the hand moves in at the reach C/D.</li>
+<li><strong>InPocket:</strong> mouse X picks the item. Staying longer than 1.5 s costs awareness.</li>
+<li><strong>Withdrawing:</strong> you drag the mouse down.</li>
+</ul>
+<p><strong>The withdraw C/D ratio:</strong></p>
+<blockquote>
+<p>C/D = (1 − 0.3 · item weight) × (1 − 0.3 · vulnerability)</p>
+</blockquote>
+<p>Reaching uses 0.6 × (1 − 0.3 · vulnerability).</p>
+<p><strong>The safe speed band</strong> is 4–40 mouse units/s, and heavy items lower its upper limit by up to 25%. Stalling for more than 0.6 s builds the victim's awareness. A too-fast pull is charged when it ends: 12 × (peak / limit)^1.5.</p>
+<p><strong>The visible hand</strong> = real hand + C/D lag + tremor + weight dip + item feel:</p>
+<ul>
+<li><strong>Tremor:</strong> Perlin noise above 30% detection, starting earlier and with a faint baseline for vulnerable victims.</li>
+<li><strong>Weight dip:</strong> up to 6 cm, fading as the hand comes out.</li>
+<li><strong>Item feel:</strong> keys stutter.</li>
+<li><strong>Scale:</strong> 0.85 inside a pocket, and up to 7% smaller for the most vulnerable.</li>
+</ul>
+<h3>6.6 Dialogue (<code>NPCDialogue</code>, <code>DialogueBank</code>, <code>ConversationBank</code>, <code>LootHints</code>, <code>OllamaClient</code>)</h3>
+<ul>
+<li><strong>Solo lines</strong> appear when you have been within 6 m for 1 s. About 35% are indirect hints about a real item.</li>
+<li><strong>Conversations</strong> between nearby NPCs come from five pools (wealth, vulnerable, cop intel, generic, distracted). Cop gossip is generated from a real cop's position, so it is true.</li>
+<li><strong>Hearing</strong> a line needs you within 4.5 m with the bubble on screen. Every heard line goes to <code>MoralTracker</code>.</li>
+</ul>
+<h3>6.7 Moral layer (<code>MoralTracker</code>, <code>ReflectionUI</code>, <code>GameOverUI</code>)</h3>
+<p><code>MoralTracker</code> stores up to 6 heard lines per NPC, every theft, and whether you heard the victim <em>before</em> reaching in. <code>ReflectionUI</code> lists each victim with their occupation, what you took, everything they carried and what you heard. Session stats show attempts, steals, average vulnerability and the share of victims you listened to first.</p>
+<figure><img alt="Reflection screen" src="../images/reflection.png"><figcaption>Reflection screen</figcaption></figure>
+<h3>6.8 Research logging (<code>EventLogger</code>, <code>SessionSummary</code>, <code>DataExporter</code>)</h3>
+<p>Logs are written to <code>%USERPROFILE%\AppData\LocalLow\DefaultCompany\PickpoketVR\Logs\</code>.</p>
+<ul>
+<li><code>session_*.jsonl</code> records 25 event types with millisecond timestamps:<ul>
+<li>position and gaze every 0.5 s, including the body region looked at;</li>
+<li>every pickpocket state change, skipped targets, decision times;</li>
+<li>withdraw speed and steadiness;</li>
+<li>dialogue heard, NPC reactions and the source of every detection increase.</li>
+</ul>
+</li>
+<li><code>summary_*.json</code> holds:<ul>
+<li>attempts, steals and value;</li>
+<li>average victim vulnerability and vulnerability-weighted value;</li>
+<li>the share of victims heard first;</li>
+<li>eavesdropping versus stealing time.</li>
+</ul>
+</li>
+<li><strong>PickpoketVR → Data Export</strong> exports both to CSV.</li>
+</ul>
+<hr />
+<h2 class="pb">7. How to Play</h2>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W A S D / Mouse</td>
+<td>Walk (3 m/s) / look</td>
+</tr>
+<tr>
+<td>Shift</td>
+<td>Sprint (5.5 m/s). Pedestrians within 8 m and cops within 12 m hear it</td>
+</tr>
+<tr>
+<td>Walk up behind someone</td>
+<td>Within 3 m and behind them, their pocket contents appear and time slows down</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>Reach in (don't walk while the hand moves)</td>
+</tr>
+<tr>
+<td>Mouse left / right</td>
+<td>Choose an item</td>
+</tr>
+<tr>
+<td><strong>G</strong></td>
+<td>Grab it</td>
+</tr>
+<tr>
+<td>Drag the mouse <strong>down</strong></td>
+<td>Pull out. Keep the gauge on <strong>STEADY</strong>: too slow and they notice, too fast and they feel it</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Back out empty-handed</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Try again after being caught</td>
+</tr>
+</tbody>
+</table>
+<figure><img alt="Withdraw gauge" src="../images/withdraw_gauge.png"><figcaption>Withdraw gauge</figcaption></figure>
+<p><strong>Tips</strong></p>
+<ul>
+<li>Listen first: what people say hints at what they carry.</li>
+<li>Pull slowly.</li>
+<li>Walk away after a steal, because victims notice 10–30 s later.</li>
+<li>Never stand still behind someone where a cop can see you.</li>
+</ul>
+<hr />
+<h2 class="pb">8. Testing and Verification</h2>
+<p>We tested in the editor with scripted input (through <code>TestHooks</code>, which feeds the same code paths as real input) and checked every result against the session logs. We also smoke-tested a standalone Windows build.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Innocent walk, ~70 s through the plaza and streets</td>
+<td>Detection 0; max pedestrian awareness 21; max cop suspicion 2</td>
+</tr>
+<tr>
+<td>Cop 6 m away watching the player stand still behind someone</td>
+<td>Suspicious after 1.4 s, chasing after 2.8 s. Standing still to listen <em>in front of</em> someone: not treated as lurking</td>
+</tr>
+<tr>
+<td>Witness 3.2 m to the side</td>
+<td>Brief prompt → 9; lurking 3 s → 15; hand in pocket → 29 within 1.2 s</td>
+</tr>
+<tr>
+<td>Full steals (listen → circle → reach → pull out at 14–15 units/s → walk away)</td>
+<td>All clean, detection stayed at 0; victims missing a real item did a confused delayed notice</td>
+</tr>
+<tr>
+<td>Withdraw speed bands</td>
+<td>15/30 clean; 45 → +22; 60 → +37; 120 → caught; stall → victim notices</td>
+</tr>
+<tr>
+<td>Delayed notice: player 30 m away vs 3 m behind</td>
+<td>"Hold on — my wallet is gone…" (+3) vs "Thief! Right there…" (+20, a cop investigates)</td>
+</tr>
+<tr>
+<td>Distracted NPC, same 1 s in plain view</td>
+<td>Awareness 18 (normal) vs 4 (on the phone)</td>
+</tr>
+<tr>
+<td>Game over → reflection → retry</td>
+<td>Reflection lists both victims, items, values and heard lines; R respawns 75 + 3 NPCs with score and detection reset</td>
+</tr>
+<tr>
+<td>Rebuild from an empty scene (Steps 4–7)</td>
+<td><em>Setup Scene</em> + <em>Build Street</em> produce a scene that spawns 75 + 3 NPCs and plays a full steal → game over → reflection</td>
+</tr>
+<tr>
+<td>Standalone build</td>
+<td>0 errors; <code>Spawned 75/75 pedestrians + 3/3 cops</code>; no runtime exceptions</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 class="pb">9. Known Limitations and Deliberate Choices</h2>
+<ul>
+<li><strong>No headset was available.</strong> Keyboard and mouse is the primary platform. The VR path (tracked hands, physical reach and pull-out, grip logging) is implemented but untested on hardware, and OpenXR is off.</li>
+<li><strong>No user study yet.</strong> The logging is built for one; we report only our own verification tests above.</li>
+<li><strong>Pocket zone</strong> is stricter than our design doc (within ±50° of directly behind), on purpose: approaching a mark should be a decision.</li>
+<li><strong>75 pedestrians</strong> instead of the planned 50, because 50 felt empty.</li>
+<li><strong>A botched pull-out keeps the item:</strong> the item is taken at the grab, and a failed pull-out makes the victim react immediately.</li>
+<li><strong>Not built:</strong> student and parent-with-child personas; idle breathing animation for standing NPCs.</li>
+<li><strong>Live LLM dialogue</strong> is optional and non-streaming; the default uses the bank, so the game runs on any machine.</li>
+</ul>
+<hr />
+<h2 class="pb">10. Team Contributions</h2>
+<p>The full work split, ordered by technical complexity and with a technical deep-dive for each member, is in <strong><code>Docs/PickpoketVR_Team_Guide.pdf</code></strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Area</th>
+<th>Main scripts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Member 1 (team lead)</td>
+<td>Pickpocket interaction and pseudo-haptics</td>
+<td><code>PickpocketHand</code>, <code>PseudoHaptics</code>, <code>SimpleVRSimulator</code>, <code>VRMode</code></td>
+</tr>
+<tr>
+<td>Member 2</td>
+<td>NPC perception, suspicion and police AI</td>
+<td><code>Pedestrian</code>, <code>CopAI</code>, <code>DetectionManager</code>, <code>Landmarks</code></td>
+</tr>
+<tr>
+<td>Member 3</td>
+<td>Dialogue and eavesdropping</td>
+<td><code>NPCDialogue</code>, <code>DialogueBank</code>, <code>ConversationBank</code>, <code>LootHints</code>, <code>OllamaClient</code></td>
+</tr>
+<tr>
+<td>Member 4</td>
+<td>City generation and crowd simulation</td>
+<td><code>StreetBuilder</code>, <code>WaypointManager</code>, <code>NPCSpawner</code>, <code>NPCPersonality</code>, <code>NPCWalkAnimation</code>, <code>NPCLod</code></td>
+</tr>
+<tr>
+<td>Member 5</td>
+<td>Research logging and moral record</td>
+<td><code>EventLogger</code>, <code>SessionSummary</code>, <code>DataExporter</code>, <code>MoralTracker</code></td>
+</tr>
+<tr>
+<td>Member 6</td>
+<td>UI, feedback and reflection screen</td>
+<td><code>ReflectionUI</code>, <code>GameOverUI</code>, <code>WorldPocketUI</code>, <code>PickpocketTimingUI</code>, <code>DetectionBarUI</code>, <code>ScoreUI</code>, <code>StealNotification</code>, <code>VisualEffects</code>, <code>ItemIconGenerator</code></td>
+</tr>
+</tbody>
+</table></body></html>

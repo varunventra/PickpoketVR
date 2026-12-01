@@ -1,201 +1,272 @@
-# PickpoketVR: Video Script
+# PickpoketVR — Explainer Video: Shooting Script
 
-Two cuts from the same footage:
+**What the brief asks for:** a video that lets anyone re-create the project by following it step by step, with a demo of the game at the end.
 
-- **Course video (about 10 min):** what the game is, how to rebuild it step by step, how it works, then the demo. This is the graded one.
-- **IEEE VR demo cut (90 s):** the demo section alone, tightened. Instructions are at the end.
+So the video has two halves:
+1. **Build it** (about 7 min): a screen recording of the Unity Editor, rebuilding the project from an empty Unity project. It follows the same numbered steps as REPORT.md §4, so the report and the video match.
+2. **Play it** (about 4 min): the finished game.
 
-Narration is written to be spoken. Read it aloud once before recording and change anything that doesn't sound like you. Timings are targets, not rules.
+**Target length:** 11–12 minutes. Upload to YouTube (Unlisted is fine) and paste the link into the top of REPORT.md and README.md.
 
----
+**How to use this script.** Every scene has three parts:
+- **SCREEN:** what the viewer sees.
+- **DO:** exactly what you click or press while recording.
+- **SAY:** the narration, word for word. Change any wording that doesn't sound like you.
 
-## Before you record
-
-**Capture setup**
-- Record the **Game view maximised** (Play Mode → *Maximize On Play*) at 1920×1080, or record the standalone build in fullscreen. OBS with *Game Capture* or *Window Capture* works for both.
-- Turn the Unity Game view stats overlay **off**.
-- Mouse sensitivity: slow, deliberate camera moves look far better on video than quick flicks. Move the mouse half as fast as you would when playing.
-- Record narration **separately** after editing the footage. It is much easier than playing and talking at once.
-- Keep the Console clear. If Ollama is not running you'll see one yellow line about the fallback; that's fine, but clear it before editor shots.
-
-**Takes to capture (record each as its own clip)**
-
-| # | Clip | Notes |
-|---|---|---|
-| G1 | Wide walk from spawn into the fountain plaza | 15–20 s, slow pan across the crowd |
-| G2 | Eavesdropping on a vulnerable NPC | Stand in front-left of someone at 2–3 m, wait for the bubble. Retired teachers, veterans and single mothers have the strongest lines. Retake until you get a line that hints at money **and** hardship ("Feels weird carrying paper again. Landlord won't take anything else.") |
-| G3 | Eavesdropping on a wealthy NPC | Banker or lawyer. Look for a loot hint ("Pocket's thick today…") |
-| G4 | Overheard cop gossip | Stand near two chatting NPCs until one mentions where an officer is |
-| G5 | Full clean steal | Circle behind → pocket panel → G → select → G → slow drag down on STEADY → walk away. Take the most valuable item |
-| G6 | The victim noticing later | After G5, stay 15–20 m away facing the victim and wait 10–30 s for "Hold on — my wallet is gone…" |
-| G7 | Too-fast pull | Same as G5 but yank the mouse down. Gauge shows TOO FAST, detection spikes |
-| G8 | Lurking near a cop | Stand still behind someone within a cop's view. Show the cop going Suspicious → chase |
-| G9 | Getting caught → reflection screen | Do this **after** two steals (one vulnerable victim, one wealthy) so the screen has content. Hold on it for 8 s |
-| G10 | Top-down map | Use `Docs/images/city_topdown.png` as a still |
-| E1–E6 | Editor screen recordings | Listed in Part 2 |
+Record the screen first (no talking), then record the narration separately while watching the footage, then put them together. This is far easier than talking while you click.
 
 ---
 
-## Part 1: Cold open (0:00 – 0:40)
+## 0. Before you record (one time)
 
-**[G2, eavesdropping: the elderly woman by the bench, her line appears]**
+**Software**
+- **OBS Studio** (free, obsproject.com). Add a **Display Capture** source, set the output to 1920×1080 at 30 fps, and set the recording format to MP4.
+- For editing: **DaVinci Resolve** (free), **CapCut** or **Clipchamp** (built into Windows). Any of them can cut clips, add a voice track and add text titles.
+- A headset microphone or phone earbuds for narration. Record in a quiet room; laptop microphones pick up fan noise.
 
-> She's carrying cash today. You know that because she just told you. She also told you her landlord won't take anything else.
+**Prepare the material for half 1 (Build it)**
+1. Create a **new, empty folder** for the rebuild, for example `Desktop\PickpoketVR_Rebuild`. You will make a fresh Unity project there on camera.
+2. Download the three Asset Store packs into your Unity account beforehand (Package Manager → My Assets → Download), so importing on camera is quick.
+3. Keep the main `PickpoketVR` project folder open in File Explorer. You'll copy `Assets/Scripts`, `Assets/Resources`, `Assets/Animations/Quaternius_Controller.controller`, `Assets/Models/Quaternius` and `Assets/Synty/PolygonGeneric` from it.
+4. In Unity, use a clean layout: **Window → Layouts → Default**. Make the editor full screen.
 
-**[Cut to G5, the hand slides into a pocket, the gauge sits on STEADY]**
+**Prepare the material for half 2 (Play it)**
+1. Open the main `PickpoketVR` project and `SampleScene`.
+2. In the Game view's top bar, set **Play Focused** / **Maximize On Play** so the game fills the screen. Turn **Stats** off.
+3. Move the mouse **slowly** while recording gameplay, about half your normal speed. Fast flicks look awful on video.
+4. Never press Left Alt or Space during the demo (those are debug keys).
 
-> This is PickpoketVR. You're a pickpocket in a crowded city. You can take whatever you want from whoever you want, and the game will never tell you not to.
-
-**[Cut to G9, the reflection screen, slow push in on the victim entry]**
-
-> But it remembers who you took it from.
-
-**[Title card: PickpoketVR. Subtitle: team names / course / IEEE VR 2027 demo track]**
-
----
-
-## Part 2: The idea (0:40 – 1:30)
-
-**[Over G1, the wide walk through the plaza]**
-
-> Most stealth games treat people as obstacles with a vision cone. We wanted to know what happens when the people you're stealing from are actually people: when they have names, jobs, worries, and things they can't afford to lose.
-
-> So the game is built on four layers.
-
-**[Simple four-box graphic, one box appears per sentence]**
-
-> One: **pseudo-haptics**. No gloves, no force feedback, but the hand you see moves slower than your input, it trembles when you're close to being caught, and a heavy wallet drags it down.
-
-> Two: **seventy-five pedestrians with lives**. Every one has a vulnerability score, from a banker at point one to a retired teacher at point nine, and they talk. What they say tells you what's in their pockets *and* who they are.
-
-> Three: the **moral coupling**. Stealing from someone vulnerable is about thirty percent harder to do physically. You feel it; you never see the number.
-
-> Four: **research logging**. Every decision is recorded, so we can ask whether that feeling changes who people choose to rob.
+**Long waits** (package installs, imports, Build Street, the first compile): keep recording, then cut them in editing or speed them up 8×. Put a small text label on screen, such as "Importing… (sped up)".
 
 ---
 
-## Part 3: Rebuilding it, step by step (1:30 – 6:30)
+# HALF 1 — BUILD IT (Unity Editor screen recording)
 
-Screen-record the editor for this part. Keep each step short: show the click, show the result, move on. The full written steps are in `REPORT.md` §4, so say that on screen once.
+### Scene 1 · Title and the idea · 0:00–0:45
+**SCREEN:** Title card "PickpoketVR", then gameplay footage from half 2 (the plaza crowd), so there's something to look at from the first second.
+**DO:** Nothing to record here; this is assembled in editing from your half-2 clips.
+**SAY:**
+> This is PickpoketVR, a first-person pickpocketing game built in Unity 6 by our team of six.
+>
+> You walk through a crowded city, listen to strangers, slip behind them and pull things out of their pockets slowly enough that they don't feel it. But the people you rob aren't targets, they're people. Some are bankers. Some are deciding between rent and groceries. And stealing from the vulnerable ones is physically harder. You feel it in the hand, but the game never tells you why.
+>
+> In this video we'll rebuild the whole project from an empty Unity project, step by step, and then play it. Every step is also written in our project report, with links to all the assets.
 
-**[E1: Unity Hub → new Universal 3D project → Package Manager]** *(1:30 – 2:10)*
+### Scene 2 · Create the project · 0:45–1:30
+**SCREEN:** Unity Hub.
+**DO:**
+1. Unity Hub → **New project** → pick **Universal 3D** → name it `PickpoketVR` → location: your rebuild folder → **Create project**.
+2. Cut the wait. When the editor opens, go to **Window → Package Manager → Unity Registry**.
+3. Search for and install **AI Navigation**, **Input System**, **XR Interaction Toolkit**, **OpenXR** and **XR Hands**. Click "Yes" on the Input System restart prompt.
 
-> Start with a Unity 6 project on the Universal 3D template. From the Package Manager we add AI Navigation for pathfinding, the Input System, and the XR Interaction Toolkit with OpenXR. OpenXR stays switched off for now because we don't have a headset, so the game is played with keyboard and mouse. In Player settings, set Active Input Handling to Both.
+**SAY:**
+> Step one. In Unity Hub we create a new project with the Universal 3D template, so we get the Universal Render Pipeline.
+>
+> From the Package Manager we add AI Navigation, which we use for NPC pathfinding; the Input System; and the XR Interaction Toolkit with OpenXR and XR Hands, for the VR version. We don't have a headset, so we play with keyboard and mouse, but the VR code path is already in the project.
 
-> Every step we're about to do is written out in the report, with versions, if you want to follow along.
+### Scene 3 · Project settings · 1:30–2:10
+**SCREEN:** Project Settings window.
+**DO:**
+1. **Edit → Project Settings → Player → Other Settings → Active Input Handling → Both.** Accept the restart.
+2. **XR Plug-in Management**: show that **OpenXR is unticked**.
+3. **Graphics → Always Included Shaders**: increase the size by one and pick **Universal Render Pipeline/Particles/Unlit**.
 
-**[E2: My Assets → import the three packs, then the Quaternius folder in the Project window]** *(2:10 – 2:50)*
+**SAY:**
+> Three settings. Active Input Handling goes to "Both", because our gameplay reads Unity's classic input. OpenXR stays off until you have a headset. And we add the URP particle shader to Always Included Shaders, so the steal effect works in a build.
 
-> For art we use three free Asset Store packs, Low Poly Street Pack, Synty's POLYGON Starter and Simple Town Lite, plus Synty's POLYGON Generic for the buildings. The Synty materials are built for the old pipeline, so we run Unity's material converter on them. The characters are thirteen free CC0 models from Quaternius.
+### Scene 4 · Import the art · 2:10–3:10
+**SCREEN:** Package Manager → My Assets, then File Explorer next to Unity.
+**DO:**
+1. **My Assets** → import **Low Poly Street Pack** → **Import**. Do the same for **POLYGON Starter Pack** and **Simple Town Lite**. Cut the import waits.
+2. Drag `Assets/Synty/PolygonGeneric` from the main project's folder into the new project's `Assets/Synty/` folder in File Explorer.
+3. In Unity, select the Synty `Materials` folders → **Edit → Rendering → Materials → Convert Selected Built-in Materials to URP**. Show a pink material turning normal if you can.
+4. Copy `Assets/Models/Quaternius` the same way. Click one FBX and show **Rig → Animation Type: Generic** in the Inspector.
 
-**[E3: drop the Scripts folder in, then the menu PickpoketVR → Setup Scene, then the Hierarchy filling in]** *(2:50 – 3:40)*
+**SAY:**
+> Step two is the art. From the Asset Store we import three free packs: Low Poly Street Pack, Synty's POLYGON Starter Pack and Simple Town Lite. The buildings come from Synty's POLYGON Generic pack. The links are at the start of our report.
+>
+> Synty's materials are made for Unity's old render pipeline, so they show up pink. Unity's material converter fixes that in one click.
+>
+> The characters are thirteen free models from Quaternius. They're public domain, so they're included in our repository. Their rig type is Generic.
 
-> Next we bring in our scripts and the dialogue bank. Once they compile there's a new PickpoketVR menu. *Setup Scene* creates the player rig with both hands, the managers and the UI canvas in one click. We add a few components it doesn't create, like the character controller, the simulator for keyboard and mouse, and the waypoint manager. They're all listed in the report.
+### Scene 5 · Add our scripts · 3:10–3:50
+**SCREEN:** File Explorer, then Unity's Project window.
+**DO:**
+1. Copy `Assets/Scripts`, `Assets/Resources` and `Assets/Animations/Quaternius_Controller.controller` from the main project into the new one.
+2. Switch to Unity and let it compile (cut the wait).
+3. Point the mouse at the new **PickpoketVR** menu in the menu bar and open it, showing *Setup Scene*, *Build Street* and *Data Export*.
+4. Briefly expand the `Scripts` folder to show the sub-folders: GameManagement, LLM, NPC, Player, Research, UI, Editor.
 
-**[E4: select StreetBuilder → add NavMeshSurface → PickpoketVR → Build Street; Scene view zooms out over the generated city]** *(3:40 – 4:40)*
+**SAY:**
+> Step three. We copy in our forty scripts, the dialogue bank (four hundred lines of NPC speech) and the animator controller. They're organised by system: game management, dialogue, NPCs, the player, research logging and UI.
+>
+> Once they compile, there's a new PickpoketVR menu. We'll use two of its commands to build the whole scene.
 
-> The city isn't hand-placed. *Build Street* runs our generator. It lays out four streets meeting at a fountain plaza, packs buildings edge to edge along every street, cuts alleys between them, adds the church, the clock tower and a wall with two gates, scatters benches, lamps and trees, and then bakes the navigation mesh so the pedestrians know where they can walk.
+### Scene 6 · Setup Scene: attach the scripts · 3:50–5:10
+**SCREEN:** Unity Editor, Hierarchy visible.
+**DO:**
+1. **File → New Scene → Basic (URP)** → **Ctrl+S** → save as `Assets/Scenes/SampleScene.unity`.
+2. **PickpoketVR → Setup Scene**.
+3. Expand **XR Origin** in the Hierarchy and click it. Show its Inspector components: Character Controller, SimpleVRSimulator, PlayerBody.
+4. Click **Right Hand Controller**. Show **PickpocketHand** in the Inspector.
+5. Expand **--- Managers ---** and click through GameManager, NPCSpawner (pause on it: show Pedestrian Count 75, Cop Count 3 and the Model Registry with 13 entries), PseudoHaptics and EventLogger.
+6. Expand **--- UI ---** and show its children.
 
-**[G10 still, then the WaypointManager gizmos in the Scene view]**
+**SAY:**
+> Step four is where the scripts get attached. We save a new scene, then run PickpoketVR, Setup Scene. It creates every object the game needs and attaches the right script to each one. Here's what went where.
+>
+> The XR Origin is the player. It gets a Character Controller for collisions, SimpleVRSimulator for keyboard-and-mouse movement, and PlayerBody for the visible hands. Each hand controller gets PickpocketHand, the state machine that does the stealing.
+>
+> Under Managers: GameManager runs the game and the score. DetectionManager is the "how close am I to getting caught" meter. NPCSpawner will spawn seventy-five pedestrians and three police officers; this list is its model registry, the thirteen character models. PseudoHaptics controls how the hand feels. MoralTracker remembers who you robbed and what you heard them say. EventLogger and SessionSummary write the research data.
+>
+> Under UI are the detection bar, the score, the steal pop-up, the game-over screen and the pickpocket speed gauge. Every one of these scripts builds its own interface when the game starts.
+>
+> If you'd rather do it by hand, the report lists every script, the object it goes on, and when.
 
-> Pedestrians don't wander randomly. There are forty-one attraction points, like the fountain, shop fronts and benches, and each persona prefers different ones. That's why the plaza is busy and the alleys are quiet, which matters, because quiet alleys are where you get caught.
+### Scene 7 · Build Street: generate the city · 5:10–6:20
+**SCREEN:** Scene view, zoomed out.
+**DO:**
+1. Click **StreetBuilder** in the Hierarchy.
+2. **PickpoketVR → Build Street.** Cut or speed up the wait.
+3. Orbit the Scene view slowly: from above, then down to street level at the fountain plaza, along a street, then the church and the clock tower.
+4. Click **StreetBuilder** again and show that a **NavMesh Surface** component is now on it. Turn on the AI Navigation gizmo so the blue NavMesh shows on the streets.
+5. Click **WaypointManager**.
+6. **Ctrl+S.**
 
-**[E5: select NPCSpawner, set 75 and 3, show the model registry; place XR Origin at (6, 0, 6)]** *(4:40 – 5:20)*
+**SAY:**
+> Step five: the city. We didn't place it by hand. PickpoketVR, Build Street, runs our generator.
+>
+> It lays four streets out from a fountain plaza and packs buildings edge to edge along every street, measuring each one so there are no gaps or overlaps. It cuts alleys between them, adds the church and the clock tower, walls the block with two gates, and scatters benches, lamps and trees.
+>
+> Then it adds a NavMesh Surface and bakes the navigation mesh: this blue area is where pedestrians can walk.
+>
+> The WaypointManager gives the crowd forty-one places to go, like the fountain, the shop fronts and the benches, and each kind of person prefers different ones. That's why the plaza is busy and the alleys are quiet, which matters, because quiet alleys are where you get caught.
+>
+> Save the scene.
 
-> On the spawner we set seventy-five pedestrians and three police officers, and we put the player beside the fountain.
+### Scene 8 · Press Play: it runs · 6:20–7:00
+**SCREEN:** Game view + Console.
+**DO:**
+1. **File → Build Profiles** → **Add Open Scenes**. Close the window.
+2. Press **Play**, click into the Game view, and press any key.
+3. Show the Console line `[NPCSpawner] Spawned 75/75 pedestrians + 3/3 cops`.
+4. Walk forward into the crowd for a few seconds.
+5. Stop Play.
 
-**[E6: press Play, the crowd spawns, the camera drops into first person]** *(5:20 – 5:40)*
-
-> Press Play and the city fills up.
-
-**[Code close-ups: the six-state enum in PickpocketHand, then the C/D formula in PseudoHaptics]** *(5:40 – 6:30)*
-
-> Two pieces of code do most of the work. The pickpocket hand is a six-state machine: idle, prompted, reaching, in the pocket, withdrawing, and cooldown. And the pseudo-haptics come down to one number, the control-display ratio. When you pull your hand out, your mouse movement is multiplied by that ratio. A heavy item drops it towards point seven, and so does a vulnerable victim. So pulling a fat wallet out of a struggling pensioner's coat takes a longer, steadier pull than lifting a phone off a lawyer, and nothing on screen tells you why.
+**SAY:**
+> Add the scene to the build, and press Play.
+>
+> When the game starts, the spawner adds the rest of the scripts by itself: every pedestrian gets its AI, its walk animation and its dialogue, and the three police officers get the police AI. Seventy-five pedestrians and three cops. That's the whole project rebuilt. To make an executable, it's File, Build Profiles, Build.
+>
+> Now let's play it.
 
 ---
 
-## Part 4: How it plays (6:30 – 9:30)
+# HALF 2 — PLAY IT (gameplay recording in the main project)
 
-This is the demo. Let the game breathe: no narration over the first few seconds of each clip.
+Record each scene below as its own take, and retry until you get a good one. Dialogue is random, so a scene may take a few attempts.
 
-**[G1, walking into the plaza]** *(6:30 – 6:50)*
+### Scene 9 · The crowd · 7:00–7:25
+**DO:** Press Play. Walk slowly from the fountain into the plaza and pan across the crowd.
+**SAY:**
+> You start beside the fountain. Walking through the crowd is safe. People only grow suspicious of things that actually look strange: hovering, staring, standing on top of someone, or loitering behind them.
 
-> You start by the fountain. Walking through the crowd is safe. People only get suspicious of things that actually look strange: hovering, staring, standing on top of someone, or loitering behind them.
+### Scene 10 · Listening · 7:25–8:15
+**DO:**
+1. Find an older pedestrian (retired teacher or veteran, usually slow and by the benches). Stand **2–3 m in front of them and slightly to one side**, facing them, and wait for their speech bubble. Retake until you get a line about money *and* hardship, like "Feels weird carrying paper again. Landlord won't take anything else."
+2. Then find a suited pedestrian (banker or lawyer) and wait for a hint like "Pocket's thick today."
+3. If you can, stand near two NPCs talking and catch one mentioning a police officer.
 
-**[G3, the banker's loot hint]** *(6:50 – 7:10)*
-
-> The first skill is listening. This man is a banker. "Pocket's thick today." That's a hint, and it's always true: every line is checked against what the person really carries.
-
-**[G2, the retired teacher]** *(7:10 – 7:35)*
-
+**SAY:**
+> The first skill is listening. This man is a banker: "Pocket's thick today." That's a real hint. Every line is checked against what the person actually carries, so the game never lies to you.
+>
 > She's carrying cash too. She also says her landlord won't take anything else. The game gives you the same kind of information about both of them. What you do with it is up to you.
+>
+> People gossip about the police as well. When someone says an officer just went up North Street, it's because one did.
 
-**[G4, cop gossip]** *(7:35 – 7:50)*
+### Scene 11 · A clean steal · 8:15–9:15
+**DO:**
+1. Circle around behind a pedestrian and walk close behind them until the **POCKET CONTENTS** panel appears.
+2. Press **G**. Keep still while the hand reaches in.
+3. Move the mouse left/right to the most valuable item. Press **G**.
+4. Drag the mouse **down slowly and steadily**; keep the gauge on **STEADY**.
+5. When the "+$" pop-up appears, walk away calmly.
 
-> People talk about the police as well, and that's true too. When someone says an officer just went up North Street, it's because one did.
+**SAY** (in short beats over the action):
+> Get behind someone and their pocket opens up. Time slows down so you can read it. You see what things are worth, but a wallet's contents stay hidden until you take it.
+>
+> G to reach in. Choose the item. G to grab.
+>
+> Now pull out by dragging the mouse down. This gauge is the whole game. Too slow, and they feel your hand lingering. Too fast, and they feel it move. Keep it on steady.
+>
+> And walk away.
 
-**[G5, the full steal. Narrate in short beats over the action]** *(7:50 – 8:40)*
+### Scene 12 · Why it feels different · 9:15–9:45
+**DO:** Do a second steal, this time from a **vulnerable** person (an older or tired-looking NPC). Pull at the same speed as before so the hand visibly moves more slowly.
+**SAY:**
+> Here's the part you don't see. The hand on screen moves slower than your mouse: that's a control-to-display ratio below one. A heavy item lowers it. So does a vulnerable victim, by about thirty percent. Pulling a wallet out of a struggling pensioner's coat takes a longer, steadier pull than lifting a phone from a lawyer, and nothing on screen tells you why. You just feel it.
 
-> Get behind someone and their pocket opens up. Time slows down so you can read it. Values show, but a wallet's contents stay hidden until you take it.
+### Scene 13 · They notice · 9:45–10:10
+**DO:** After a steal, stop about **15–20 m away**, turn to face the victim, and wait 10–30 seconds until they react ("Hold on — my wallet is gone…").
+**SAY:**
+> Victims don't notice straight away. Ten to thirty seconds later, they do. If you're gone, they're just confused. If you're still standing behind them, they point at you, and the police come running.
 
-> G to reach in. Pick the item.
+### Scene 14 · Getting caught · 10:10–10:40
+**DO:**
+1. Find a cop. Stand **still right behind a pedestrian** where the cop can see you. The cop turns to you and starts chasing.
+2. Let them catch you, or yank a pull-out too fast. Either way the detection bar fills.
 
-> Then pull out by dragging the mouse down. This gauge is the whole game: too slow and they feel your hand lingering, too fast and they feel it move. Keep it on steady.
+**SAY:**
+> The police see further than pedestrians, and they remember. Stand still behind someone in front of a cop and they'll come for you. Escape, and that officer knows your face for five minutes.
 
-**[Walk away from the victim]**
+### Scene 15 · The reflection screen · 10:40–11:10
+**DO:** Do this take **after two steals: one from a vulnerable person and one from a wealthy person**. Get caught and hold on the reflection screen for 8 seconds without moving.
+**SAY** (leave three seconds of silence first):
+> When you're caught, the game shows you everyone you robbed: their name, what they did for a living, what they were carrying, and the things you heard them say before you put your hand in their pocket. It doesn't judge you. It just shows you what you did.
 
-> And walk away. They won't notice straight away.
+### Scene 16 · Data and close · 11:10–11:45
+**DO:**
+1. Open File Explorer at `%USERPROFILE%\AppData\LocalLow\DefaultCompany\PickpoketVR\Logs`.
+2. Open the newest `session_….jsonl` in Notepad and scroll slowly.
+3. Open the matching `summary_….json`.
+4. End on a slow shot of the plaza.
 
-**[G6, the victim patting pockets]** *(8:40 – 8:55)*
+**SAY:**
+> Every session writes a log: where you looked, who you skipped, how long you hesitated, how steady your hand was, and how vulnerable the people you robbed were. That's what turns this game into a study: comparing players who feel the moral cost with players who don't.
+>
+> PickpoketVR. The full step-by-step build, every asset link and the code are in our report and our GitHub repository. Thanks for watching.
 
-> Ten to thirty seconds later, they do. If you're gone, they're just confused. If you're still standing behind them, they point at you and the police come running.
-
-**[G7, the yank, TOO FAST, the bar jumps]** *(8:55 – 9:05)*
-
-> Yank it out and they feel it immediately.
-
-**[G8, the cop goes Suspicious, then the chase]** *(9:05 – 9:20)*
-
-> The police see more than pedestrians do, and they remember. Escape a chase and that officer knows your face for five minutes.
-
-**[G9, the reflection screen. Hold, no narration for 3 seconds, then:]** *(9:20 – 9:40)*
-
-> When you're caught, the game shows you everyone you robbed: their name, what they did, what they were carrying, and the things you heard them say before you put your hand in their pocket. It doesn't judge you. It just shows you what you did.
-
----
-
-## Part 5: The data, and close (9:40 – 10:20)
-
-**[A session `.jsonl` file scrolling in a text editor, then the summary JSON]**
-
-> Every session writes a log: where you looked, who you skipped, how long you hesitated, how steady your hand was, and the average vulnerability of the people you robbed. That's what lets this become a study, comparing players who feel the moral coupling with players who don't.
-
-**[Back to G1, the wide plaza shot, slow fade]**
-
-> PickpoketVR. Built in Unity 6 by our team of six. The code, the build steps and the report are all in the repository.
-
-**[End card: team names, repo link, asset credits: Quaternius (CC0), Synty Studios, Dynamic Art; built with Unity 6]**
-
----
-
-## IEEE VR demo cut (90 s)
-
-Use Part 4's footage with this tighter narration. No editor footage, no build steps.
-
-| Time | Picture | Narration |
-|---|---|---|
-| 0:00–0:08 | G2 | "She's carrying cash. She also told you her landlord won't take anything else." |
-| 0:08–0:18 | Title over G1 | "PickpoketVR: a pickpocket game where the people you rob are people." |
-| 0:18–0:35 | G3 → G2 | "Seventy-five pedestrians, each with a job, a backstory and a vulnerability score. What they say hints at what they carry, and at what losing it would cost them." |
-| 0:35–0:58 | G5 | "The hand you see moves slower than your input: a control-display ratio below one. Heavy items lower it. So do vulnerable victims, by about thirty percent. You feel it; you never see it. Pull too fast and they notice. Too slow, and they notice that too." |
-| 0:58–1:08 | G6 → G8 | "Victims notice later. Pedestrians warn each other. Police remember faces." |
-| 1:08–1:22 | G9 | "At the end, you see who you took from, and what you heard them say first." |
-| 1:22–1:30 | Log file → end card | "Every decision is logged, to test whether a felt moral cost changes who players choose to rob." |
+**End card (add in editing):**
+- the team members' names;
+- the GitHub link;
+- "Assets: Quaternius (CC0), Synty Studios, Dynamic Art. Built with Unity 6."
 
 ---
+
+## Editing checklist
+1. Put the clips in scene order 1 → 16, with the narration on its own audio track underneath.
+2. Cut every wait (imports, compiles, Build Street), or speed it up with an on-screen "sped up" label.
+3. Add a small **step label** in a corner during half 1 ("Step 4 · Setup Scene") so it matches REPORT.md §4.
+4. Zoom in (crop to about 150%) when you point at a small menu or Inspector field.
+5. Keep game sound low or off under the narration.
+6. Export at 1080p MP4. Upload to YouTube as Unlisted. Paste the link into REPORT.md and README.md.
 
 ## Don'ts
+- Don't claim study results. None exist yet: say "built to test", not "shows that".
+- Don't show the debug keys (Left Alt / Space), or the AI Game Dev / MCP windows in the editor.
+- Don't call it a game you play in a headset. Say "VR-ready, played here with keyboard and mouse" if it comes up.
 
-- Don't claim user-study results. None exist yet. Say "built to test", not "shows that".
-- Don't show the debug keys (Left Alt / Space) or the Unity MCP package on screen; they aren't part of the game.
-- Don't record with a VR headset overlay or call it "a VR game you play in a headset". The current build is played with keyboard and mouse. Say "VR-ready, played here with keyboard and mouse" if it comes up.
+---
+
+## Optional: 90-second cut for the IEEE VR demo submission
+Use half-2 footage only.
+
+| Time | Footage | Say |
+|---|---|---|
+| 0:00–0:08 | Scene 10, the older woman's line | "She's carrying cash. She also told you her landlord won't take anything else." |
+| 0:08–0:18 | Title over the crowd | "PickpoketVR: a pickpocket game where the people you rob are people." |
+| 0:18–0:35 | Scene 10, banker, then the woman | "Seventy-five pedestrians, each with a job, a backstory and a vulnerability score. What they say hints at what they carry, and at what losing it would cost them." |
+| 0:35–0:58 | Scenes 11–12 | "The hand you see moves slower than your input. Heavy items slow it more. So do vulnerable victims, by about thirty percent. You feel it; you never see it. Pull too fast and they notice. Too slow, and they notice that too." |
+| 0:58–1:08 | Scenes 13–14 | "Victims notice later. Pedestrians warn each other. Police remember faces." |
+| 1:08–1:22 | Scene 15 | "At the end, you see who you took from, and what you heard them say first." |
+| 1:22–1:30 | Scene 16 log, then the end card | "Every decision is logged, to test whether a felt moral cost changes who players choose to rob." |

@@ -27,6 +27,7 @@ public class SceneSetup
         var cam = camGo.AddComponent<Camera>();
         cam.nearClipPlane = 0.1f;
         camGo.AddComponent<AudioListener>();
+        AddTrackedPose(camGo, "<XRHMD>/centerEyePosition", "<XRHMD>/centerEyeRotation", "<XRHMD>/trackingState");
 
         xrOrigin.CameraFloorOffsetObject = cameraOffset;
         xrOrigin.Camera = cam;
@@ -41,6 +42,7 @@ public class SceneSetup
         leftCol.radius = 0.15f;
         leftHand.AddComponent<Rigidbody>().isKinematic = true;
         leftHand.AddComponent<PickpocketHand>();
+        AddTrackedPose(leftHand, "<XRController>{LeftHand}/devicePosition", "<XRController>{LeftHand}/deviceRotation", "<XRController>{LeftHand}/trackingState");
 
         // Right Hand
         var rightHand = new GameObject("Right Hand Controller");
@@ -51,6 +53,21 @@ public class SceneSetup
         rightCol.radius = 0.15f;
         rightHand.AddComponent<Rigidbody>().isKinematic = true;
         rightHand.AddComponent<PickpocketHand>();
+        AddTrackedPose(rightHand, "<XRController>{RightHand}/devicePosition", "<XRController>{RightHand}/deviceRotation", "<XRController>{RightHand}/trackingState");
+
+        // XR Interaction Toolkit expects one interaction manager in the scene (VR path)
+        var xrimGo = new GameObject("XR Interaction Manager");
+        Undo.RegisterCreatedObjectUndo(xrimGo, "Create XR Interaction Manager");
+        xrimGo.AddComponent<UnityEngine.XR.Interaction.Toolkit.XRInteractionManager>();
+
+        // Player body: collision, keyboard/mouse movement, visible hands. Spawn beside the fountain.
+        var controller = xrOriginGo.AddComponent<CharacterController>();
+        controller.height = 1.8f;
+        controller.radius = 0.3f;
+        controller.center = new Vector3(0f, 0.9f, 0f);
+        xrOriginGo.AddComponent<SimpleVRSimulator>();
+        xrOriginGo.AddComponent<PlayerBody>();
+        xrOriginGo.transform.position = new Vector3(6f, 0f, 6f);
 
         // ===== 3. GAME MANAGERS =====
         var managersGo = new GameObject("--- Managers ---");
@@ -66,20 +83,25 @@ public class SceneSetup
 
         var spawnerGo = new GameObject("NPCSpawner");
         spawnerGo.transform.SetParent(managersGo.transform);
-        spawnerGo.AddComponent<NPCSpawner>();
+        var spawner = spawnerGo.AddComponent<NPCSpawner>();
+        spawner.RefreshModelRegistry(); // builds can only spawn models listed in this registry
 
-        var peekUIGo = new GameObject("PocketPeekUI");
-        peekUIGo.transform.SetParent(managersGo.transform);
-        peekUIGo.AddComponent<PocketPeekUI>();
+        AddManager<PseudoHaptics>(managersGo, "PseudoHaptics");
+        AddManager<MoralTracker>(managersGo, "MoralTracker");
+        AddManager<VisualEffects>(managersGo, "VisualEffects");
+        AddManager<WorldPocketUI>(managersGo, "WorldPocketUI");
+        AddManager<EventLogger>(managersGo, "EventLogger");
+        AddManager<SessionSummary>(managersGo, "SessionSummary");
 
-        var moralGo = new GameObject("MoralTracker");
-        moralGo.transform.SetParent(managersGo.transform);
-        moralGo.AddComponent<MoralTracker>();
-
-        // ===== 4. STREET BUILDER =====
+        // ===== 4. STREET BUILDER + NPC DESTINATIONS =====
+        // StreetBuilder adds and bakes its own NavMeshSurface when you run PickpoketVR > Build Street.
         var streetGo = new GameObject("StreetBuilder");
         Undo.RegisterCreatedObjectUndo(streetGo, "Create StreetBuilder");
         streetGo.AddComponent<StreetBuilder>();
+
+        var waypointGo = new GameObject("WaypointManager");
+        Undo.RegisterCreatedObjectUndo(waypointGo, "Create WaypointManager");
+        waypointGo.AddComponent<WaypointManager>();
 
         // ===== 5. UI CANVAS =====
         SetupUI();
@@ -87,13 +109,32 @@ public class SceneSetup
         // ===== 6. ADD POCKEZONE TAG =====
         AddTag("PocketZone");
 
-        EditorUtility.DisplayDialog("PickpoketVR", "Scene setup complete!\n\nHit Play to generate the street and spawn NPCs.\n\nRemember to bake NavMesh after the street generates.", "OK");
-        Debug.Log("[PickpoketVR] Scene setup complete!");
+        Selection.activeGameObject = xrOriginGo;
+        Debug.Log("[PickpoketVR] Scene setup complete! Next: PickpoketVR > Build Street (generates the city and bakes the NavMesh), save the scene, then press Play.");
+    }
+
+    /// <summary>VR path: drive a camera or hand from the headset / a controller. Ignored on keyboard + mouse.</summary>
+    static void AddTrackedPose(GameObject go, string position, string rotation, string trackingState)
+    {
+        var tpd = go.AddComponent<UnityEngine.InputSystem.XR.TrackedPoseDriver>();
+        tpd.trackingType = UnityEngine.InputSystem.XR.TrackedPoseDriver.TrackingType.RotationAndPosition;
+        tpd.updateType = UnityEngine.InputSystem.XR.TrackedPoseDriver.UpdateType.UpdateAndBeforeRender;
+        tpd.positionInput = new UnityEngine.InputSystem.InputActionProperty(new UnityEngine.InputSystem.InputAction(binding: position));
+        tpd.rotationInput = new UnityEngine.InputSystem.InputActionProperty(new UnityEngine.InputSystem.InputAction(binding: rotation));
+        tpd.trackingStateInput = new UnityEngine.InputSystem.InputActionProperty(new UnityEngine.InputSystem.InputAction(binding: trackingState));
+    }
+
+    static void AddManager<T>(GameObject parent, string name) where T : Component
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(parent.transform);
+        go.AddComponent<T>();
     }
 
     static void SetupUI()
     {
-        // Create UI Canvas
+        // Screen-space canvas. Every UI script below builds its own widgets at runtime,
+        // so each one only needs an (active) host object under this canvas.
         var canvasGo = new GameObject("--- UI ---");
         Undo.RegisterCreatedObjectUndo(canvasGo, "Create UI");
         var canvas = canvasGo.AddComponent<Canvas>();
@@ -101,130 +142,21 @@ public class SceneSetup
         canvasGo.AddComponent<UnityEngine.UI.CanvasScaler>();
         canvasGo.AddComponent<UnityEngine.UI.GraphicRaycaster>();
 
-        // Detection Bar
-        var detBarGo = new GameObject("DetectionBar");
-        detBarGo.transform.SetParent(canvasGo.transform, false);
-        var detBarRect = detBarGo.AddComponent<RectTransform>();
-        detBarRect.anchorMin = new Vector2(0.3f, 0.92f);
-        detBarRect.anchorMax = new Vector2(0.7f, 0.96f);
-        detBarRect.offsetMin = Vector2.zero;
-        detBarRect.offsetMax = Vector2.zero;
+        AddUI<DetectionBarUI>(canvasGo, "DetectionBar");          // detection meter (top)
+        AddUI<ScoreUI>(canvasGo, "ScoreText");                    // $ counter
+        AddUI<StealNotification>(canvasGo, "StealNotification");  // "+$120" pop-up
+        // Game over + reflection screen. GameOverUI must sit on an object that stays active;
+        // ReflectionUI is created by GameManager when the game starts.
+        AddUI<GameOverUI>(canvasGo, "GameOverUI_Host");
+        AddUI<PocketPeekUI>(canvasGo, "PocketPeekUI");            // screen-space pocket panel (fallback)
+        AddUI<PickpocketTimingUI>(canvasGo, "PickpocketTimingUI");// reach/withdraw speed gauge
+    }
 
-        // Background
-        var bgGo = new GameObject("Background");
-        bgGo.transform.SetParent(detBarGo.transform, false);
-        var bgRect = bgGo.AddComponent<RectTransform>();
-        bgRect.anchorMin = Vector2.zero;
-        bgRect.anchorMax = Vector2.one;
-        bgRect.offsetMin = Vector2.zero;
-        bgRect.offsetMax = Vector2.zero;
-        var bgImg = bgGo.AddComponent<UnityEngine.UI.Image>();
-        bgImg.color = new Color(0.1f, 0.1f, 0.1f, 0.8f);
-
-        // Fill
-        var fillGo = new GameObject("Fill");
-        fillGo.transform.SetParent(detBarGo.transform, false);
-        var fillRect = fillGo.AddComponent<RectTransform>();
-        fillRect.anchorMin = Vector2.zero;
-        fillRect.anchorMax = Vector2.one;
-        fillRect.offsetMin = Vector2.zero;
-        fillRect.offsetMax = Vector2.zero;
-        var fillImg = fillGo.AddComponent<UnityEngine.UI.Image>();
-        fillImg.color = Color.green;
-        fillImg.type = UnityEngine.UI.Image.Type.Filled;
-        fillImg.fillMethod = UnityEngine.UI.Image.FillMethod.Horizontal;
-
-        var detBar = detBarGo.AddComponent<DetectionBarUI>();
-        // Assign fill bar via reflection since field might be private
-        var fillField = typeof(DetectionBarUI).GetField("fillBar", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        if (fillField != null) fillField.SetValue(detBar, fillImg);
-
-        // Score Text
-        var scoreGo = new GameObject("ScoreText");
-        scoreGo.transform.SetParent(canvasGo.transform, false);
-        var scoreRect = scoreGo.AddComponent<RectTransform>();
-        scoreRect.anchorMin = new Vector2(0.02f, 0.9f);
-        scoreRect.anchorMax = new Vector2(0.2f, 0.98f);
-        scoreRect.offsetMin = Vector2.zero;
-        scoreRect.offsetMax = Vector2.zero;
-        var scoreTMP = scoreGo.AddComponent<TMPro.TextMeshProUGUI>();
-        scoreTMP.text = "$0";
-        scoreTMP.fontSize = 36;
-        scoreTMP.color = Color.white;
-        var scoreUI = scoreGo.AddComponent<ScoreUI>();
-        var scoreField = typeof(ScoreUI).GetField("scoreText", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        if (scoreField != null) scoreField.SetValue(scoreUI, scoreTMP);
-
-        // Steal Notification
-        var notifGo = new GameObject("StealNotification");
-        notifGo.transform.SetParent(canvasGo.transform, false);
-        var notifRect = notifGo.AddComponent<RectTransform>();
-        notifRect.anchorMin = new Vector2(0.3f, 0.45f);
-        notifRect.anchorMax = new Vector2(0.7f, 0.55f);
-        notifRect.offsetMin = Vector2.zero;
-        notifRect.offsetMax = Vector2.zero;
-        var cg = notifGo.AddComponent<CanvasGroup>();
-        cg.alpha = 0;
-        var notifTMP = notifGo.AddComponent<TMPro.TextMeshProUGUI>();
-        notifTMP.text = "";
-        notifTMP.fontSize = 28;
-        notifTMP.alignment = TMPro.TextAlignmentOptions.Center;
-        var stealNotif = notifGo.AddComponent<StealNotification>();
-        var notifTextField = typeof(StealNotification).GetField("notificationText", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        if (notifTextField != null) notifTextField.SetValue(stealNotif, notifTMP);
-        var cgField = typeof(StealNotification).GetField("canvasGroup", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        if (cgField != null) cgField.SetValue(stealNotif, cg);
-
-        // Game Over Panel
-        var goPanel = new GameObject("GameOverPanel");
-        goPanel.transform.SetParent(canvasGo.transform, false);
-        var goPanelRect = goPanel.AddComponent<RectTransform>();
-        goPanelRect.anchorMin = Vector2.zero;
-        goPanelRect.anchorMax = Vector2.one;
-        goPanelRect.offsetMin = Vector2.zero;
-        goPanelRect.offsetMax = Vector2.zero;
-        var panelImg = goPanel.AddComponent<UnityEngine.UI.Image>();
-        panelImg.color = new Color(0, 0, 0, 0.85f);
-        goPanel.SetActive(false);
-
-        var titleGo = new GameObject("TitleText");
-        titleGo.transform.SetParent(goPanel.transform, false);
-        var titleRect = titleGo.AddComponent<RectTransform>();
-        titleRect.anchorMin = new Vector2(0.1f, 0.55f);
-        titleRect.anchorMax = new Vector2(0.9f, 0.75f);
-        titleRect.offsetMin = Vector2.zero;
-        titleRect.offsetMax = Vector2.zero;
-        var titleTMP = titleGo.AddComponent<TMPro.TextMeshProUGUI>();
-        titleTMP.text = "YOU'VE BEEN CAUGHT!";
-        titleTMP.fontSize = 54;
-        titleTMP.color = Color.red;
-        titleTMP.alignment = TMPro.TextAlignmentOptions.Center;
-
-        var finalScoreGo = new GameObject("FinalScoreText");
-        finalScoreGo.transform.SetParent(goPanel.transform, false);
-        var fsRect = finalScoreGo.AddComponent<RectTransform>();
-        fsRect.anchorMin = new Vector2(0.2f, 0.4f);
-        fsRect.anchorMax = new Vector2(0.8f, 0.55f);
-        fsRect.offsetMin = Vector2.zero;
-        fsRect.offsetMax = Vector2.zero;
-        var fsTMP = finalScoreGo.AddComponent<TMPro.TextMeshProUGUI>();
-        fsTMP.text = "Score: $0";
-        fsTMP.fontSize = 36;
-        fsTMP.color = Color.white;
-        fsTMP.alignment = TMPro.TextAlignmentOptions.Center;
-
-        // Reflection UI (moral dimension)
-        var reflectGo = new GameObject("ReflectionUI");
-        reflectGo.transform.SetParent(canvasGo.transform, false);
-        reflectGo.AddComponent<ReflectionUI>();
-
-        var gameOverUI = goPanel.AddComponent<GameOverUI>();
-        var panelField = typeof(GameOverUI).GetField("gameOverPanel", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        if (panelField != null) panelField.SetValue(gameOverUI, goPanel);
-        var titleField = typeof(GameOverUI).GetField("titleText", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        if (titleField != null) titleField.SetValue(gameOverUI, titleTMP);
-        var fsField = typeof(GameOverUI).GetField("finalScoreText", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        if (fsField != null) fsField.SetValue(gameOverUI, fsTMP);
+    static void AddUI<T>(GameObject canvas, string name) where T : Component
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(canvas.transform, false);
+        go.AddComponent<T>();
     }
 
     static void AddTag(string tag)
